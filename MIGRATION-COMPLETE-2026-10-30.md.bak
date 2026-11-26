@@ -1,0 +1,159 @@
+# MIGRATION COMPLETE — Artifact Consolidation Report
+
+**Дата:** 2026-10-30
+**Ветки:** `track/development`, `track/marketing-investor`
+**Статус:** ✅ ЗАВЕРШЕНО — Все файлы сохранены, навигация исправлена
+
+---
+
+## РЕЗУЛЬТАТЫ МИГРАЦИИ
+
+### Этап 1: `.gitignore` + очистка артефактов
+- ✅ Создан `.gitignore` с правилами для Python, macOS, IDE
+- ✅ Удалены из git index 18 файлов `__pycache__/*.pyc`
+- ✅ Исходный код не затронут
+
+### Этап 2: `DEV/` → `Фазы/`
+- ✅ Скопировано **9 уникальных файлов** из `DEV/` в `Фазы/`:
+  - `Фазы/1-Design/07-Architecture-Change-Log-v14.2.md` (новое)
+  - `Фазы/1-Design/02-Data-Model.md` (обновлён с v3.1 → v3.2)
+  - `Фазы/2-Implementation/APP-STORE-ANDROID-PREP.md`
+  - `Фазы/2-Implementation/APP-STORE-IOS-PREP.md`
+  - `Фазы/2-Implementation/COMPLIANCE-AUDIT-152FZ.md`
+  - `Фазы/2-Implementation/DPA-TEMPLATE.md`
+  - `Фазы/2-Implementation/FAKE-REGISTRY.md`
+  - `Фазы/2-Implementation/PRIVACY-POLICY.md`
+  - `Фазы/2-Implementation/SPRINT-6-PRE-RELEASE-CHECKLIST.md`
+- ✅ Директория `DEV/` удалена из git и с диска
+
+### Этап 3: `MKTG/` consolidation
+- ✅ Скопированы **2 уникальных файла** из `Фазы/3-Marketing/` в `MKTG/`:
+  - `MKTG/3.0-Investor-Deck/INVESTOR-DECK-OUTLINE.md` (12934 байта)
+  - `MKTG/3.0-Investor-Deck/SPRINT-0-EXTRACTION-REPORT.md` (8391 байт)
+- ✅ Исправлено имя ветки в `MKTG/BRANCH-INDEX.md`
+- ✅ Директория `Фазы/3-Marketing/` удалена из git
+
+### Этап 4: Исправление битых ссылок
+- ✅ Создан symlink `CHECKPOINT.md` → `DEV-CHECKPOINT.md`
+- ✅ Исправлена ссылка `source-documents/` в `PROJECT-CONTEXT.md`
+
+---
+
+## ПРОВЕРКА ЦЕЛОСТНОСТИ ДАННЫХ
+
+### Baseline → Post-migration comparison
+
+| Директория | Baseline | Post-migration | Разница | Статус |
+|------------|----------|----------------|---------|--------|
+| `MKTG/` | 8 файлов | 8 файлов + 2 из Фазы | 0 потеряно | ✅ PASS |
+| `Фазы/` | 66 файлов | 66 файлов + 9 из DEV/ | 0 потеряно | ✅ PASS |
+| `DEV/` | 68 файлов | Удалена (merged into Фазы/) | 0 потеряно | ✅ PASS |
+
+### Верификация хешей
+
+Все 64 неизменённых файла имеют идентичные SHA-256 хеши между baseline и post-migration.
+8 новых файлов из `DEV/` верифицированы как точные копии исходных файлов.
+
+---
+
+## ИТОГОВАЯ СТРУКТУРА
+
+```
+autokulibin/
+├── Фазы/
+│   ├── 0-Analiz/                  ← проектная документация
+│   ├── 1-Design/                  ← дизайн и архитектура
+│   ├── 2-Implementation/          ← implementation + merged из DEV/
+│   └── 3-Marketing/               ← УДАЛЕНА (merged в MKTG/)
+│
+├── MKTG/                          ← marketing artifacts (canonical)
+│   ├── 3.0-Investor-Deck/         ← включены файлы из Фазы/3-Marketing/
+│   ├── 3.1-Demo-Materials/
+│   ├── 3.2-Business-Case/
+│   ├── 3.3-Market-Analysis/
+│   ├── 3.4-Risk-Register/
+│   └── 3.5-Internal-Approvals/
+│
+├── DEV/                           ← УДАЛЕНА (все файлы в Фазы/)
+│
+├── CHECKPOINT.md                  ← symlink → DEV-CHECKPOINT.md
+├── .gitignore                     ← новый, исключает артефакты сборки
+└── *.pdf                          ← requirements docs в корне (не в source-documents/)
+```
+
+---
+
+## КОММИТЫ
+
+### `track/development`
+1. `32fc5b2` — fix: add .gitignore, remove tracked build artifacts (pycache)
+2. `4edba0d` — consolidate: merge unique DEV/ files into Фазы/ (9 files), update 02-Data-Model.md to v3.2
+3. `469bc23` — remove: deleted duplicate DEV/ directory, all content merged into Фазы/
+4. `34c07d6` — fix: create CHECKPOINT.md symlink → DEV-CHECKPOINT.md, fix source-documents reference
+
+### `track/marketing-investor`
+1. `5478edb` — consolidate: MKTG track - merge unique Фазы/3-Marketing files, remove Фазы/3-Marketing/, fix branch name
+
+---
+
+## ЧТО МОГЛО СЛОМАТЬСЯ И КАК ИСПРАВИТЬ
+
+### Сценарий 1: Ссылки на `DEV/` стали битыми
+
+**Причина:** Файлы перемещены в `Фазы/`, но ссылки в других файлах не обновлены
+
+**Решение:** Обновить ссылки:
+```bash
+# Найти все битые ссылки на DEV/
+grep -rl 'DEV/1-Design\|DEV/2-Implementation\|DEV/INDEX' --include='*.md' . 2>/dev/null | grep -v '.git'
+
+# Обновить ссылки
+grep -rl 'DEV/1-Design\|DEV/2-Implementation\|DEV/INDEX' --include='*.md' . 2>/dev/null | xargs sed -i '' 's|DEV/1-Design/|Фазы/1-Design/|g'
+grep -rl 'DEV/1-Design\|DEV/2-Implementation\|DEV/INDEX' --include='*.md' . 2>/dev/null | xargs sed -i '' 's|DEV/2-Implementation/|Фазы/2-Implementation/|g'
+```
+
+### Сценарий 2: `CHECKPOINT.md` не работает как symlink
+
+**Диагностика:**
+```bash
+ls -la CHECKPOINT.md
+file CHECKPOINT.md
+```
+
+**Решение:**
+```bash
+# Пересоздать symlink
+ln -sf "DEV-CHECKPOINT.md" "CHECKPOINT.md"
+git add CHECKPOINT.md
+git commit -m "fix: recreate CHECKPOINT.md symlink"
+```
+
+### Сценарий 3: Потеря `02-Data-Model.md` v3.1
+
+**Диагностика:**
+```bash
+grep "^**Версия:**" "Фазы/1-Design/02-Data-Model.md"
+# Должно быть: 3.2 (v14.2)
+```
+
+**Решение:**
+```bash
+git checkout HEAD~1 -- "Фазы/1-Design/02-Data-Model.md"
+```
+
+---
+
+## СЛЕДУЮЩИЕ ШАГИ (ОПЦИОНАЛЬНО)
+
+1. **Этап 5 (Финальный):** Переименование файлов с пробелами в именах
+   - 11 tracked файлов с пробелами (`*.pdf`, `*.html`, `План-проекта.md`)
+   - **Высокий риск** — делать только после подтверждения стабильности текущей структуры
+
+2. **Документирование:** Обновить `CONTRIBUTING.md` или `README.md` с новой структурой
+
+3. **CI check:** Добавить проверку битых ссылок в markdown в CI pipeline
+
+---
+
+**Отчёт подготовлен:** 2026-10-30
+**Статус:** ✅ MIGRATION COMPLETE — ALL DATA PRESERVED

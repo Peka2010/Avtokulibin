@@ -1,0 +1,332 @@
+# Project Context — AI-агент «Автоконсультант АвтоКулибин» (DTSNSSUM)
+
+**Дата обновления:** 2026-10-19 (updated)
+**Версия:** 5.0 (Sprint 2.5 COMPLETE)
+**Статус:** 🟡 Active — Phase 2.0 Sprint 2 (In Progress) | ✅ Sprint 2.5 COMPLETE
+**Owner:** PM Agent → Human PO
+
+> 📎 [📋 Project Index](PROJECT-INDEX.md) — Навигация по всем артефактам проекта
+
+---
+
+## 1. Project Vision
+
+**Продукт:** Мобильное AI-приложение для владельцев автомобилей, которое позволяет:
+- Получать AI-диагностику неисправностей по текстовому описанию симптомов
+- Подбирать запчасти с артикулами и аналогами
+- Формировать технологические карты ремонта в DOCX
+- Работать с личным кабинетом (история ремонтов, автомобили)
+- Оплачивать услуги без регистрации (SBP, карты)
+
+**Сегменты пользователей:**
+1. **Владелец с ЛК** — приоритетный сегмент для MVP (персонализация, история, оффлайн)
+2. **Анонимный пользователь** — монетизация через оплату за диагностику (post-MVP)
+
+**Ключевое отличие:** Mock-first стратегия экономит ~80% бюджета до Sprint 6. AI-ответы генерируются mock-клиентом, production GigaChat подключается только при blocking-триггерах.
+
+---
+
+## 2. Current Architecture Status
+
+| Компонент | Версия | Статус |
+|-----------|--------|--------|
+| **API Contract** | OpenAPI 3.0.3 v1.2.1 | ✅ 39 endpoints, SSE protocol, token refresh dedup |
+| **Data Model** | PostgreSQL 15 + pgvector + pgcrypto v3.1 | ✅ 15 tables, ENUMs, state machine triggers |
+| **State Machines** | v1.1 | ✅ 6 machines, 46 transitions, DB enforcement |
+| **Integration Specs** | v2.1 | ✅ 6 services, Factory pattern, offline cache |
+| **System Architecture** | v2.1 | ✅ C4, K8s 3 envs, HPA, PDB, Ingress TLS |
+| **Consensus Fixes** | v14.1 | ✅ 13 gap fixes applied after Implementation Validation |
+| **Quality Score** | ~4.4/5 | ↑ from 3.0/5 (v13) |
+
+---
+
+## 3. Project Organization
+
+### 3.1 Multi-Agent Team (12 agents)
+
+| # | Agent | Role | Priority | Active Sprint |
+|---|-------|------|----------|---------------|
+| 1 | `agent-pm` | Project Manager | P0 | Sprint 0 (coordination) |
+| 2 | `agent-architect` | System Architect | P0 | Sprint 0 (infrastructure) |
+| 3 | `agent-security` | Security Expert | P0 | Sprint 0 (Vault, TLS) |
+| 4 | `agent-designer` | UX/UI Designer | P0 | Done (15 screens, 30+ tokens) |
+| 5 | `agent-backend` | Backend Developer | P0 | Sprint 1 (Auth + Users) |
+| 6 | `agent-mobile-ios` | iOS Developer | P1 | Sprint 1 (NavigationStack) |
+| 7 | `agent-mobile-android` | Android Developer | P1 | Sprint 1 (Navigation Compose) |
+| 8 | `agent-db` | Database Developer | P1 | Sprint 0 (Migrations M011-M012) |
+| 9 | `agent-qa` | QA Engineer | P0 | Sprint 2 (Diagnosis tests) |
+| 10 | `agent-ai` | AI/ML Engineer | P0 | Sprint 2 (GigaChat integration) |
+| 11 | `agent-devops` | DevOps Engineer | P0 | Sprint 0 (CI/CD, Helm) |
+| 12 | `agent-bus-tester` | Business Tester | P0 | Sprint 4 (Acceptance) |
+
+### 3.2 Product Internal Agents (5 domain agents)
+
+| Agent | Role | Trigger |
+|-------|------|---------|
+| `agent-diagnostician` | Primary AI diagnostician | User query |
+| `agent-parts-expert` | Parts catalog expert | Called by diagnostician |
+| `agent-tech-card` | DOCX generation expert | After diagnosis confirmed |
+| `agent-libs-manager` | Knowledge base manager | Always accessible |
+| `agent-billing` | Payment processing | Anonymous user flow |
+
+---
+
+## 4. Project Timeline
+
+> **v3.0 Update (2026-10-02):** Plan re-structured based on gap analysis.
+> MVP date: 12.07 (from 12.21). Full release: 02.15 (from 01.24).
+> See `Sprints.md` v3.0 for full breakdown.
+
+```
+Sprint 0  ████████████  09.29 → 10.12   Foundation + CI/CD + Vault (✅ COMPLETED)
+Sprint 1  ████████████  10.13 → 10.26   Auth + Users + Mobile Foundation (✅ COMPLETED)
+Sprint 2  ████████████  10.27 → 11.09   Backend Gap Remediation (🟡 In Progress)
+Sprint 2.5 ██████████  11.02 → 11.09   Design Approval + Data Attributes (MANDATORY GATE)
+Sprint 3  ████████████  11.10 → 11.23   Mobile Screens (25 screens)
+Sprint 4  ████████████  11.24 → 12.07   Offline + Advanced AI
+Sprint 5  ████████████  12.08 → 12.21   QA + Security
+Sprint 6  ████████████  12.22 → 01.04   MVP RELEASE
+
+Post-MVP:
+Sprint 7  ████████    01.05 → 01.18     Post-MVP Enhancements
+Sprint 8  ██████████  01.19 → 02.01     Full AI Agents
+Sprint 9  ███████     02.02 → 02.15     Advanced Features
+```
+
+| Metric | Value (v3.0+2.5) |
+|--------|------------------|
+| **Total Sprints** | 10 (0, 0.5, 1, 2, 2.5, 3-9) |
+| **Total Tasks** | ~115 |
+| **Total Story Points** | 614 |
+| **MVP Date** | 2026-12-07 (canary) / 2027-01-04 (full) |
+| **Full Release** | 2027-02-15 |
+| **Days Elapsed** | 3 (from 09.29 to 10.02) |
+| **Days to MVP** | ~90 |
+| **Days to Full** | ~137 |
+
+---
+
+## 4.1 Sprint 2.5 — Design Approval + Data Attributes (MANDATORY GATE) — ✅ COMPLETE
+
+> **COMPLETE (2026-10-19):** Human PO approved all 17 screen designs, 19 states, 10 entity attribute specs, client-server mapping, and all 5 business logic flows.
+> **Gate status:** ✅ PASS — Sprint 3 (Mobile Screens) may begin.
+> **Approval record:** `Фазы/2-Implementation/2.5-Design-Approval/APPROVAL-RECORD.md`
+> **Execution tracker:** `Фазы/2-Implementation/2.5-Design-Approval/SPRINT-2.5-EXECUTION-TRACKER.md`
+
+### 2.5.1: UI Design Approval (17 screens + 19 states)
+
+All 17 MVP screens + 19 empty/error/loading states must be reviewed and signed off by Human PO:
+
+| Flow | Screens | Approval Items |
+|------|---------|----------------|
+| **Auth** | Login (SMS Request), SMS Code Input, Add/Edit Car | E.164 validation UI, SMS auto-detect, rate-limit countdown, catalog search (make→model→year) |
+| **My Cars** | My Cars List | Empty state, pull-to-refresh, swipe-to-delete, car card layout, offline indicator |
+| **Diagnosis** | Start, Input, Streaming (SSE), Result, History | Symptom chips, SSE streaming UI, confidence color coding (≥0.8 green, 0.6-0.8 yellow, <0.6 red), STC warning banner, clarifying questions chat |
+| **Parts** | Search, Detail + Analogs, Collections | Search/filter UI, compatibility score, analog comparison table, collection form |
+| **TechCard + Billing** | TechCard List/View/Download, Payment Flow/Result | Download badge, DOCX preview, SBP/card/QR code, Apple Pay/Google Pay points |
+| **Profile + Nav** | Profile/Settings, Bottom Navigation | Profile fields, biometric toggle, logout flow, 5-tab nav states |
+| **States** | 6 empty + 6 error + 7 loading | Network error recovery, rate-limit countdown, skeleton screens |
+
+### 2.5.2: Data Attributes Definition (10 entity specs)
+
+Every entity must have a complete attribute dictionary: field name, type, size, validation, storage location, usage logic, encryption.
+
+| Entity | Key Attributes | Storage | Client Cache |
+|--------|---------------|---------|--------------|
+| **Users** | phone (pgcrypto), display_name, is_locked, password_hash (argon2id) | DB encrypted | Masked phone, display_name |
+| **AuthSessions** | session_id, refresh_token_hash (SHA-256), status | DB | — |
+| **Cars** | car_id, make, model, year, vin (pgcrypto encrypted) | DB encrypted | make, model, year, color (no VIN plaintext) |
+| **Diagnoses** | diagnosis_id, query_text, status (ENUM), confidence, causes (JSON), needs_stc | DB | query_text, status, confidence_level, causes (24h TTL) |
+| **TechCards** | techcard_id, status (ENUM), docx_url (7d TTL), parts_list (JSON) | DB | status, parts_list (24h TTL) |
+| **Parts** | part_id, brand, article, compatibility_json (GIN), price | DB | name, article, brand, price, availability (30min TTL) |
+| **Collections** | collection_id, name, items (JSON ARRAY) | DB | name, description, items (1h TTL) |
+| **Payments** | payment_id, amount_snapshot, payment_method, status, idempotency_key | DB | status, amount_snapshot (persistent) |
+| **KnowledgeBase** | entry_id, content, embedding (VECTOR(1536)), car_compatibility_json (GIN) | DB + pgvector | — |
+| **Client Cache** | CachedCar, CachedDiagnosis, CachedCollection, CachedTechCard, CachedPart | Core Data / Room DB | Full cached entities with TTLs |
+
+### 2.5.3: Business Logic Sign-Off
+
+All business logic flows must be reviewed and signed off:
+
+1. **Auth flow** — lock after 5 failed attempts → 30min cooldown, suspension with admin reason
+2. **Diagnosis flow** — state machine via DB trigger, confidence → STC warning, confirm/archive transitions
+3. **Parts flow** — compatibility scoring algorithm, analog detection, cursor-based pagination
+4. **Payment flow** — HMAC-SHA256 webhook verification, amount server-side validation, idempotency keys
+5. **TechCard flow** — auto-creation on diagnosis confirmed, validate_techcard_transition trigger, presigned URL expiry
+
+### Gate Criteria (all must pass before Sprint 3)
+
+- [ ] All 17 MVP screen designs approved by Human PO
+- [ ] All 19 empty/error/loading states approved
+- [ ] All 10 entity attribute specs completed and approved
+- [ ] Client-server attribute mapping reviewed (no PII unencrypted on device)
+- [ ] Business logic flows signed off for all entities
+- [ ] Offline cache spec approved (TTLs, sync strategy, conflict resolution)
+
+---
+
+## 5. Technology Stack
+
+| Layer | Technology | Version | Notes |
+|-------|-----------|---------|-------|
+| **Backend** | Python 3.12 + FastAPI | 3.12 | Async, OpenAPI auto-docs |
+| **Database** | PostgreSQL 15 | 15 | pgvector + pgcrypto extensions |
+| **Mobile iOS** | SwiftUI + Swift 5.9 | iOS 16+ | NavigationStack, Core Data |
+| **Mobile Android** | Jetpack Compose + Kotlin 1.9 | Android 8.0+ | MVVM, Hilt, Room DB |
+| **Infrastructure** | Kubernetes | - | 3 environments (dev/ift/prod) |
+| **CI/CD** | GitHub Actions | - | lint → test → security → build → deploy |
+| **Monitoring** | Prometheus + Grafana | - | Metrics, alerts, dashboards |
+| **AI** | GigaChat (mock-first) | - | Factory pattern, mock → prod switch |
+| **Cache/Rate** | Redis 7 | 7 | StatefulSet, Sentinel migration plan |
+| **Connection Pool** | PgBouncer | - | Transaction pooling, 2 replicas |
+| **Object Storage** | MinIO | - | S3-compatible, DOCX storage |
+| **Secrets** | HashiCorp Vault | - | Sprint 6+ full integration |
+
+---
+
+## 6. Repository Structure
+
+```
+autokulibin/
+├── PROJECT-CONTEXT.md           # ← YOU ARE HERE (project overview)
+├── Sprints.md                   # Sprint backlog (v2.0, 79 tasks, 684 SP)
+├── DEV-CHECKPOINT.md                # Session summary, quality scores
+├── Consensus-Fix-List-v13.md.bak    # 82 findings from 4 validators
+├── project-plan-overview.md              # Detailed project plan (6 phases)
+│
+├── Фазы/0-Analiz/               # Phase 0: Analysis & Planning (7 files)
+│   ├── 01-Requirements-Traceability-Matrix.md
+│   ├── 02-User-Stories-Backlog.md
+│   ├── 03-Sprint-Plan-and-RICE.md
+│   ├── 04-Roadmap.md
+│   ├── 06-Resource-Allocation.md
+│   ├── 07-Quality-Gate-Definition.md
+│   └── README.md
+├── 05-Risk-Register.md           # ← MOVED to root (Session 68)
+│
+├── Фазы/1-Design/               # Phase 1: Design & Architecture (18 files)
+│   ├── 01-API-Contract.yaml     # OpenAPI 3.0, v1.2.1, 39 endpoints
+│   ├── 02-Data-Model.md         # 15 tables, v3.1, pgcrypto/pgvector
+│   ├── 03-State-Machines.md     # 6 machines, v1.1
+│   ├── 04-Integration-Specs.md  # 6 services, v2.1
+│   ├── 05-System-Architecture.md # C4, K8s, v2.1
+│   ├── 06-Quality-Gate-Validation.md
+│   ├── 07-Backup-Strategy.md
+│   ├── 08-DR-Plan.md
+│   ├── 09-Designer-Handoff.md   # Handoff for Mobile devs
+│   ├── 10-CrossFunctional-Validation.md
+│   ├── 11-Architecture-Validation-v13.md
+│   ├── 12-Design-Tokens.md      # 30+ design tokens
+│   ├── 13-Component-Library-Spec.md # 16 components
+│   ├── 14-User-Flows.md         # 5 PlantUML flows
+│   ├── 15-Screen-Specifications.md # 15 screens, ASCII wireframes
+│   ├── 16-Empty-Error-Loading-States.md # 19 states
+│   ├── 17-Quality-Gate-Validation-Designer.md # 91/91 QG
+│   └── 18-Architecture-v14-Consensus-Fixes.md # v14.1
+│
+├── Мультиагентная-команда/      # Team structure & protocols (12 agents)
+│   ├── АРХИТЕКТУРА-КОМАНДЫ.md   # Team organization
+│   ├── ПРОФИЛИ-АГЕНТОВ-КОМАНДЫ.md # Agent profiles
+│   ├── РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md # Work regulations
+│   ├── РЕЕСТР-КОДОВ-ОШИБОК.md   # 35 error codes
+│   └── МУЛЬТИАГЕНТНАЯ-СИСТЕМА-ПРОДУКТА.md # Product agents
+│
+├── security-review-scans/       # Security audit results
+│   └── autokulibin_stride_v10_20260928/
+│
+├── *.pdf                        # Source requirements (PDF/HTML in root)
+│   ├── Бизнес-требования...
+│   ├── Системные требования...
+│   └── Контекст. Намерения...
+│
+└── infrastructure/              # (Future: Helm charts, CI/CD)
+    └── helm/
+```
+
+---
+
+## 7. Key Architectural Decisions
+
+| # | Decision | Rationale | Document |
+|---|----------|-----------|----------|
+| 1 | **Mock-first AI strategy** | Saves ~80% budget until Sprint 6, seamless switch to GigaChat | `04-Integration-Specs.md` §7 |
+| 2 | **PostgreSQL + pgvector (not separate vector DB)** | Simplifies infra, cost-effective, pgvector mature | `02-Data-Model.md` §2.9 |
+| 3 | **pgcrypto for PII encryption** | 152-ФЗ compliance, OSS PG 15 extension | `02-Data-Model.md` §2.1 |
+| 4 | **PgBouncer transaction pooling** | 2 replicas, 500 max clients, shared connections | `05-System-Architecture.md` §2.4 |
+| 5 | **Factory pattern for AI clients** | Clean mock → production switch, testable | `04-Integration-Specs.md` §7.2 |
+| 6 | **State machine DB enforcement** | CHECK constraints + triggers prevent race conditions | `03-State-Machines.md` + M011 |
+| 7 | **TechCard separate lifecycle** | Auto-creation trigger, `pending` status, ENUM type | `03-State-Machines.md` + M012 |
+| 8 | **JWT + refresh tokens** | 2h access, 30d refresh, deduplication pattern | `01-API-Contract.yaml` §3 |
+| 9 | **K8s 3 environments** | dev (minikube), ift/prod (YC K8s) | `05-System-Architecture.md` §4.1 |
+| 10 | **Helm charts for deployment** | values/dev.yaml, ift.yaml, prod.yaml | `05-System-Architecture.md` §8.1 |
+
+---
+
+## 8. Compliance & Security
+
+| Requirement | Status | Implementation |
+|-------------|--------|----------------|
+| **152-ФЗ (PII)** | ✅ Compliant | pgcrypto AES-256 for phone/VIN, disk encryption for phone_index |
+| **PCI DSS** | ✅ Compliant | Payment gateway tokens, no card storage, TLS 1.2+ |
+| **OWASP Top 10** | ✅ Mitigated | IDOR prevention, input validation, rate limiting, CSRF protection |
+| **STRIDE threat model** | ✅ 5 findings fixed | SEC-01..SEC-05 all remediated in v14 |
+| **Secret management** | 🟡 In progress | K8s Secrets now, Vault migration Sprint 6+ |
+| **Audit logging** | ✅ Implemented | `audit_log` table, RBAC on admin endpoints |
+
+---
+
+## 9. Open Items (Escalated to Human)
+
+| # | Item | Impact | Owner | Target |
+|---|------|--------|-------|--------|
+| 1 | SMS Gateway provider | High | PM | Sprint 0 |
+| 2 | Payment Gateway provider | Medium | PM | Sprint 4 |
+| 3 | NSM targets (metrics) | High | PO | Sprint 3 |
+| 4 | GigaChat prod endpoint | Low (mock-first) | DevOps | Sprint 6 |
+| 5 | Admin Panel scope | Low | PO | MVP: read-only |
+
+---
+
+## 10. Quick Links
+
+| Resource | Path |
+|----------|------|
+| Sprint Backlog | [`Sprints.md`](Sprints.md) |
+| API Contract | [`Фазы/1-Design/01-API-Contract.yaml`](Фазы/1-Design/01-API-Contract.yaml) |
+| Data Model | [`Фазы/1-Design/02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) |
+| State Machines | [`Фазы/1-Design/03-State-Machines.md`](Фазы/1-Design/03-State-Machines.md) |
+| System Architecture | [`Фазы/1-Design/05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) |
+| Design Handoff | [`Фазы/1-Design/09-Designer-Handoff.md`](Фазы/1-Design/09-Designer-Handoff.md) |
+| Screen Specs | [`Фазы/1-Design/15-Screen-Specifications.md`](Фазы/1-Design/15-Screen-Specifications.md) |
+| Design Tokens | [`Фазы/1-Design/12-Design-Tokens.md`](Фазы/1-Design/12-Design-Tokens.md) |
+| Team Protocols | [`Мультиагентная-команда/`](Мультиагентная-команда/) |
+| Consensus Fixes | [`Consensus-Fix-List-v13.md.bak`](Consensus-Fix-List-v13.md.bak) |
+| Quality Gates | [`Фазы/1-Design/06-Quality-Gate-Validation.md`](Фазы/1-Design/06-Quality-Gate-Validation.md) |
+
+---
+
+## 11. How to Use This Document
+
+**New team member:**
+1. Read this document → understand project vision and structure
+2. Check [`Sprints.md`](Sprints.md) → see current tasks and status
+3. Read [`Мультиагентная-команда/ПРОФИЛИ-АГЕНТОВ-КОМАНДЫ.md`](Мультиагентная-команда/ПРОФИЛИ-АГЕНТОВ-КОМАНДЫ.md) → understand your role
+4. Read [`Мультиагентная-команда/РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md`](Мультиагентная-команда/РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md) → understand workflows
+
+**Developer starting a task:**
+1. Check [`Sprints.md`](Sprints.md) → find your sprint and task
+2. Read related architecture docs (API, Data Model, State Machines)
+3. Check [`Consensus-Fix-List-v13.md.bak`](Consensus-Fix-List-v13.md.bak) → see if any consensus fixes apply
+4. Implement → run tests → create PR
+
+**Architecture changes:**
+1. Check existing ADRs (this document)
+2. If no existing decision → create new decision record
+3. Update this document and relevant spec files
+4. Notify team via SberTrack
+
+---
+
+**Document version:** 5.0
+**Last updated:** 2026-10-19
+**Next review:** After Sprint 3 (Mobile Screens) completion

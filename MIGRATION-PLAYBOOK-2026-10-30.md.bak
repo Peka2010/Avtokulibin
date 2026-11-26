@@ -1,0 +1,458 @@
+# MIGRATION PLAYBOOK — АвтоКулибин Artifact Consolidation
+
+**Дата:** 2026-10-30
+**Цель:** Устранить дублирование директорий, сохранить 100% информации, не сломать навигацию
+**Метод:** **Синхронизация с merge** — все файлы копируются в canonical location, ссылки обновляются, старая директория удаляется только ПОСЛЕ проверки
+
+---
+
+## ТЕКУЩЕЕ СОСТОЯНИЕ (до миграции)
+
+### Директория-дубликаты
+
+| Canonical | Duplicate | Уникальные в Duplicate | Различия в shared |
+|-----------|-----------|------------------------|-------------------|
+| `Фазы/1-Design/` | `DEV/1-Design/` | `07-Architecture-Change-Log-v14.2.md` | `02-Data-Model.md` v3.1 vs v3.2 |
+| `Фазы/2-Implementation/` | `DEV/2-Implementation/` | 6 MD файлов (см. ниже) | Нет (shared файлы идентичны) |
+| `MKTG/` | `Фазы/3-Marketing/` | `INVESTOR-DECK-OUTLINE.md`, `SPRINT-0-EXTRACTION-REPORT.md` | Только пути в ссылках (MKTG/ vs Фазы/3-Marketing/) |
+| `MKTG/` (branch MKTG) | (не tracked на DEV) | `INDEX.md`, 5 поддиректорий 3.1-3.5 | N/A |
+
+### Уникальные файлы, которые НЕЛЬЗЯ потерять
+
+**Из `DEV/1-Design/`:**
+- `07-Architecture-Change-Log-v14.2.md` → новый файл, content unique
+
+**Из `DEV/2-Implementation/`:**
+- `APP-STORE-ANDROID-PREP.md`
+- `APP-STORE-IOS-PREP.md`
+- `COMPLIANCE-AUDIT-152FZ.md`
+- `DPA-TEMPLATE.md`
+- `FAKE-REGISTRY.md`
+- `PRIVACY-POLICY.md`
+- `SPRINT-6-PRE-RELEASE-CHECKLIST.md`
+- `DEV/INDEX.md` (переместить content в `DEVELOPMENT-PROTOCOL.md`)
+
+**Из `Фазы/3-Marketing/`:**
+- `3.0-Investor-Deck/INVESTOR-DECK-OUTLINE.md`
+- `3.0-Investor-Deck/SPRINT-0-EXTRACTION-REPORT.md`
+
+---
+
+## КОНФИГУРАЦИЯ МИГРАЦИИ
+
+### Canonical locations
+
+```
+Фазы/1-Design/       ← canonical для Design документов
+Фазы/2-Implementation/ ← canonical для Implementation документов
+MKTG/                 ← canonical для Marketing документов (на ветке track/marketing-investor)
+Фазы/3-Marketing/     ← УДАЛИТЬ после миграции на обеих ветках
+DEV/                  ← УДАЛИТЬ после миграции (content в Фазы/)
+```
+
+### Правила merge при конфликтах версий
+
+| Файл | Версия в Фазы/ | Версия в DEV/ | Решение |
+|------|---------------|---------------|---------|
+| `02-Data-Model.md` | v3.1 | v3.2 (новее) | **Взять DEV/ версию** |
+| `07-Architecture-Change-Log-v14.2.md` | N/A | new | **Копировать из DEV/** |
+| shared files | идентичны | идентичны | Без изменений |
+| marketing shared | идентичны (кроме путей) | идентичны (кроме путей) | **Взять MKTG/ версию** (уже canonical) |
+
+---
+
+## ЭТАП 1: `.gitignore` + очистка от артефактов (БЕЗОПАСНО)
+
+**Риск навигации:** 0
+**Риск потери данных:** 0
+
+### Команды
+
+```bash
+# 1. Создать .gitignore
+cat > .gitignore << 'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+*.egg
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+
+# Backup files
+*.bak
+*.backup
+
+# Generated docs
+*_Страницы.pdf
+*.html
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Local config
+.gigacode/settings.json.orig
+EOF
+
+# 2. Удалить из git index (НО НЕ с диска — пользователь может использовать)
+git rm --cached -r src/backend/src/__pycache__/ 2>/dev/null || true
+git rm --cached -r src/backend/tests/__pycache__/ 2>/dev/null || true
+git rm --cached -r src/backend/alembic/versions/__pycache__/ 2>/dev/null || true
+git rm --cached -r Мультиагентная-команда/__pycache__/ 2>/dev/null || true
+git rm --cached -r Мультиагентная-команда/agents/__pycache__/ 2>/dev/null || true
+git rm --cached -r Мультиагентная-команда/clients/__pycache__/ 2>/dev/null || true
+git rm --cached -r Мультиагентная-команда/config/__pycache__/ 2>/dev/null || true
+git rm --cached -r Мультиагентная-команда/orchestrator/__pycache__/ 2>/dev/null || true
+git rm --cached -r src/backend/.coverage 2>/dev/null || true
+git rm --cached src/backend/.DS_Store 2>/dev/null || true
+git rm --cached src/backend/alembic/.DS_Store 2>/dev/null || true
+
+# 3. Commit
+git add .gitignore
+git commit -m "fix: add .gitignore, remove tracked build artifacts (pycache, .DS_Store, .coverage)"
+```
+
+### Почему безопасно
+- Только удаляет скомпилированные артефакты из git
+- Исходный код untouched
+- Markdown файлы untouched
+- Ни одна ссылка не затронута
+
+---
+
+## ЭТАП 2: Consolidate `DEV/` → `Фазы/` (С РИskom)
+
+**Риск навигации:** Средний — нужно обновить ссылки на `DEV/INDEX.md`
+**Риск потери данных:** Низкий — все уникальные файлы сохранены
+
+### Шаг 2.1: Merge unique files из `DEV/1-Design/`
+
+```bash
+# 1. Скопировать уникальный файл в canonical location
+cp "DEV/1-Design/07-Architecture-Change-Log-v14.2.md" "Фазы/1-Design/07-Architecture-Change-Log-v14.2.md"
+
+# 2. Обновить 02-Data-Model.md (DEV v3.2 → Фазы v3.1, взять DEV)
+cp "DEV/1-Design/02-Data-Model.md" "Фазы/1-Design/02-Data-Model.md"
+```
+
+### Шаг 2.2: Merge unique files из `DEV/2-Implementation/`
+
+```bash
+cp "DEV/2-Implementation/APP-STORE-ANDROID-PREP.md" "Фазы/2-Implementation/"
+cp "DEV/2-Implementation/APP-STORE-IOS-PREP.md" "Фазы/2-Implementation/"
+cp "DEV/2-Implementation/COMPLIANCE-AUDIT-152FZ.md" "Фазы/2-Implementation/"
+cp "DEV/2-Implementation/DPA-TEMPLATE.md" "Фазы/2-Implementation/"
+cp "DEV/2-Implementation/FAKE-REGISTRY.md" "Фазы/2-Implementation/"
+cp "DEV/2-Implementation/PRIVACY-POLICY.md" "Фазы/2-Implementation/"
+cp "DEV/2-Implementation/SPRINT-6-PRE-RELEASE-CHECKLIST.md" "Фазы/2-Implementation/"
+
+# 2.5: Слить 2.5-Design-Approval (DEV имеет WORK-PROCESSES-v1.0.md, Фазы — нет)
+# Проверить идентичность:
+diff "Фазы/2-Implementation/2.5-Design-Approval/WORK-PROCESSES-v1.0.md" "DEV/2-Implementation/2.5-Design-Approval/WORK-PROCESSES-v1.0.md"
+# Если diff пуст — ничего не делать, файлы идентичны
+# Если есть различия — взять более актуальную версию
+```
+
+### Шаг 2.3: Merge `DEV/INDEX.md` content → `DEVELOPMENT-PROTOCOL.md`
+
+```bash
+# Читаем DEV/INDEX.md и добавляем его content в DEVELOPMENT-PROTOCOL.md
+# Или создаём symlink
+ln -s "DEVELOPMENT-PROTOCOL.md" "DEV-PROTOCOL-LINK.md" 2>/dev/null || true
+```
+
+### Шаг 2.4: Обновить ВСЕ ссылки с `DEV/` на `Фазы/`
+
+```bash
+# Найти все файлы, ссылающиеся на DEV/
+grep -rl 'DEV/1-Design\|DEV/2-Implementation\|DEV/INDEX' --include='*.md' . 2>/dev/null | grep -v '.git' | grep -v 'bz-conveyor'
+
+# Обновить ссылки в найденных файлах
+# Например в PROJECT-CONTEXT.md:
+# Заменить "Фазы/1-Design/" на "Фазы/1-Design/" (без изменений, это тот же путь)
+# Удалить ссылки на DEV/INDEX.md
+```
+
+### Шаг 2.5: Проверка
+
+```bash
+# Убедиться что все файлы скопированы
+ls "Фазы/1-Design/07-Architecture-Change-Log-v14.2.md"
+ls "Фазы/2-Implementation/APP-STORE-ANDROID-PREP.md"
+ls "Фазы/2-Implementation/APP-STORE-IOS-PREP.md"
+ls "Фазы/2-Implementation/COMPLIANCE-AUDIT-152FZ.md"
+ls "Фазы/2-Implementation/DPA-TEMPLATE.md"
+ls "Фазы/2-Implementation/FAKE-REGISTRY.md"
+ls "Фазы/2-Implementation/PRIVACY-POLICY.md"
+ls "Фазы/2-Implementation/SPRINT-6-PRE-RELEASE-CHECKLIST.md"
+```
+
+### Шаг 2.6: Commit
+
+```bash
+git add "Фазы/1-Design/07-Architecture-Change-Log-v14.2.md"
+git add "Фазы/2-Implementation/APP-STORE-*.md"
+git add "Фазы/2-Implementation/COMPLIANCE-AUDIT-152FZ.md"
+git add "Фазы/2-Implementation/DPA-TEMPLATE.md"
+git add "Фазы/2-Implementation/FAKE-REGISTRY.md"
+git add "Фазы/2-Implementation/PRIVACY-POLICY.md"
+git add "Фазы/2-Implementation/SPRINT-6-PRE-RELEASE-CHECKLIST.md"
+git add "Фазы/1-Design/02-Data-Model.md"
+git commit -m "migrate: consolidate DEV/ → Фазы/, merge unique design & implementation docs"
+```
+
+### Шаг 2.7: Удалить `DEV/` (ТОЛЬКО после commit и проверки)
+
+```bash
+# ВАЖНО: Сначала проверить, что все файлы доступны в Фазы/
+# Затем удалить
+rm -rf DEV/
+git add -A
+git rm -r DEV/ 2>/dev/null || true
+git commit -m "remove: deleted duplicate DEV/ directory, all content migrated to Фазы/"
+```
+
+---
+
+## ЭТАП 3: Consolidate `MKTG/` ↔ `Фазы/3-Marketing/`
+
+**Риск навигации:** Средний — нужно обновить ссылки
+**Риск потери данных:** Низкий — уникальные файлы перенесены
+
+### Шаг 3.1: Скопировать уникальные файлы из `Фазы/3-Marketing/` в `MKTG/`
+
+```bash
+# MKTG/ canonical для branch track/marketing-investor
+mkdir -p MKTG/3.0-Investor-Deck
+
+cp "Фазы/3-Marketing/3.0-Investor-Deck/INVESTOR-DECK-OUTLINE.md" "MKTG/3.0-Investor-Deck/"
+cp "Фазы/3-Marketing/3.0-Investor-Deck/SPRINT-0-EXTRACTION-REPORT.md" "MKTG/3.0-Investor-Deck/"
+```
+
+### Шаг 3.2: `MKTG/BRANCH-INDEX.md` — исправить номер ветки
+
+```bash
+# Изменить:
+# **Ветка Git:** `feature/investor-track`
+# На:
+# **Ветка Git:** `track/marketing-investor`
+```
+
+### Шаг 3.3: Commit на ветке `track/marketing-investor`
+
+```bash
+git add MKTG/
+git commit -m "migrate: consolidate MKTG/, merge unique Фазы/3-Marketing files (INVESTOR-DECK-OUTLINE, SPRINT-0-EXTRACTION)"
+```
+
+### Шаг 3.4: Удалить `Фазы/3-Marketing/` на обеих ветках
+
+```bash
+# На ветке track/development:
+rm -rf "Фазы/3-Marketing/"
+git add -A
+git rm -r "Фазы/3-Marketing/" 2>/dev/null || true
+git commit -m "remove: deleted duplicate Фазы/3-Marketing/, all content consolidated in MKTG/"
+
+# На ветке track/marketing-investor — аналогично, но там Фазы/3-Marketing/ может быть tracked
+git rm -r "Фазы/3-Marketing/" 2>/dev/null || true
+git commit -m "remove: deleted duplicate Фазы/3-Marketing/, all content consolidated in MKTG/"
+```
+
+---
+
+## ЭТАП 4: Fix broken references
+
+### P1-1: `CHECKPOINT.md` → `DEV-CHECKPOINT.md`
+
+```bash
+# Вариант: symlink (самый безопасный — не требует правки 28 файлов)
+ln -s "DEV-CHECKPOINT.md" "CHECKPOINT.md"
+
+# ИЛИ: заменить ссылки во всех файлах
+grep -rl 'CHECKPOINT\.md' --include='*.md' . 2>/dev/null | grep -v '.git' | grep -v 'bz-conveyor' | grep -v 'MKTG-CHECKPOINT\|ARTIFACT-AUDIT' | xargs sed -i '' 's/\`CHECKPOINT\.md\`/\`DEV-CHECKPOINT.md\`/g'
+```
+
+### P1-2: `source-documents/` → root
+
+```bash
+# В PROJECT-CONTEXT.md:
+# Заменить "source-documents/" на корень (файлы в корне)
+# Заменить ссылку в секции Quick Links
+```
+
+### P1-7: Имя ветки в `MKTG/BRANCH-INDEX.md`
+
+```bash
+# Заменить 'feature/investor-track' на 'track/marketing-investor'
+```
+
+---
+
+## ЭТАП 5: Файлы с пробелами в именах (Финальный шаг)
+
+**Делать ТОЛЬКО после завершения ЭТАПОВ 1-4**
+
+```bash
+# Список файлов для переименования (только tracked)
+FILES=(
+  "Бизнес-требования к AI-агенту Автоконсультант АвтоКулибин _ Страницы.pdf"
+  "Бизнес-требования к AI-агенту Автоконсультант АвтоКулибин.html"
+  "Изменения v2 (финал) к БТ. AI-агент Автоконсультант АвтоКулибин (DTSNSSUM-4) _ Страницы.pdf"
+  "Изменения v2 (финал) к БТ. AI-агент Автоконсультант АвтоКулибин (DTSNSSUM-4).html"
+  "Изменения v2 (финал) к СТ. AI-агент Автоконсультант АвтоКулибин (DTSNSSUM-8) _ Страницы.pdf"
+  "Изменения v2 (финал) к СТ. AI-агент Автоконсультант АвтоКулибин (DTSNSSUM-8).html"
+  "Контекст. Намерения создать AI-агент Автоконсультант АвтоКулибин _ Страницы.pdf"
+  "Контекст. Намерения создать AI-агент Автоконсультант АвтоКулибин.html"
+  "План-проекта.md"
+  "Системные требования. AI-агент Автоконсультант АвтоКулибин _ Страницы.pdf"
+  "Системные требования. AI-агент Автоконсультант АвтоКулибин.html"
+)
+
+# РENAME + UPDATE LINKS
+# Пример для одного файла:
+NEW_NAME="Бизнес-требования-AI-агент-АвтоКулибин.pdf"
+git mv "Бизнес-требования к AI-агенту Автоконсультант АвтоКулибин _ Страницы.pdf" "$NEW_NAME"
+
+# Обновить ссылки во всех markdown файлах
+grep -rl 'Бизнес-требования к AI-агенту Автоконсультант АвтоКулибин _ Страницы\.pdf' --include='*.md' . 2>/dev/null | grep -v '.git' | xargs sed -i '' 's/Бизнес-требования к AI-агенту Автоконсультант АвтоКулибин _ Страницы\.pdf/Бизнес-требования-AI-агент-АвтоКулибин.pdf/g'
+```
+
+---
+
+## АНАЛИЗ ПРИЧИН ВОЗМОЖНЫХ ПРОБЛЕМ
+
+### Сценарий 1: Потеря `02-Data-Model.md` v3.1
+
+**Причина:** Взят файл из `Фазы/1-Design/` вместо `DEV/1-Design/`
+
+**Диагностика:**
+```bash
+# Проверить текущую версию
+grep "^**Версия:**" "Фазы/1-Design/02-Data-Model.md"
+# Должно быть: 3.2 (v14.2)
+```
+
+**Восстановление:**
+```bash
+git checkout HEAD~1 -- "Фазы/1-Design/02-Data-Model.md"
+```
+
+### Сценарий 2: Потеря `07-Architecture-Change-Log-v14.2.md`
+
+**Причина:** Файл скопирован не был, а удалён из `DEV/` до commit
+
+**Диагностика:**
+```bash
+git log --all --oneline -- "Фазы/1-Design/07-Architecture-Change-Log-v14.2.md"
+```
+
+**Восстановление:**
+```bash
+# Если на другой ветке сохранился
+git show stash:"DEV/1-Design/07-Architecture-Change-Log-v14.2.md" > "Фазы/1-Design/07-Architecture-Change-Log-v14.2.md"
+# ИЛИ
+git checkout stash -- "DEV/1-Design/07-Architecture-Change-Log-v14.2.md"
+```
+
+### Сценарий 3: Ссылки на `DEV/` стали битыми
+
+**Причина:** Файлы перемещены в `Фазы/`, но ссылки в других файлах не обновлены
+
+**Диагностика:**
+```bash
+# Найти все битые ссылки на DEV/
+grep -rn '\[.*\](\.\./DEV/\|DEV/' --include='*.md' . 2>/dev/null | grep -v '.git'
+```
+
+**Восстановление:**
+```bash
+# Обновить ссылки
+grep -rl 'DEV/1-Design\|DEV/2-Implementation\|DEV/INDEX' --include='*.md' . 2>/dev/null | grep -v '.git' | grep -v 'bz-conveyor' | xargs sed -i '' 's|DEV/1-Design/|Фазы/1-Design/|g'
+grep -rl 'DEV/1-Design\|DEV/2-Implementation\|DEV/INDEX' --include='*.md' . 2>/dev/null | grep -v '.git' | grep -v 'bz-conveyor' | xargs sed -i '' 's|DEV/2-Implementation/|Фазы/2-Implementation/|g'
+```
+
+### Сценарий 4: Потеря 5 директорий MKTG (3.1-3.5) на ветке MKTG
+
+**Причина:** Удалена `Фазы/3-Marketing/` на ветке MKTG, где `MKTG/3.x/` не tracked
+
+**Диагностика:**
+```bash
+git diff --name-status HEAD~1
+```
+
+**Восстановление:**
+```bash
+git reset --hard HEAD~1
+```
+
+### Сценарий 5: `CHECKPOINT.md` всё ещё битая после symlink
+
+**Причина:** Символическая ссылка не создалась (permissions, macOS)
+
+**Диагностика:**
+```bash
+ls -la CHECKPOINT.md
+file CHECKPOINT.md
+```
+
+**Восстановление:**
+```bash
+# Создать symlink вручную
+ln -sf "DEV-CHECKPOINT.md" "CHECKPOINT.md"
+# Или создать empty file с переадресацией
+echo "# CHECKPOINT.md → см. [DEV-CHECKPOINT.md](DEV-CHECKPOINT.md)" > CHECKPOINT.md
+git add CHECKPOINT.md
+git commit -m "fix: recreate CHECKPOINT.md symlink"
+```
+
+---
+
+## ПОСЛЕДОВАТЕЛЬНОСТЬ ВЫПОЛНЕНИЯ
+
+```
+Этап 1: .gitignore              → 0% риск, безопасно
+Этап 2: DEV/ → Фазы/           → средний риск, merge unique files
+Этап 3: MKTG/ consolidation     → средний риск, merge unique files  
+Этап 4: Broken references       → низкий риск, replace strings
+Этап 5: File renaming           → высокий риск, last step
+```
+
+### Ключевые точки проверки (Gates)
+
+| После этапа | Проверка | Команда |
+|-------------|----------|---------|
+| После Этапа 1 | Нет .pyc в git | `git ls-files '*\.pyc'` → должен быть пуст |
+| После Этапа 2 | Все 8 файлов существуют | `ls "Фазы/2-Implementation/APP-STORE-*.md"` |
+| После Этапа 2 | `02-Data-Model.md` v3.2 | `grep "^**Версия:**" "Фазы/1-Design/02-Data-Model.md"` |
+| После Этапа 3 | `INVESTOR-DECK-OUTLINE.md` в MKTG | `ls MKTG/3.0-Investor-Deck/INVESTOR-DECK-OUTLINE.md` |
+| После Этапа 4 | Нет битых ссылок на CHECKPOINT | `grep -rl '\`CHECKPOINT\.md\`' --include='*.md' .` |
+| После Этапа 5 | Нет файлов с пробелами tracked | `git ls-files | grep ' '` |
