@@ -1,0 +1,24 @@
+{
+  "name": "autokulibin-web-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright UI tests for АвтоКулибин Web SPA",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:auth": "playwright test tests/auth",
+    "test:parts": "playwright test tests/parts",
+    "test:diagnosis": "playwright test tests/diagnosis",
+    "test:navigation": "playwright test tests/navigation",
+    "test:errors": "playwright test tests/errors",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:server": "node utils/test-server.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "typescript": "^5.9.3"
+  }
+}

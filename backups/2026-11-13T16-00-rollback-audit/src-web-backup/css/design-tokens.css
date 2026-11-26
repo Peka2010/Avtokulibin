@@ -1,0 +1,95 @@
+/*
+ * Design Tokens — AutoKulibin Web
+ * Based on 12-Design-Tokens.md (Phase 1.3)
+ * All values match iOS (SF Pro) + Android (Roboto) implementations.
+ *
+ * Usage: @import or include this file in your HTML.
+ */
+
+:root {
+  /* ========== Primary ========== */
+  --ak-primary: #1A73E8;
+  --ak-primary-light: #E8F0FE;
+  --ak-primary-dark: #1557B0;
+  --ak-on-primary: #FFFFFF;
+
+  /* ========== Secondary ========== */
+  --ak-secondary: #5F6368;
+  --ak-secondary-light: #F1F3F4;
+  --ak-secondary-dark: #3C4043;
+  --ak-on-secondary: #FFFFFF;
+
+  /* ========== Confidence Score ========== */
+  --ak-confidence-high: #22C55E;
+  --ak-confidence-high-bg: #DCFCE7;
+  --ak-confidence-medium: #EAB308;
+  --ak-confidence-medium-bg: #FEF9C3;
+  --ak-confidence-low: #EF4444;
+  --ak-confidence-low-bg: #FEE2E2;
+  --ak-on-confidence-high: #FFFFFF;
+  --ak-on-confidence-medium: #713F12;
+  --ak-on-confidence-low: #FFFFFF;
+
+  /* ========== Warning & Semantic ========== */
+  --ak-warning: #F59E0B;
+  --ak-warning-text: #92400E;
+  --ak-warning-icon: #DC2626;
+  --ak-info: #3B82F6;
+  --ak-success: #16A34A;
+
+  /* ========== Text ========== */
+  --ak-text-primary: #202124;
+  --ak-text-secondary: #5F6368;
+  --ak-text-hint: #9AA0A6;
+  --ak-text-disabled: #BDC1C6;
+  --ak-text-on-dark: #FFFFFF;
+
+  /* ========== Background ========== */
+  --ak-bg-primary: #FFFFFF;
+  --ak-bg-secondary: #F8F9FA;
+  --ak-bg-tertiary: #F1F3F4;
+  --ak-bg-overlay: rgba(60, 64, 67, 0.5);
+
+  /* ========== Border ========== */
+  --ak-border-primary: #DADCE0;
+  --ak-border-focus: #1A73E8;
+  --ak-border-error: #D32F2F;
+
+  /* ========== Spacing (all multiples of 4) ========== */
+  --ak-spacing-xs: 4px;
+  --ak-spacing-sm: 8px;
+  --ak-spacing-md: 16px;
+  --ak-spacing-lg: 24px;
+  --ak-spacing-xl: 32px;
+  --ak-spacing-2xl: 48px;
+  --ak-spacing-3xl: 64px;
+
+  /* ========== Border Radius ========== */
+  --ak-radius-sm: 4px;
+  --ak-radius-md: 8px;
+  --ak-radius-lg: 12px;
+  --ak-radius-xl: 16px;
+  --ak-radius-full: 9999px;
+
+  /* ========== Elevation ========== */
+  --ak-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ak-elevation-2: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --ak-elevation-3: 0 4px 8px rgba(0, 0, 0, 0.12);
+  --ak-elevation-4: 0 8px 16px rgba(0, 0, 0, 0.14);
+  --ak-elevation-6: 0 12px 24px rgba(0, 0, 0, 0.16);
+
+  /* ========== Animation ========== */
+  --ak-animation-fast: 150ms;
+  --ak-animation-normal: 250ms;
+  --ak-animation-slow: 400ms;
+
+  /* ========== Dimensions ========== */
+  --ak-icon-sm: 16px;
+  --ak-icon-md: 20px;
+  --ak-icon-lg: 24px;
+  --ak-icon-xl: 32px;
+  --ak-button-height-sm: 36px;
+  --ak-button-height-md: 48px;
+  --ak-button-height-lg: 56px;
+  --ak-input-height: 48px;
+}

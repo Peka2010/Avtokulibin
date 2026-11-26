@@ -1,0 +1,165 @@
+{
+  "framework": "autokulibin-sdd",
+  "version": "1.0.0",
+  "name": "АвтоКулибин Spec-Driven Development",
+  "description": "Spec-Driven Development framework configuration for AutoKulibin DTSNSSUM project. All implementation must reference and validate against specs in the specs/ directory.",
+  "last_updated": "2026-11-13",
+  "specs_directory": "specs",
+  "changes_directory": "changes",
+  "spec_structure": {
+    "per_feature_isolation": true,
+    "frontmatter_required": true,
+    "platforms": ["web", "ios", "android"],
+    "screen_spec_structure": {
+      "shared": "spec.md — Common: wireframes, fields, validation, states, transitions, API, support button",
+      "web": "web/spec.md — Platform: HTML structure, CSS classes, JS API, router, ARIA",
+      "ios": "ios/spec.md — Platform: SwiftUI Views, NavigationStack, SF Symbols, Accessibility",
+      "android": "android/spec.md — Platform: @Composables, NavController, Material3, Accessibility"
+    },
+    "frontmatter_schema": {
+      "spec": "string (feature identifier)",
+      "version": "string (semantic versioning, e.g. '1.0.0')",
+      "status": "string (draft | review | approved | implemented | deprecated)",
+      "owner": "string (agent role or team)",
+      "approved_by": "string (PO name or 'Product Owner')",
+      "approved_date": "string (YYYY-MM-DD)",
+      "last_updated": "string (YYYY-MM-DD)",
+      "scope": "array of strings (feature areas)",
+      "related_tasks": "array of strings (task IDs like FE-001, BE-001)",
+      "related_tests": "array of strings (test file paths)",
+      "related_specs": "array of strings (other spec file paths this depends on)",
+      "change_log": "array of objects [{date, version, description}]"
+    },
+    "status_meanings": {
+      "draft": "Spec is being written, not ready for implementation",
+      "review": "Spec is complete, awaiting PO/architect review",
+      "approved": "Spec is reviewed and approved, ready for implementation",
+      "implemented": "Spec is fully implemented, verified by tests",
+      "deprecated": "Spec is superseded by newer version"
+    }
+  },
+  "validation": {
+    "openapi": {
+      "enabled": true,
+      "tool": "openapi-spec-validator",
+      "specs": [
+        "specs/api/01-API-Contract.yaml"
+      ],
+      "strict_mode": true
+    },
+    "spec_metadata": {
+      "enabled": true,
+      "tool": "specs/scripts/validate-spec-metadata.py",
+      "required_fields": ["spec", "version", "status", "owner", "last_updated"]
+    },
+    "screen_specs": {
+      "enabled": true,
+      "tool": "markdownlint",
+      "required_sections": ["wireframe", "fields", "validation", "states", "transitions", "api_mapping"]
+    }
+  },
+  "quality_gates": {
+    "api_contracts": {
+      "must_have": ["openapi", "paths", "schemas", "security", "responses"],
+      "validation": "openapi-spec-validator --strict"
+    },
+    "screen_specs": {
+      "must_have": ["wireframe", "fields", "validation", "states", "transitions", "support_button"],
+      "validation": "Each screen MUST have [⚙️] support button per Support-Feature-Design.md"
+    },
+    "data_models": {
+      "must_have": ["entities", "relationships", "fields", "types", "constraints"],
+      "validation": "Mermaid ERD + field-level type check"
+    },
+    "state_machines": {
+      "must_have": ["states", "transitions", "triggers", "guards", "actions"],
+      "validation": "Mermaid state diagram + coverage check"
+    }
+  },
+  "spec_lifecycle": {
+    "creation": {
+      "step_1": "Agent creates initial spec in specs/{feature}/spec.md with status: draft",
+      "step_2": "Spec frontmatter includes scope, owner, related_tasks (empty)",
+      "step_3": "Spec content follows template for feature type (api | screen | data | integration)"
+    },
+    "review": {
+      "step_1": "Agent changes status to review",
+      "step_2": "PO/architect reviews spec content and metadata",
+      "step_3": "Review feedback logged in changes/CR-{n}.md"
+    },
+    "approval": {
+      "step_1": "PO approves, changes status to approved",
+      "step_2": "approved_by, approved_date set in frontmatter",
+      "step_3": "Spec is frozen — per RULE-4 Frozen Design"
+    },
+    "implementation": {
+      "step_1": "Implementing agent reads spec, implements code",
+      "step_2": "Agent updates related_tasks and related_tests in frontmatter",
+      "step_3": "Agent changes status to implemented when all tasks verified"
+    },
+    "deprecation": {
+      "step_1": "Change request created in changes/CR-{n}.md",
+      "step_2": "New version created (e.g. spec-v2.md)",
+      "step_3": "Old spec status changed to deprecated",
+      "step_4": "Change log updated with migration notes"
+    }
+  },
+  "agent_workflow": {
+    "architect_agent": {
+      "responsibilities": [
+        "Create and maintain API contracts (specs/api/)",
+        "Create and maintain data models (specs/data-model/)",
+        "Create and maintain state machines (specs/data-model/)",
+        "Validate spec compliance before handoff"
+      ]
+    },
+    "designer_agent": {
+      "responsibilities": [
+        "Create and maintain screen specs (specs/screens/{feature}/)",
+        "Ensure all screens have support button per Support-Feature-Design.md",
+        "Include wireframes, fields, validation, states, transitions",
+        "Validate screen specs against Screen-Forms-Specification master"
+      ]
+    },
+    "backend_agent": {
+      "responsibilities": [
+        "Read specs/api/ contracts before implementation",
+        "Implement endpoints matching OpenAPI spec exactly",
+        "Update spec frontmatter related_tasks after implementation",
+        "Run openapi-spec-validator before committing"
+      ]
+    },
+    "frontend_agent": {
+      "responsibilities": [
+        "Read specs/screens/{feature}/ specs before implementation",
+        "Implement screens matching wireframes, fields, states exactly",
+        "Update spec frontmatter related_tasks after implementation",
+        "Run Playwright tests to verify spec compliance"
+      ]
+    },
+    "qa_agent": {
+      "responsibilities": [
+        "Validate implementation against spec (API + screen specs)",
+        "Run spec validation scripts (openapi-spec-validator, metadata checker)",
+        "Update spec status to implemented when verified",
+        "Log spec drift in changes/ if found"
+      ]
+    }
+  },
+  "traceability": {
+    "spec_to_task": "Each spec frontmatter.related_tasks maps to SberTrack/JIRA tickets",
+    "spec_to_test": "Each spec frontmatter.related_tests maps to test files that verify compliance",
+    "spec_to_code": "Implementation files should reference spec path in comments or docstrings",
+    "spec_to_bug": "Bugs that violate spec must reference spec file and section in BUG-TRACKER.md"
+  },
+  "ci_integration": {
+    "pipeline_step": "spec-validate",
+    "steps": [
+      "openapi-spec-validator specs/api/01-API-Contract.yaml",
+      "python specs/scripts/validate-spec-metadata.py specs/",
+      "markdownlint specs/screens/ --config .markdownlint-cli2.yaml"
+    ],
+    "block_on_failure": true,
+    "failure_message": "Spec validation failed. Fix spec or update spec status to draft."
+  }
+}

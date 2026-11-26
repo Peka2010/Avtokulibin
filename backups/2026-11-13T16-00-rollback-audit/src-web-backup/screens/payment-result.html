@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АвтоКулибин — Оплата успешна</title>
+  <link rel="stylesheet" href="../css/design-tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <style>.icon { display: inline-block; width: 24px; height: 24px; fill: currentColor; }</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a href="../index.html#dashboard" class="app-header__logo">
+        <svg class="icon icon--lg" viewBox="0 0 24 24" style="color:var(--ak-primary)"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+        <span class="app-header__logo-text">АвтоКулибин</span>
+      </a>
+    </header>
+    <div class="app-layout">
+      <nav class="app-sidebar">
+        <ul class="app-sidebar__nav">
+          <li><a href="../index.html#dashboard" class="app-sidebar__item"><svg class="icon icon--md" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span class="app-sidebar__label">Мои авто</span></a></li>
+          <li><a href="../index.html#billing" class="app-sidebar__item app-sidebar__item--active"><svg class="icon icon--md" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span class="app-sidebar__label">Оплата</span></a></li>
+        </ul>
+      </nav>
+      <main class="app-main">
+        <div class="screen">
+          <div style="text-align:center; max-width:500px; margin:0 auto;">
+            <div style="width:80px; height:80px; border-radius:50%; background:var(--ak-confidence-high-bg); display:flex; align-items:center; justify-content:center; margin:0 auto 24px;">
+              <svg class="icon icon--xl" viewBox="0 0 24 24" style="color:var(--ak-success); width:48px; height:48px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <h1 style="margin-bottom:8px;">Оплата прошла успешно</h1>
+            <p class="body-medium" style="color:var(--ak-text-secondary); margin-bottom:32px;">Диагностика «Стучит подвеска» активирована</p>
+
+            <div class="ak-card" style="text-align:left; margin-bottom:32px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                <span class="body-medium" style="color:var(--ak-text-secondary);">ID платежа:</span>
+                <span class="body-medium">pay-2026-1105-001</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                <span class="body-medium" style="color:var(--ak-text-secondary);">Сумма:</span>
+                <span class="body-medium" style="font-weight:500;">290 ₽</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                <span class="body-medium" style="color:var(--ak-text-secondary);">Способ:</span>
+                <span class="body-medium">СБП</span>
+              </div>
+              <div style="display:flex; justify-content:space-between;">
+                <span class="body-medium" style="color:var(--ak-text-secondary);">Дата:</span>
+                <span class="body-medium">5 ноя 2026, 14:32</span>
+              </div>
+            </div>
+
+            <button class="ak-button ak-button--primary ak-button--block" style="margin-bottom:12px;" onclick="window.location.href='../index.html#diagnosis-result'">Перейти к диагностике</button>
+            <button class="ak-button ak-button--secondary ak-button--block">Чек на email</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
