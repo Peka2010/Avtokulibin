@@ -1,0 +1,11 @@
+# Playwright cache
+playwright-report/
+test-results.json
+playwright/.cache/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+*.log

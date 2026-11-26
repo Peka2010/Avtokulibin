@@ -1,0 +1,151 @@
+/*
+ * Base Styles — AutoKulibin Web
+ * Reset + global typography + link/button defaults.
+ */
+
+/* ========== Reset ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ak-text-primary);
+  background-color: var(--ak-bg-primary);
+  min-height: 100vh;
+}
+
+/* ========== Typography (matching design tokens) ========== */
+h1,
+.heading-large {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+h2,
+.heading-medium {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.33;
+}
+
+h3,
+.heading-small {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.body-large {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.41;
+}
+
+.body-medium {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.33;
+}
+
+.body-small {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.23;
+}
+
+.button-text {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.41;
+}
+
+.overline {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ========== Links ========== */
+a {
+  color: var(--ak-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--ak-primary-dark);
+}
+
+/* ========== Images & SVGs ========== */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ========== Focus styles ========== */
+*:focus-visible {
+  outline: 2px solid var(--ak-border-focus);
+  outline-offset: 2px;
+}
+
+/* ========== Scrollbar styling (subtle) ========== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ak-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ak-secondary-light);
+  border-radius: var(--ak-radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ak-secondary);
+}
+
+/* ========== Utility classes ========== */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-primary { color: var(--ak-text-primary); }
+.text-secondary { color: var(--ak-text-secondary); }
+.text-hint { color: var(--ak-text-hint); }
+.bg-primary { background-color: var(--ak-bg-primary); }
+.bg-secondary { background-color: var(--ak-bg-secondary); }
+.bg-tertiary { background-color: var(--ak-bg-tertiary); }
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
