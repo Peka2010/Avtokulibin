@@ -1,0 +1,7 @@
+# This file is used to override default values with your local configuration.
+# Copy this file to `local.properties` and fill in your paths.
+# Example:
+# sdk.dir=/Users/yourusername/Library/Android/sdk
+# sdk.dir=/home/yourusername/Android/Sdk
+# sdk.dir=C:/Users/yourusername/AppData/Local/Android/Sdk
+sdk.dir=

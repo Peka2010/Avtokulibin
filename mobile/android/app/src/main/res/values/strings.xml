@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">АвтоКулибин</string>
+
+    <!-- Navigation labels -->
+    <string name="nav_diagnosis">Диагностика</string>
+    <string name="nav_parts">Запчасти</string>
+    <string name="nav_cars">Мои авто</string>
+    <string name="nav_techcards">Техкарты</string>
+    <string name="nav_profile">Профиль</string>
+
+    <!-- Auth -->
+    <string name="auth_login_title">Вход в АвтоКулибин</string>
+    <string name="auth_phone_hint">Номер телефона</string>
+    <string name="auth_send_code">Отправить код</string>
+    <string name="auth_verify_code">Введите код из SMS</string>
+    <string name="auth_resend_code">Отправить повторно через %1$s</string>
+
+    <!-- Garage -->
+    <string name="garage_empty">У вас пока нет автомобилей</string>
+    <string name="garage_add_car">Добавить автомобиль</string>
+    <string name="garage_add_title">Добавить автомобиль</string>
+
+    <!-- Diagnosis -->
+    <string name="diagnosis_start_title">Выберите автомобиль</string>
+    <string name="diagnosis_input_title">Опишите проблему</string>
+    <string name="diagnosis_streaming_title">Диагностика…</string>
+    <string name="diagnosis_result_title">Результат диагностики</string>
+    <string name="diagnosis_confirm">Подтвердить диагноз</string>
+
+    <!-- Parts -->
+    <string name="parts_search_hint">Поиск запчастей…</string>
+    <string name="parts_collections">Коллекции</string>
+
+    <!-- Tech Cards -->
+    <string name="techcards_empty">Техкарты пока не созданы</string>
+    <string name="techcard_download">Скачать DOCX</string>
+
+    <!-- Billing -->
+    <string name="billing_payment_pending">Ожидание оплаты</string>
+    <string name="billing_payment_success">Оплата прошла успешно</string>
+    <string name="billing_payment_fail">Оплата не прошла</string>
+
+    <!-- Profile -->
+    <string name="profile_settings">Настройки</string>
+    <string name="profile_logout">Выйти</string>
+
+    <!-- Common -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_save">Сохранить</string>
+    <string name="common_delete">Удалить</string>
+    <string name="common_refresh">Обновить</string>
+    <string name="common_error">Произошла ошибка</string>
+    <string name="common_loading">Загрузка…</string>
+    <string name="common_retry">Повторить</string>
+</resources>

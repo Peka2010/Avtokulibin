@@ -1,0 +1,659 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+/* AutoKulibin group */
+		AAAA00000000000000000001 /* AutoKulibinApp.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000001 /* AutoKulibinApp.swift */; };
+		AAAA00000000000000000002 /* MainTabView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000002 /* MainTabView.swift */; };
+/* Auth group */
+		AAAA00000000000000000003 /* LoginView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000003 /* LoginView.swift */; };
+		AAAA00000000000000000004 /* SMSCodeInputView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000004 /* SMSCodeInputView.swift */; };
+/* Diagnosis group */
+		AAAA00000000000000000005 /* DiagnosisStartView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000005 /* DiagnosisStartView.swift */; };
+		AAAA00000000000000000006 /* DiagnosisInputView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000006 /* DiagnosisInputView.swift */; };
+		AAAA00000000000000000007 /* DiagnosisInputViewWithCar.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000007 /* DiagnosisInputViewWithCar.swift */; };
+		AAAA00000000000000000008 /* DiagnosisModels.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000008 /* DiagnosisModels.swift */; };
+		AAAA00000000000000000009 /* DiagnosisResultView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000009 /* DiagnosisResultView.swift */; };
+		AAAA0000000000000000000A /* DiagnosisStreamingView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000000A /* DiagnosisStreamingView.swift */; };
+		AAAA0000000000000000000B /* DiagnosisViewModel.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000000B /* DiagnosisViewModel.swift */; };
+		AAAA0000000000000000000C /* DiagnosisHistoryView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000000C /* DiagnosisHistoryView.swift */; };
+		AAAA0000000000000000000D /* SSEClient.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000000D /* SSEClient.swift */; };
+/* Garage group */
+		AAAA0000000000000000000E /* GarageListView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000000E /* GarageListView.swift */; };
+		AAAA0000000000000000000F /* AddCarView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000000F /* AddCarView.swift */; };
+/* Parts group */
+		AAAA00000000000000000010 /* PartsSearchView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000010 /* PartsSearchView.swift */; };
+		AAAA00000000000000000011 /* PartsDetailView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000011 /* PartsDetailView.swift */; };
+		AAAA00000000000000000012 /* CollectionsView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000012 /* CollectionsView.swift */; };
+		AAAA00000000000000000013 /* PartsModels.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000013 /* PartsModels.swift */; };
+		AAAA00000000000000000014 /* PartsViewModel.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000014 /* PartsViewModel.swift */; };
+/* TechCards group */
+		AAAA00000000000000000015 /* TechCardListView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000015 /* TechCardListView.swift */; };
+		AAAA00000000000000000016 /* TechCardDetailView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000016 /* TechCardDetailView.swift */; };
+		AAAA00000000000000000017 /* TechCardModels.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000017 /* TechCardModels.swift */; };
+		AAAA00000000000000000018 /* TechCardViewModel.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000018 /* TechCardViewModel.swift */; };
+/* Billing group */
+		AAAA00000000000000000019 /* PaymentFlowView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000019 /* PaymentFlowView.swift */; };
+		AAAA0000000000000000001A /* PaymentResultView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000001A /* PaymentResultView.swift */; };
+		AAAA0000000000000000001B /* BillingModels.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000001B /* BillingModels.swift */; };
+		AAAA0000000000000000001C /* BillingViewModel.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000001C /* BillingViewModel.swift */; };
+/* Profile group */
+		AAAA0000000000000000001D /* ProfileView.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000001D /* ProfileView.swift */; };
+		AAAA0000000000000000001E /* ProfileModels.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000001E /* ProfileModels.swift */; };
+		AAAA0000000000000000001F /* ProfileViewModel.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000001F /* ProfileViewModel.swift */; };
+/* Shared group */
+		AAAA00000000000000000020 /* NavigationRoutes.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000020 /* NavigationRoutes.swift */; };
+		AAAA00000000000000000021 /* APIClient.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000021 /* APIClient.swift */; };
+		AAAA00000000000000000022 /* TokenRefresher.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000022 /* TokenRefresher.swift */; };
+		AAAA00000000000000000023 /* PersistentStore.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000023 /* PersistentStore.swift */; };
+		AAAA00000000000000000024 /* CachedCarEntity.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000024 /* CachedCarEntity.swift */; };
+		AAAA00000000000000000025 /* CachedDiagnosisEntity.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000025 /* CachedDiagnosisEntity.swift */; };
+		AAAA00000000000000000026 /* CachedPartEntity.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000026 /* CachedPartEntity.swift */; };
+		AAAA00000000000000000027 /* CachedTechCardEntity.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000027 /* CachedTechCardEntity.swift */; };
+		AAAA00000000000000000028 /* CachedCollectionEntity.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000028 /* CachedCollectionEntity.swift */; };
+		AAAA00000000000000000029 /* OfflineStore.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB00000000000000000029 /* OfflineStore.swift */; };
+		AAAA0000000000000000002A /* OfflineSync.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000002A /* OfflineSync.swift */; };
+		AAAA0000000000000000002B /* AKColors.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000002B /* AKColors.swift */; };
+		AAAA0000000000000000002C /* AKRadius.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000002C /* AKRadius.swift */; };
+		AAAA0000000000000000002D /* AKSpacing.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000002D /* AKSpacing.swift */; };
+		AAAA0000000000000000002E /* AKTypography.swift in AutoKulibin */ = {isa = PBXBuildFile; fileRef = BBBB0000000000000000002E /* AKTypography.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BBBB00000000000000000001 /* AutoKulibinApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoKulibinApp.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000002 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000003 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000004 /* SMSCodeInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSCodeInputView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000005 /* DiagnosisStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisStartView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000006 /* DiagnosisInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisInputView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000007 /* DiagnosisInputViewWithCar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisInputViewWithCar.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000008 /* DiagnosisModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisModels.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000009 /* DiagnosisResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisResultView.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000000A /* DiagnosisStreamingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisStreamingView.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000000B /* DiagnosisViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisViewModel.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000000C /* DiagnosisHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisHistoryView.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000000D /* SSEClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEClient.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000000E /* GarageListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageListView.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000000F /* AddCarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCarView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000010 /* PartsSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartsSearchView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000011 /* PartsDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartsDetailView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000012 /* CollectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionsView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000013 /* PartsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartsModels.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000014 /* PartsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartsViewModel.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000015 /* TechCardListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TechCardListView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000016 /* TechCardDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TechCardDetailView.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000017 /* TechCardModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TechCardModels.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000018 /* TechCardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TechCardViewModel.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000019 /* PaymentFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentFlowView.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000001A /* PaymentResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentResultView.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000001B /* BillingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingModels.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000001C /* BillingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingViewModel.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000001D /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000001E /* ProfileModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileModels.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000001F /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000020 /* NavigationRoutes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationRoutes.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000021 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000022 /* TokenRefresher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenRefresher.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000023 /* PersistentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentStore.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000024 /* CachedCarEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedCarEntity.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000025 /* CachedDiagnosisEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedDiagnosisEntity.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000026 /* CachedPartEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedPartEntity.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000027 /* CachedTechCardEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedTechCardEntity.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000028 /* CachedCollectionEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedCollectionEntity.swift; sourceTree = "<group>"; };
+		BBBB00000000000000000029 /* OfflineStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineStore.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000002A /* OfflineSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineSync.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000002B /* AKColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKColors.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000002C /* AKRadius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKRadius.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000002D /* AKSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKSpacing.swift; sourceTree = "<group>"; };
+		BBBB0000000000000000002E /* AKTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKTypography.swift; sourceTree = "<group>"; };
+/* Info.plist */
+		CCCC00000000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* Entitlements */
+		DDDD00000000000000000001 /* AutoKulibin.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AutoKulibin.entitlements; sourceTree = "<group>"; };
+/* Assets */
+		EEEE00000000000000000001 /* AutoKulibin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AutoKulibin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FFFF00000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GGGG00000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				GGGG00000000000000000002 /* AutoKulibin */,
+				GGGG00000000000000000003 /* AutoKulibinTests */,
+				GGGG00000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000002 /* AutoKulibin */ = {
+			isa = PBXGroup;
+			children = (
+				GGGG00000000000000000005 /* App */,
+				GGGG00000000000000000006 /* Screens */,
+				GGGG00000000000000000007 /* Shared */,
+				CCCC00000000000000000001 /* Info.plist */,
+				DDDD00000000000000000001 /* AutoKulibin.entitlements */,
+				EEEE00000000000000000002 /* Assets.xcassets */,
+			);
+			path = AutoKulibin;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000005 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000001 /* AutoKulibinApp.swift */,
+				BBBB00000000000000000002 /* MainTabView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000006 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				GGGG00000000000000000008 /* Auth */,
+				GGGG00000000000000000009 /* Diagnosis */,
+				GGGG0000000000000000000A /* Garage */,
+				GGGG0000000000000000000B /* Parts */,
+				GGGG0000000000000000000C /* TechCards */,
+				GGGG0000000000000000000D /* Billing */,
+				GGGG0000000000000000000E /* Profile */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000008 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000003 /* LoginView.swift */,
+				BBBB00000000000000000004 /* SMSCodeInputView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000009 /* Diagnosis */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000005 /* DiagnosisStartView.swift */,
+				BBBB00000000000000000006 /* DiagnosisInputView.swift */,
+				BBBB00000000000000000007 /* DiagnosisInputViewWithCar.swift */,
+				BBBB00000000000000000008 /* DiagnosisModels.swift */,
+				BBBB00000000000000000009 /* DiagnosisResultView.swift */,
+				BBBB0000000000000000000A /* DiagnosisStreamingView.swift */,
+				BBBB0000000000000000000B /* DiagnosisViewModel.swift */,
+				BBBB0000000000000000000C /* DiagnosisHistoryView.swift */,
+				BBBB0000000000000000000D /* SSEClient.swift */,
+			);
+			path = Diagnosis;
+			sourceTree = "<group>";
+		};
+		GGGG0000000000000000000A /* Garage */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB0000000000000000000E /* GarageListView.swift */,
+				BBBB0000000000000000000F /* AddCarView.swift */,
+			);
+			path = Garage;
+			sourceTree = "<group>";
+		};
+		GGGG0000000000000000000B /* Parts */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000010 /* PartsSearchView.swift */,
+				BBBB00000000000000000011 /* PartsDetailView.swift */,
+				BBBB00000000000000000012 /* CollectionsView.swift */,
+				BBBB00000000000000000013 /* PartsModels.swift */,
+				BBBB00000000000000000014 /* PartsViewModel.swift */,
+			);
+			path = Parts;
+			sourceTree = "<group>";
+		};
+		GGGG0000000000000000000C /* TechCards */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000015 /* TechCardListView.swift */,
+				BBBB00000000000000000016 /* TechCardDetailView.swift */,
+				BBBB00000000000000000017 /* TechCardModels.swift */,
+				BBBB00000000000000000018 /* TechCardViewModel.swift */,
+			);
+			path = TechCards;
+			sourceTree = "<group>";
+		};
+		GGGG0000000000000000000D /* Billing */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000019 /* PaymentFlowView.swift */,
+				BBBB0000000000000000001A /* PaymentResultView.swift */,
+				BBBB0000000000000000001B /* BillingModels.swift */,
+				BBBB0000000000000000001C /* BillingViewModel.swift */,
+			);
+			path = Billing;
+			sourceTree = "<group>";
+		};
+		GGGG0000000000000000000E /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB0000000000000000001D /* ProfileView.swift */,
+				BBBB0000000000000000001E /* ProfileModels.swift */,
+				BBBB0000000000000000001F /* ProfileViewModel.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000007 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				GGGG0000000000000000000F /* CoreData */,
+				GGGG00000000000000000010 /* Design */,
+				GGGG00000000000000000011 /* Models */,
+				GGGG00000000000000000012 /* Network */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		GGGG0000000000000000000F /* CoreData */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000023 /* PersistentStore.swift */,
+				BBBB00000000000000000024 /* CachedCarEntity.swift */,
+				BBBB00000000000000000025 /* CachedDiagnosisEntity.swift */,
+				BBBB00000000000000000026 /* CachedPartEntity.swift */,
+				BBBB00000000000000000027 /* CachedTechCardEntity.swift */,
+				BBBB00000000000000000028 /* CachedCollectionEntity.swift */,
+				BBBB00000000000000000029 /* OfflineStore.swift */,
+				BBBB0000000000000000002A /* OfflineSync.swift */,
+			);
+			path = CoreData;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000010 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB0000000000000000002B /* AKColors.swift */,
+				BBBB0000000000000000002C /* AKRadius.swift */,
+				BBBB0000000000000000002D /* AKSpacing.swift */,
+				BBBB0000000000000000002E /* AKTypography.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000011 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000020 /* NavigationRoutes.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000012 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				BBBB00000000000000000021 /* APIClient.swift */,
+				BBBB00000000000000000022 /* TokenRefresher.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		EEEE00000000000000000002 /* Assets.xcassets */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000003 /* AutoKulibinTests */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = AutoKulibinTests;
+			sourceTree = "<group>";
+		};
+		GGGG00000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EEEE00000000000000000001 /* AutoKulibin.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		HHHH00000000000000000001 /* AutoKulibin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = IIII00000000000000000001 /* Build configuration list for PBXNativeTarget "AutoKulibin" */;
+			buildPhases = (
+				JJJJ00000000000000000001 /* Sources */,
+				FFFF00000000000000000001 /* Frameworks */,
+				LLLL00000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AutoKulibin;
+			productName = AutoKulibin;
+			productReference = EEEE00000000000000000001 /* AutoKulibin.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		IIII00000000000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					HHHH00000000000000000001 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = MMMM00000000000000000001 /* Build configuration list for PBXProject "AutoKulibin" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru_RU;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ru_RU,
+			);
+			mainGroup = GGGG00000000000000000001;
+			productRefGroup = GGGG00000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				HHHH00000000000000000001 /* AutoKulibin */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		LLLL00000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		JJJJ00000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAAA00000000000000000001 /* AutoKulibinApp.swift in AutoKulibin */,
+				AAAA00000000000000000002 /* MainTabView.swift in AutoKulibin */,
+				AAAA00000000000000000003 /* LoginView.swift in AutoKulibin */,
+				AAAA00000000000000000004 /* SMSCodeInputView.swift in AutoKulibin */,
+				AAAA00000000000000000005 /* DiagnosisStartView.swift in AutoKulibin */,
+				AAAA00000000000000000006 /* DiagnosisInputView.swift in AutoKulibin */,
+				AAAA00000000000000000007 /* DiagnosisInputViewWithCar.swift in AutoKulibin */,
+				AAAA00000000000000000008 /* DiagnosisModels.swift in AutoKulibin */,
+				AAAA00000000000000000009 /* DiagnosisResultView.swift in AutoKulibin */,
+				AAAA0000000000000000000A /* DiagnosisStreamingView.swift in AutoKulibin */,
+				AAAA0000000000000000000B /* DiagnosisViewModel.swift in AutoKulibin */,
+				AAAA0000000000000000000C /* DiagnosisHistoryView.swift in AutoKulibin */,
+				AAAA0000000000000000000D /* SSEClient.swift in AutoKulibin */,
+				AAAA0000000000000000000E /* GarageListView.swift in AutoKulibin */,
+				AAAA0000000000000000000F /* AddCarView.swift in AutoKulibin */,
+				AAAA00000000000000000010 /* PartsSearchView.swift in AutoKulibin */,
+				AAAA00000000000000000011 /* PartsDetailView.swift in AutoKulibin */,
+				AAAA00000000000000000012 /* CollectionsView.swift in AutoKulibin */,
+				AAAA00000000000000000013 /* PartsModels.swift in AutoKulibin */,
+				AAAA00000000000000000014 /* PartsViewModel.swift in AutoKulibin */,
+				AAAA00000000000000000015 /* TechCardListView.swift in AutoKulibin */,
+				AAAA00000000000000000016 /* TechCardDetailView.swift in AutoKulibin */,
+				AAAA00000000000000000017 /* TechCardModels.swift in AutoKulibin */,
+				AAAA00000000000000000018 /* TechCardViewModel.swift in AutoKulibin */,
+				AAAA00000000000000000019 /* PaymentFlowView.swift in AutoKulibin */,
+				AAAA0000000000000000001A /* PaymentResultView.swift in AutoKulibin */,
+				AAAA0000000000000000001B /* BillingModels.swift in AutoKulibin */,
+				AAAA0000000000000000001C /* BillingViewModel.swift in AutoKulibin */,
+				AAAA0000000000000000001D /* ProfileView.swift in AutoKulibin */,
+				AAAA0000000000000000001E /* ProfileModels.swift in AutoKulibin */,
+				AAAA0000000000000000001F /* ProfileViewModel.swift in AutoKulibin */,
+				AAAA00000000000000000020 /* NavigationRoutes.swift in AutoKulibin */,
+				AAAA00000000000000000021 /* APIClient.swift in AutoKulibin */,
+				AAAA00000000000000000022 /* TokenRefresher.swift in AutoKulibin */,
+				AAAA00000000000000000023 /* PersistentStore.swift in AutoKulibin */,
+				AAAA00000000000000000024 /* CachedCarEntity.swift in AutoKulibin */,
+				AAAA00000000000000000025 /* CachedDiagnosisEntity.swift in AutoKulibin */,
+				AAAA00000000000000000026 /* CachedPartEntity.swift in AutoKulibin */,
+				AAAA00000000000000000027 /* CachedTechCardEntity.swift in AutoKulibin */,
+				AAAA00000000000000000028 /* CachedCollectionEntity.swift in AutoKulibin */,
+				AAAA00000000000000000029 /* OfflineStore.swift in AutoKulibin */,
+				AAAA0000000000000000002A /* OfflineSync.swift in AutoKulibin */,
+				AAAA0000000000000000002B /* AKColors.swift in AutoKulibin */,
+				AAAA0000000000000000002C /* AKRadius.swift in AutoKulibin */,
+				AAAA0000000000000000002D /* AKSpacing.swift in AutoKulibin */,
+				AAAA0000000000000000002E /* AKTypography.swift in AutoKulibin */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		NNNN00000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		NNNN00000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		NNNN00000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AutoKulibin/AutoKulibin.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PLACEHOLDER_TEAM_ID;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AutoKulibin/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "АвтоКулибин";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.autokulibin.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		NNNN00000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AutoKulibin/AutoKulibin.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PLACEHOLDER_TEAM_ID;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AutoKulibin/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "АвтоКулибин";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.autokulibin.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		MMMM00000000000000000001 /* Build configuration list for PBXProject "AutoKulibin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				NNNN00000000000000000001 /* Debug */,
+				NNNN00000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		IIII00000000000000000001 /* Build configuration list for PBXNativeTarget "AutoKulibin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				NNNN00000000000000000003 /* Debug */,
+				NNNN00000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = IIII00000000000000000000 /* Project object */;
+}
