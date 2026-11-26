@@ -1,19 +1,19 @@
-# CHECKPOINT — АвтоКулибин (Sprint 5.2 Phase A + B + C COMPLETE + Sprint 6 MVP + Session 34 All Tests Passing + Session 38 Infrastructure & Fake Registry + Session 39 Mobile Buildable + Session 40 Web Prototype + Session 41 Web API Integration + **Session 43 Diagnosis SSE** + **Session 45 Screen Forms Specification** + **Session 46 Support Feature COMPLETE** + **Session 47-48 Sprint 14 UX COMPLETE** + **Session 49 Sprint 15 UX COMPLETE** + **Session 50 Final Session Summary & Handoff** + **Session 47b UI Test Audit COMPLETE** + **Session 51 Sprint 16 APPROVED** + **Session 52 Checkpoint Refresh** + **Session 53 Sprint 16 UI Test Coverage — 15/12 Tasks DONE** + **Session 54 Implementation Plan — 3 Sprints, 78 SP, 43 Tasks** + **Session 55 Sprint 17 COMPLETE (26 SP)** + **Session 56 Sprint 18 COMPLETE (26 SP)** + **Session 57 Sprint 19 COMPLETE (26 SP) — ALL 78 SP DONE + Session 61 Web Manual Testing & UX Fixes + Session 62 Manual Testing Screens 2–6 & RULE-5 + **Session 63 Backend Fixes (set-primary + API wrapper)** + **Session 64 Project Audit & RULE-5.1 Cleanup Scheduler** + **Session 65 Login Flow & Dashboard Fix + ROOT-CAUSE Stale car_id fix** + **Session 65.1 Dashboard Manual Testing — 6 Bugs Registered**) + **Session 66 Open-Spec Framework Migration — SDD Activated**) + **Session 67 Rollback Infrastructure — Tags, Backup, downgrade()**) + **Session 68 PROJECT-AUDIT Critical Gaps + Technical Debt Audit + Project Structure Consolidation**) + **Session 69 HIGH Gaps Batch — 5/8 CLOSED (G-13,15,16,17,18, 17 SP)**) + **Session 74 SPRINT 21 COMPLETE — UX Fixes & Alignment**) + **Session 75 Roadmap & Financial Plan — 18-Month Strategy + Investor Metrics Integration**) + **Session 76 Repository Migration to GitVerse**) + **Session 77 Root Directory Audit & Cleanup**) + **Session 78 Cyrillic → Latin Transliteration + RULE-10**)
+# CHECKPOINT — АвтоКулибин (Sprint 5.2 Phase A + B + C COMPLETE + Sprint 6 MVP + Session 34 All Tests Passing + Session 38 Infrastructure & Fake Registry + Session 39 Mobile Buildable + Session 40 Web Prototype + Session 41 Web API Integration + **Session 43 Diagnosis SSE** + **Session 45 Screen Forms Specification** + **Session 46 Support Feature COMPLETE** + **Session 47-48 Sprint 14 UX COMPLETE** + **Session 49 Sprint 15 UX COMPLETE** + **Session 50 Final Session Summary & Handoff** + **Session 47b UI Test Audit COMPLETE** + **Session 51 Sprint 16 APPROVED** + **Session 52 Checkpoint Refresh** + **Session 53 Sprint 16 UI Test Coverage — 15/12 Tasks DONE** + **Session 54 Implementation Plan — 3 Sprints, 78 SP, 43 Tasks** + **Session 55 Sprint 17 COMPLETE (26 SP)** + **Session 56 Sprint 18 COMPLETE (26 SP)** + **Session 57 Sprint 19 COMPLETE (26 SP) — ALL 78 SP DONE + Session 61 Web Manual Testing & UX Fixes + Session 62 Manual Testing Screens 2–6 & RULE-5 + **Session 63 Backend Fixes (set-primary + API wrapper)** + **Session 64 Project Audit & RULE-5.1 Cleanup Scheduler** + **Session 65 Login Flow & Dashboard Fix + ROOT-CAUSE Stale car_id fix** + **Session 65.1 Dashboard Manual Testing — 6 Bugs Registered**) + **Session 66 Open-Spec Framework Migration — SDD Activated**) + **Session 67 Rollback Infrastructure — Tags, Backup, downgrade()**) + **Session 68 PROJECT-AUDIT Critical Gaps + Technical Debt Audit + Project Structure Consolidation**) + **Session 69 HIGH Gaps Batch — 5/8 CLOSED (G-13,15,16,17,18, 17 SP)**) + **Session 74 SPRINT 21 COMPLETE — UX Fixes & Alignment**) + **Session 75 Roadmap & Financial Plan — 18-Month Strategy + Investor Metrics Integration**)
 
 > 📎 [📋 Project Index](PROJECT-INDEX.md) — Навигация по всем артефактам проекта
 
-**Дата ревизии:** 2026-11-26 (Session 78 — Cyrillic → Latin Transliteration + RULE-10)
+**Дата ревизии:** 2026-11-24
 **Дата создания:** 2026-10-02
 **Проект:** DTSNSSUM — AI-агент «Автоконсультант АвтоКулибин»
 **Фаза:** 2.0 (Implementation) → Pre-MVP (Technical Complete, Business Pending)
-**Архитектура:** v15.2 (SberCloud K8s + iOS + Android + **Web API Integrated + RULE-5 Backup + RULE-5.1 Auto Cleanup + RULE-7 SOT + RULE-9 Migration + RULE-10 Latin Naming**)
+**Архитектура:** v15.2 (SberCloud K8s + iOS + Android + **Web API Integrated + RULE-5 Backup + RULE-5.1 Auto Cleanup + RULE-7 SOT + Bottom Nav + RULE-9 Migration Protocol**)
 **План:** v8.0 (Team +2 Option — 3 platforms: iOS, Android, Web)
-**Статус:** ✅ Фазы 0-1 завершены, Sprint 0-21 COMPLETE, Root Directory Audit CLEAN, **Latin Transliteration Complete** — GAP-FIX: 19/24 CLOSED (79%) **ALL PHASES COMPLETE**, Sprint 6 MVP COMPLETE, Mobile Projects **BUILDABLE**, Web **100% API-WIRED** + **Bottom Navigation (G-23)** + **Dashboard UX Fixes (B-BUG-41..46)** + **All Files Latin-Named** — **GAP-FIX: 19/24 CLOSED (79%)**
-**Последняя сессия:** Session 74 — SPRINT 21 COMPLETE (UX Fixes & Alignment) | **Session 75 — Roadmap & Financial Plan (18-Month Strategy, Investor Metrics Integration from MKTG branch)** | **Session 76 — Repository Migration to GitVerse** | **Session 77 — Root Directory Audit & Cleanup** | **Session 78 — Cyrillic → Latin Transliteration (161 renames, 766 links, RULE-10)**
-**Git HEAD:** 2476efd (Session 78 — Cyrillic → Latin Transliteration + RULE-10) — 2476efd → 2476efd — **session-78-latin-rename**
+**Статус:** ✅ Фазы 0-1 завершены, Sprint 0-21 COMPLETE, Root Directory Audit CLEAN — GAP-FIX: 19/24 CLOSED (79%) **ALL PHASES COMPLETE**, Sprint 6 MVP COMPLETE, Mobile Projects **BUILDABLE**, Web **100% API-WIRED** + **Bottom Navigation (G-23)** + **Dashboard UX Fixes (B-BUG-41..46)** — **GAP-FIX: 19/24 CLOSED (79%)**
+**Последняя сессия:** Session 74 — SPRINT 21 COMPLETE (UX Fixes & Alignment) | **Session 75 — Roadmap & Financial Plan (18-Month Strategy, Investor Metrics Integration from MKTG branch)** | **Session 76 — Repository Migration to GitVerse**
+**Git HEAD:** d467de4 (Sprint 21 UX Fixes) — 668efae → d467de4 — **76migration** (Migration to GitVerse)
 **Backup Location:** backups/2026-11-13T16-00-rollback-audit/
 **Remote:** ⏳ PENDING — no upstream configured (out of scope for this session)
-**Приоритеты проекта (обновлено 2026-11-26):** ✅ P0: Migration to GitVerse (Manual Upload) → ✅ P1: UX/DESIGN PHASES COMPLETE → ✅ P2: Sprint 16 UI Test Infrastructure → ✅ P3: Sprint 17 COMPLETE (26 SP) → ✅ P4: Sprint 18 COMPLETE (26 SP) → ✅ P5: Sprint 19 COMPLETE (26 SP) → ✅ P6: Sprint 20 COMPLETE (21 fixes) → ✅ P7: Manual Testing Screens 1–6 → ✅ P8: **GAP FIX — 19/24 CLOSED (79%)** → ✅ **Sprint 21 COMPLETE (25 SP)** → **Roadmap 18-Month Strategy (Session 75)** → **Latin Transliteration (Session 78)** → Phase 2 (Procurement) PENDING → Phase 3 (PROМ MVP) PLANNED
+**Приоритеты проекта (обновлено 2026-11-25):** ✅ P0: Migration to GitVerse (Manual Upload) → ✅ P1: UX/DESIGN PHASES COMPLETE → ✅ P2: Sprint 16 UI Test Infrastructure → ✅ P3: Sprint 17 COMPLETE (26 SP) → ✅ P4: Sprint 18 COMPLETE (26 SP) → ✅ P5: Sprint 19 COMPLETE (26 SP) → ✅ P6: Sprint 20 COMPLETE (21 fixes) → ✅ P7: Manual Testing Screens 1–6 → ✅ P8: **GAP FIX — 19/24 CLOSED (79%)** → ✅ **Sprint 21 COMPLETE (25 SP)** → **Roadmap 18-Month Strategy (Session 75)** → Phase 2 (Procurement) PENDING → Phase 3 (PROМ MVP) PLANNED
 **Sprint 17 Status:** ✅ **COMPLETE** (26 SP, 12 задач: 10 API + 2 экрана)
 **Sprint 18 Status:** ✅ **COMPLETE** (26 SP, 12 задач: 8 экранов + 4 fix)
 **Sprint 19 Status:** ✅ **COMPLETE** (26 SP, 19 задач: polish + state machine + global features)
@@ -305,7 +305,7 @@
 
 3.  **Process changes:**
     *   `GIGACODE.md` — RULE-6: Spec-Driven Development added (7 sections: directory structure, frontmatter, lifecycle, agent responsibilities, validation, traceability, implementation checklist)
-    *   `REGLAMENT-RABOTY-KOMANDY.md` — Приложение D: Spec-Centric Handoff Process added
+    *   `РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md` — Приложение D: Spec-Centric Handoff Process added
     *   `specs/scripts/validate-spec-metadata.py` — automated validation script
 
 4.  **Change management:**
@@ -313,7 +313,7 @@
     *   All approved specs frozen per RULE-4 (modified only through `changes/CR-{n}.md`)
 
 5.  **Backward compatibility:**
-    *   Original `Fazy/1-Design/` files preserved but marked **deprecated**
+    *   Original `Фазы/1-Design/` files preserved but marked **deprecated**
     *   All agents MUST read from `specs/` for implementation
 
 ### Artifacts Created
@@ -330,7 +330,7 @@
 | `specs/scripts/validate-spec-metadata.py` | 162 | Metadata validation script |
 | `changes/CR-TEMPLATE.md` | 93 | Change request template |
 | `GIGACODE.md` (RULE-6) | 154 | SDD work rules |
-| `REGLAMENT-RABOTY-KOMANDY.md` (App D) | 123 | Spec-centric agent workflow |
+| `РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md` (App D) | 123 | Spec-centric agent workflow |
 
 ### Validation Commands
 
@@ -479,14 +479,14 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 
 | Файл | Было | Стало |
 |------|------|-------|
-| `TECHNICAL-DEBT-BACKLOG.md` | `Fazy/2-Implementation/` | ✅ root |
-| `RETROSPECTIVE-PHASE2.md` | `Fazy/2-Implementation/` | ✅ root |
-| `PRIVACY-POLICY.md` | `Fazy/2-Implementation/` | ✅ root |
-| `DPA-TEMPLATE.md` | `Fazy/2-Implementation/` | ✅ root |
-| `APP-STORE-IOS-PREP.md` | `Fazy/2-Implementation/` | ✅ root |
-| `APP-STORE-ANDROID-PREP.md` | `Fazy/2-Implementation/` | ✅ root |
-| `05-Risk-Register.md` | `Fazy/0-Analiz/` | ✅ root |
-| `COMPLIANCE-AUDIT-152FZ.md` | `Fazy/2-Implementation/` | ✅ root |
+| `TECHNICAL-DEBT-BACKLOG.md` | `Фазы/2-Implementation/` | ✅ root |
+| `RETROSPECTIVE-PHASE2.md` | `Фазы/2-Implementation/` | ✅ root |
+| `PRIVACY-POLICY.md` | `Фазы/2-Implementation/` | ✅ root |
+| `DPA-TEMPLATE.md` | `Фазы/2-Implementation/` | ✅ root |
+| `APP-STORE-IOS-PREP.md` | `Фазы/2-Implementation/` | ✅ root |
+| `APP-STORE-ANDROID-PREP.md` | `Фазы/2-Implementation/` | ✅ root |
+| `05-Risk-Register.md` | `Фазы/0-Analiz/` | ✅ root |
+| `COMPLIANCE-AUDIT-152FZ.md` | `Фазы/2-Implementation/` | ✅ root |
 
 ### 4. Navigation: PROJECT-INDEX.md (Единственный регистр навигации)
 
@@ -552,7 +552,7 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 | Gap | SP | Что сделано | Файлы |
 |-----|:--:|-------------|-------|
 | **G-16** | 2 | Set-primary endpoint added to OpenAPI spec | `specs/api/01-API-Contract.yaml`: PUT /cars/{id}/set-primary |
-| **G-17** | 2 | RTM v2.0 with spec file links in BRD→Epic + EP-01/02 | `Fazy/0-Analiz/01-Requirements-Traceability-Matrix.md` |
+| **G-17** | 2 | RTM v2.0 with spec file links in BRD→Epic + EP-01/02 | `Фазы/0-Analiz/01-Requirements-Traceability-Matrix.md` |
 | **G-15** | 3 | PATCH /collections/{id} + POST /collections/{id}/restore | `src/backend/src/routers/collections.py`: +133 lines |
 | **G-18** | 5 | KB approval workflow: REVIEWING/REJECTED statuses, moderation endpoint, migration m020 | `kb_models.py`, `kb_entries.py`, `m020_kb_review_workflow.py` |
 | **G-13** | 5 | Analytics endpoints: /analytics/dashboard + /analytics/usage | `src/backend/src/routers/analytics.py` (new), `app.py` router registered |
@@ -1119,83 +1119,6 @@ date,source,task_id,sp,role,prompt_tokens,completion_tokens,total_tokens,cached_
 |--------|---------|
 | `cfc8cba` | `chore(root): archive deprecated docs, fix broken links, align with revision audit` |
 | **Changed** | 23 files, +149 insertions, -2031 deletions |
-
----
-
-**Дата обновления:** 2026-11-26
-**Автор:** Architect Agent (AI) — RULE-3 Compliance (token capture + metrics + branch check)
-**Следующий шаг:** Phase 2: Procurement (PO-1 to PO-4) — SMS/Payment/GigaChat keys, Domain, Hosting
-
----
-
-## Session 78 — Cyrillic → Latin Transliteration + RULE-10
-
-**Дата:** 2026-11-26 | **Status:** ✅ **COMPLETE**
-
-### Цель
-
-Привести все файлы и гиперссылки проекта к латинским наименованиям. Добавить правило RULE-10.
-
-### Результаты
-
-| Метрика | Значение |
-|---------|----------|
-| Переименовано директорий | **76** |
-| Переименовано файлов | **85** |
-| Всего объектов переименовано | **161** |
-| Обновлено гиперссылок | **766** |
-| Файлов с изменёнными ссылками | **94** |
-| Тестирование (20 файлов) | **84.1%** валидности (37 valid, 7 broken) |
-
-### Ключевые переименования
-
-| Было (Кириллица) | Стало (Латиница) |
-|-----------------|-----------------|
-| `Фазы/` | `Fazy/` |
-| `База-знаний-продукта/` | `Baza-znaniĭ-produkta/` |
-| `Мультиагентная-команда/` | `Multiagentnaya-komanda/` |
-| `Системные-требования-AI-агент-АвтоКулибин/` | `Sistemnye-trebovaniya-AI-agent-AvtoKulibin/` |
-| `Бизнес-требования_AI-агент_АвтоКулибин/` | `Biznes-trebovaniya_AI-agent_AvtoKulibin/` |
-| `Спринты/` | `Sprinty/` |
-| `Контекст-Намерения-AI-агент-АвтоКулибин/` | `Kontekst-Namereniya-AI-agent-AvtoKulibin/` |
-| `00-Обзор/` | `00-Obzor/` |
-| `01-Видение/` | `01-Videnie/` |
-| `07-Гипотезы-и-эксперименты/` | `07-Gipotezy-i-eksperimenty/` |
-
-### RULE-10: Naming Convention — Latin Transliteration for All Filenames
-
-**Все файлы и директории в проекте ДОЛЖНЫ иметь наименования на латинице.**
-
-**Цель:**
-- Совместимость с CI/CD системами
-- Исключение проблем с кодировками
-- Упрощение работы с ссылками и навигацией
-- Поддержка кросс-платформенных инструментов
-
-**Добавлено:** `GIGACODE.md` (RULE-10)
-
-### Commit
-
-| Commit | Message |
-|--------|---------|
-| `2476efd` | `feat(root): rename all Cyrillic files/dirs to Latin transliteration + update 766 links + add RULE-10` |
-| **Changed** | 322 files, +905 insertions, -6704 deletions |
-
-### Артефакты
-
-| Файл | Описание |
-|------|----------|
-| `PROJECT-LATIN-TRANSFORMATION-REPORT.md` | Полный отчёт о трансформации |
-| `UPLOAD-INSTRUCTIONS.md` | Инструкция по upload в GitVerse |
-| `/tmp/cyrillic-links.txt` | Реестр 140 гиперссылок с кириллицей |
-| `/tmp/translit_mapping.csv` | Таблица маппинга кириллица→латиница |
-| `/tmp/track-dev-rename.tar.gz` | Архив 268MB (все переименованные файлы) |
-
-### Проблемы
-
-| Проблема | Статус |
-|----------|--------|
-| Push в GitVerse не прошёл (413 Error, 268MB archive) | ⏳ Требует ручного upload |
 
 ---
 
