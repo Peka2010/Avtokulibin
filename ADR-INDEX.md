@@ -1,0 +1,397 @@
+# Architecture Decision Records (ADR) — АвтоКулибин
+
+**Дата создания:** 2026-09-29  
+**Версия:** 1.0  
+**Статус:** Active — обновляется по мере принятия решений  
+
+---
+
+## Как использовать ADR
+
+Каждый ADR фиксирует:
+1. **Контекст** — почему принято решение
+2. **Решение** — что выбрано
+3. **Последствия** — плюсы, минусы, риски
+
+**Формат имени файла:** `ADR-NNN-short-title.md`
+
+---
+
+## Зафиксированные решения
+
+### ADR-001: Mock-first AI Strategy
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-001 |
+| **Дата** | 2026-09-28 |
+| **Статус** | ✅ Accepted |
+| **Автор** | PM Agent |
+| **Фаза** | Phase 0 |
+
+**Контекст:** GigaChat production endpoint может быть недоступен до Sprint 6. Ожидание блокирует разработку.
+
+**Решение:** Использовать mock-клиент для AI-запросов. Реальный GigaChat подключается только при blocking-триггерах.
+
+**Триггеры подключения GigaChat:**
+1. AI accuracy < порога (eval framework покажет)
+2. Real latency > SLA (3s p95)
+3. Real throughput не выдерживает
+4. Пользователи жалуются на качество
+5. Production readiness (Sprint 6)
+
+**Экономия:** ~80% бюджета до Sprint 6 (~500K руб/мес)
+
+**Файл:** [`04-Integration-Specs.md`](Фазы/1-Design/04-Integration-Specs.md) §7
+
+---
+
+### ADR-002: PostgreSQL + pgvector вместо отдельного Vector DB
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-002 |
+| **Дата** | 2026-09-28 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Architect Agent |
+| **Фаза** | Phase 1 |
+
+**Контекст:** Выбор между отдельным vector DB (Pinecone, Weaviate) vs pgvector на PostgreSQL.
+
+**Решение:** Использовать pgvector extension на PostgreSQL 15.
+
+**Почему:**
+- Упрощает инфраструктуру (один БД вместо двух)
+-/pgvector mature (IVFFlat, HNSW индексы)
+- Cost-effective (нет отдельного сервиса)
+- RAG pipeline проще (один connection pool)
+
+**Риски:**
+-/pgvector не так масштабируем как специализированные решения
+- При > 1M записей может потребоваться миграция
+
+**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.9
+
+---
+
+### ADR-003: pgcrypto для шифрования PII
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-003 |
+| **Дата** | 2026-09-28 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Security Agent |
+| **Фаза** | Phase 1 |
+
+**Контекст:** 152-ФЗ требует шифрования персональных данных (телефон, VIN).
+
+**Решение:** Использовать pgcrypto extension (AES-256) для шифрования phone и VIN на уровне БД.
+
+**Реализация:**
+- `users.phone_encrypted` — pgp_sym_encrypt(phone, key)
+- `cars.vin_encrypted` — pgp_sym_encrypt(vin, key)
+- Ключ хранится в K8s Secret (эфемерно), Vault migration Sprint 6+
+
+**Почему pgcrypto:**
+- OSS PG 15 extension
+- Не требует отдельного сервиса шифрования
+- Ключ passed as function parameter (работает с PgBouncer transaction pooling)
+
+**Риски:**
+-/pgcrypto производительность при высокой нагрузке
+- Key management (Vault migration план)
+
+**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.1
+
+---
+
+### ADR-004: PgBouncer transaction pooling
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-004 |
+| **Дата** | 2026-09-28 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Architect Agent |
+| **Фаза** | Phase 1 |
+
+**Контекст:** Backend pods (2+) × PG max_connections (100 default) → connection exhaustion.
+
+**Решение:** PgBouncer в transaction pooling mode, 2 replicas, max 500 client connections.
+
+**Конфигурация:**
+- `pool_mode = transaction`
+- `max_client_conn = 500`
+- `default_pool_size = 25` per backend
+- `reserve_pool_size = 5`
+
+**Почему transaction mode:**
+- Поддерживает Pgcrypto encrypt_pii(data, key) с параметром ключа
+- session mode не работает с PgBouncer (session-level не сохраняется)
+
+**Файл:** [`05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) §2.4
+
+---
+
+### ADR-005: Factory Pattern для AI клиентов
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-005 |
+| **Дата** | 2026-09-28 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Backend Agent |
+| **Фаза** | Phase 1 |
+
+**Контекст:** Необходимость seamless переключения между mock и production AI клиентами.
+
+**Решение:** Factory pattern с абстрактным интерфейсом `AIModel`.
+
+```python
+class AIModel(ABC):
+    async def chat(self, system_prompt, user_query, **kwargs) -> ChatResponse
+    async def embed(self, text) -> EmbeddingResponse
+    async def chat_streaming(self, system_prompt, user_query) -> AsyncIterator[ChatChunk]
+
+class GatewayFactory:
+    @staticmethod
+    def get_ai_model() -> AIModel:
+        if settings.GATEWAY_MODE == "mock":
+            return MockGigaChatClient()
+        return GigaChatClient(endpoint=..., circuit_breaker=...)
+```
+
+**Плюсы:**
+- Тестируемо (mock без API calls)
+- Seamless switch (только settings менять)
+- Типобезопасно (ABC интерфейс)
+
+**Файл:** [`04-Integration-Specs.md`](Фазы/1-Design/04-Integration-Specs.md) §7.2
+
+---
+
+### ADR-006: State Machine DB Enforcement
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-006 |
+| **Дата** | 2026-09-29 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Architect Agent |
+| **Фаза** | Phase 1.4 |
+
+**Контекст:** Consensus Fix List CF-13: application-level state transitions уязвимы к race conditions и direct DB manipulation.
+
+**Решение:** DB-level CHECK constraints + triggers для валидации переходов.
+
+**Реализация:**
+- `trg_diagnosis_transition` — BEFORE UPDATE trigger с full state validation
+- `techcard_status` ENUM type (не TEXT CHECK)
+- `trg_techcard_on_diagnosis_confirmed` — auto-creation trigger
+
+**Миграция:** M011 (diagnosis), M012 (techcard)
+
+**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.4, [`03-State-Machines.md`](Фазы/1-Design/03-State-Machines.md)
+
+---
+
+### ADR-007: TechCard Separate Lifecycle
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-007 |
+| **Дата** | 2026-09-29 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Architect Agent |
+| **Фаза** | Phase 1.4 |
+
+**Контекст:** Consensus Fix List CF-15: Diagnosis confirmed conflated с TechCard creation. Нет явного trigger'а.
+
+**Решение:** TechCard lifecycle полностью separate. Auto-creation trigger при `diagnosis.status = 'confirmed'`.
+
+**Состояния TechCard:**
+```
+pending → generating → ready → downloaded/expired → archived
+```
+
+**Trigger:** `trg_techcard_on_diagnosis_confirmed` создаёт techcard со статусом `pending`.
+
+**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.5, [`03-State-Machines.md`](Фазы/1-Design/03-State-Machines.md)
+
+---
+
+### ADR-008: Redis Single Instance (MVP) → Sentinel (prod)
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-008 |
+| **Дата** | 2026-09-29 |
+| **Статус** | ✅ Accepted |
+| **Автор** | DevOps Agent |
+| **Фаза** | Phase 1.4 |
+
+**Контекст:** Consensus Fix List CF-21: Redis SPOF в MVP, нет failover strategy.
+
+**Решение:** Поэтапная миграция.
+
+**Фаза 1 (MVP):** Single Redis instance (StatefulSet, 1 replica). Graceful degradation (in-memory fallback).
+
+**Фаза 2 (Phase 1):** Redis Sentinel (3 nodes, auto-failover ~30s).
+
+**Фаза 3 (Production):** Redis Cluster (6 nodes, 3 shards × 2 replicas).
+
+**Миграция план:** [`04-Integration-Specs.md`](Фазы/1-Design/04-Integration-Specs.md) §7.10
+
+**Файл:** [`05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) §2.3.3
+
+---
+
+### ADR-009: Ingress TLS + cert-manager
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-009 |
+| **Дата** | 2026-09-29 |
+| **Статус** | ✅ Accepted |
+| **Автор** | DevOps Agent |
+| **Фаза** | Phase 1.4 |
+
+**Контекст:** Consensus Fix List CF-23: Ingress без TLS, без rate limiting, без security headers.
+
+**Решение:** Навсегда TLS 1.2+ через cert-manager (Let's Encrypt / Sber CA).
+
+**Конфигурация:**
+- `ssl-protocols: "TLSv1.2 TLSv1.3"`
+- `HSTS: true` (31536000s, includeSubDomains)
+- `proxy-read-timeout: 300` (для SSE streaming)
+- `limit-rps: 5` (rate limiting)
+
+**Файл:** [`05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) §4.3
+
+---
+
+### ADR-010: PG Provider per Environment
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-010 |
+| **Дата** | 2026-09-29 |
+| **Статус** | ✅ Accepted |
+| **Автор** | DevOps Agent |
+| **Фаза** | Phase 1.4 |
+
+**Контекст:** Consensus Fix List CF-22: PG Provider ambiguity. Нельзя использовать managed в dev.
+
+**Решение:** Разные PG для разных сред.
+
+| Environment | Provider | Reason |
+|-------------|----------|--------|
+| **dev** | Self-hosted (Helm chart) | Full control, pgvector/pgcrypto extensions, local testing |
+| **ift** | YC Managed PostgreSQL | Closest to prod, automated backups |
+| **prod** | YC Managed PostgreSQL + pgvector | High availability, auto-failover |
+
+**Файл:** [`05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) §4.1
+
+---
+
+### ADR-011: Argon2id Flexible CHECK
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-011 |
+| **Дата** | 2026-09-29 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Security Agent |
+| **Фаза** | Phase 1.4 |
+
+**Контекст:** Consensus Fix List CF-25: жёсткий CHECK constraint `LIKE '$argon2id$v=19$m=65536,t=3,p=1$%'` ломается при смене параметров.
+
+**Решение:** Flexible prefix match.
+
+```sql
+CHECK (password_hash IS NULL OR password_hash LIKE '$argon2id$%')
+```
+
+**Почему:** Позволяет менять параметры (m, t, p) без DDL. Фактические параметры хранятся в metadata.
+
+**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.1
+
+---
+
+### ADR-012: Payment amount_snapshot
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-012 |
+| **Дата** | 2026-09-29 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Backend Agent |
+| **Фаза** | Phase 1.4 |
+
+**Контекст:** Consensus Fix List CF-28: нет historical record payment amount. Нельзя восстановить сумму при reconciliation.
+
+**Решение:** Добавить `amount_snapshot` column в payments.
+
+```sql
+amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
+```
+
+**Почему:** `amount` может измениться (после processing), `amount_snapshot` — immutable historical record.
+
+**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.11
+
+---
+
+### ADR-013: SSE Streaming Protocol
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-013 |
+| **Дата** | 2026-09-29 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Backend Agent |
+| **Фаза** | Phase 1.4 |
+
+**Контекст:** Consensus Fix List CF-06: `/api/v1/diagnose/stream` endpoint без client spec, heartbeat, retry.
+
+**Решение:** Полный SSE protocol spec.
+
+**Спецификация:**
+- Chunk types: `analyzing`, `clarifying`, `answer`, `complete`, `heartbeat`
+- Heartbeat interval: 15s
+- Client retry: exponential backoff 1-30s
+- Backend timeout: 120s
+- Ingress timeout: 300s (nginx)
+
+**Мобильная маппинг:**
+| SSE Type | UI State |
+|----------|----------|
+| `analyzing` (30%) | LD-05 Step 1: "Расшифровка проблемы" |
+| `analyzing` (60%) | LD-05 Step 2: "Поиск по базе знаний" |
+| `clarifying` | Screen-07: Clarifying questions |
+| `complete` | Screen-08: Diagnosis result |
+
+**Файл:** [`01-API-Contract.yaml`](Фазы/1-Design/01-API-Contract.yaml) SSEChunk, [`18-Architecture-v14-Consensus-Fixes.md`](Фазы/1-Design/18-Architecture-v14-Consensus-Fixes.md) §2
+
+---
+
+## Как добавить новый ADR
+
+1. Создать файл `ADR-NNN-short-title.md` в этом каталоге
+2. Заполнить поля: ID, Date, Status, Author, Phase
+3. Описать Context, Decision, Consequences
+4. Добавить ссылку на relevant spec files
+5. Обновить индекс выше (alphabetical by ID)
+6. Notify team via SberTrack task
+
+**Шаблоны:**
+- `templates/ADR-template.md` (если будет создан)
+- Или скопировать существующий ADR и изменить
+
+---
+
+**Document version:** 1.0  
+**Last updated:** 2026-09-29  
+**Total ADRs:** 13  
+**Next review:** After Sprint 1 completion
