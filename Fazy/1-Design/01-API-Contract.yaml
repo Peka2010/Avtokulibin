@@ -1,0 +1,2169 @@
+---
+spec: api-contract
+version: "1.2.1"
+status: approved
+owner: Architect Agent
+approved_by: Product Owner
+approved_date: "2026-11-13"
+last_updated: "2026-11-13"
+scope:
+  - auth
+  - cars
+  - diagnosis
+  - parts
+  - collections
+  - techcards
+  - billing
+  - kb_admin
+  - system
+related_tasks:
+  - BE-001
+  - BE-002
+  - BE-003
+  - BE-004
+  - BE-005
+related_tests:
+  - src/backend/tests/test_auth.py
+  - src/backend/tests/test_cars.py
+  - src/backend/tests/test_diagnosis.py
+  - src/backend/tests/test_parts.py
+  - src/backend/tests/test_billing.py
+related_specs:
+  - specs/data-model/02-Data-Model.md
+  - specs/data-model/03-State-Machines.md
+change_log:
+  - date: "2026-11-13"
+    version: "1.2.1"
+    description: "Initial Open-Spec framework migration. Frontmatter metadata added."
+  - date: "2026-11-12"
+    version: "1.2.0"
+    description: "Added set-primary car route, SSE for diagnosis streaming."
+  - date: "2026-11-10"
+    version: "1.1.0"
+    description: "Added billing, cart, techcards endpoints."
+  - date: "2026-11-06"
+    version: "1.0.0"
+    description: "Initial API contract created."
+---
+openapi: "3.0.3"
+info:
+  title: "АвтоКулибин API"
+  description: "AI-агент «Автоконсультант АвтоКулибин» — REST API для iOS/Android клиентов"
+  version: "1.2.1"  # v14.1 — SSE protocol, token refresh dedup, payment webhook intent_id VARCHAR, TechCard enum, diagnosis CHECK, offline cache, cursor pagination
+  # v14 Changes (Implementation Validation fixes):
+  # - SSE protocol spec with chunk schema, heartbeat, retry (CF-06)
+  # - Token refresh concurrency dedup (CF-05)
+  # - Payment webhook intent_id UUID → VARCHAR (CF-14)
+  # - TechCard status ENUM in API (CF-12)
+  # - Diagnosis CHECK constraint enforcement (CF-13)
+  # - Offline cache strategy (CF-07)
+  # - Mobile architecture pattern (CF-08)
+  # - CI/CD pipeline reference (CF-01)
+  contact:
+    name: "Autokulibin Platform"
+    email: "platform@autokulibin.ru"
+  license:
+    name: "Proprietary"
+
+servers:
+  - url: "https://api.autokulibin.ru"
+    description: Production
+  - url: "https://api-ift.autokulibin.ru"
+    description: IFT (Integration Test)
+  - url: "http://localhost:8000"
+    description: Local Dev
+
+tags:
+  - name: auth
+    description: Аутентификация и авторизация
+  - name: cars
+    description: Управление автомобилями
+  - name: diagnose
+    description: AI-диагностика
+  - name: parts
+    description: Подбор запчастей
+  - name: collections
+    description: Сохранённые подборки
+  - name: techcards
+    description: Технологические карты
+  - name: billing
+    description: Платежи и монетизация
+  - name: admin
+    description: Управление базой знаний (админ)
+  - name: system
+    description: Health и мониторинг
+
+# ═══════════════════════════════════════════════════════════
+# SECURITY SCHEMES
+# ═══════════════════════════════════════════════════════════
+
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "JWT access token (2h TTL) + refresh token (30d TTL)"
+    sms_code:
+      type: apiKey
+      in: header
+      name: X-SMS-Code
+      description: "6-digit SMS verification code (for initial auth only)"
+    admin_role:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      x-security-roles: ["admin"]
+      description: "JWT с ролью admin (только админ-операции)"
+
+  # ═══════════════════════════════════════════════════════════
+  # SCHEMAS
+  # ═══════════════════════════════════════════════════════════
+  schemas:
+    # ── Auth ────────────────────────────────────────────────
+    PhoneRequest:
+      required: [phone]
+      properties:
+        phone:
+          type: string
+          format: e164
+          example: "+79991234567"
+          description: "Номер телефона в формате E.164"
+      description: "Запрос на отправку SMS-кода"
+
+    SMSVerifyRequest:
+      required: [phone, code]
+      properties:
+        phone:
+          type: string
+          format: e164
+          example: "+79991234567"
+        code:
+          type: string
+          pattern: "^[0-9]{6}$"
+          maxLength: 6
+          minLength: 6
+          example: "123456"
+          description: "6-значный SMS-код"
+      description: "Верификация SMS-кода"
+
+    TokenResponse:
+      required: [access_token, refresh_token, token_type, expires_in]
+      properties:
+        access_token:
+          type: string
+          description: "JWT access token"
+        refresh_token:
+          type: string
+          description: "JWT refresh token (для получения нового access)"
+        token_type:
+          type: string
+          enum: [bearer]
+        expires_in:
+          type: integer
+          description: "Время жизни access токена (сек)"
+          example: 7200
+        user_id:
+          type: string
+          format: uuid
+      description: "Результат аутентификации"
+
+    TokenRefreshRequest:
+      required: [refresh_token]
+      properties:
+        refresh_token:
+          type: string
+          description: "Refresh token"
+      description: "Запрос на обновление токена"
+      # FIX (v14): Token refresh concurrency deduplication (CF-05)
+      # All clients MUST implement request deduplication to prevent thundering herd.
+      # iOS pattern: shared async let refresh gate
+      # Android pattern: SharedFlow with replay(1)
+      # Backend: idempotency_key on refresh endpoint
+
+    PasswordSetRequest:
+      required: [password]
+      properties:
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          description: "Пароль с политикой сложности (мин. 8 символов, 1 верхний, 1 нижний, 1 цифра, 1 спецсимвол)"
+      description: "Установка пароля"
+
+    OAuthRequest:
+      required: [provider, provider_token]
+      properties:
+        provider:
+          type: string
+          enum: [google, apple]
+          description: "Провайдер OAuth"
+        provider_token:
+          type: string
+          description: "ID token от OAuth-провайдера"
+      description: "Авторизация через сторонний аккаунт"
+
+    User:
+      required: [id, phone, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        phone:
+          type: string
+          format: e164
+        has_password:
+          type: boolean
+          description: "Установлен ли пароль"
+        has_biometric:
+          type: boolean
+          description: "Включена ли биометрия"
+        created_at:
+          type: string
+          format: date-time
+        car_count:
+          type: integer
+          description: "Количество автомобилей"
+          example: 2
+        diagnosis_count:
+          type: integer
+          description: "Количество диагоназов"
+          example: 5
+        # FIX #7 (v13): User lock/suspension status fields
+        is_locked:
+          type: boolean
+          description: "Account temporarily locked (5 failed attempts). Auto-unlock after 30 min."
+        locked_until:
+          type: string
+          format: date-time
+          nullable: true
+          description: "Time when lock expires. Null if not locked."
+        is_suspended:
+          type: boolean
+          description: "Account suspended by admin."
+        suspended_reason:
+          type: string
+          nullable: true
+          description: "Reason for suspension (admin-provided)."
+      description: "Профиль пользователя"
+
+    # ── Cars ────────────────────────────────────────────────
+    Car:
+      required: [id, make, model, year]
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+          description: "Владелец"
+        make:
+          type: string
+          example: "Toyota"
+          description: "Марка"
+        model:
+          type: string
+          example: "Camry"
+          description: "Модель"
+        year:
+          type: integer
+          minimum: 1950
+          maximum: 2030
+          description: "Год выпуска"
+        vin:
+          type: string
+          pattern: "^[A-HJ-NPR-Z0-9]{17}$"
+          description: "VIN-код (опционально)"
+        body_type:
+          type: string
+          enum: [sedan, suv, hatchback, wagon, coupe, minivan, truck, other]
+          description: "Тип кузова"
+        engine:
+          type: string
+          description: "Двигатель (опционально)"
+        created_at:
+          type: string
+          format: date-time
+      description: "Автомобиль пользователя"
+
+    CarCreateRequest:
+      required: [make, model, year]
+      properties:
+        make:
+          type: string
+          minLength: 1
+          maxLength: 100
+        model:
+          type: string
+          minLength: 1
+          maxLength: 100
+        year:
+          type: integer
+          minimum: 1950
+          maximum: 2030
+        vin:
+          type: string
+          pattern: "^[A-HJ-NPR-Z0-9]{17}$"
+        body_type:
+          type: string
+          enum: [sedan, suv, hatchback, wagon, coupe, minivan, truck, other]
+        engine:
+          type: string
+          maxLength: 100
+      description: "Создание автомобиля"
+
+    CarUpdateRequest:
+      properties:
+        make:
+          type: string
+          maxLength: 100
+        model:
+          type: string
+          maxLength: 100
+        year:
+          type: integer
+          minimum: 1950
+          maximum: 2030
+        vin:
+          type: string
+          pattern: "^[A-HJ-NPR-Z0-9]{17}$"
+        body_type:
+          type: string
+          enum: [sedan, suv, hatchback, wagon, coupe, minivan, truck, other]
+        engine:
+          type: string
+          maxLength: 100
+      description: "Обновление автомобиля (все поля опциональны)"
+
+    CarCatalogEntry:
+      required: [make, model, year]
+      properties:
+        make:
+          type: string
+        model:
+          type: string
+        year:
+          type: integer
+        body_types:
+          type: array
+          items:
+            type: string
+            enum: [sedan, suv, hatchback, wagon, coupe, minivan, truck, other]
+      description: "Запись из каталога автомобилей"
+
+    # ── Diagnosis ───────────────────────────────────────────
+    DiagnoseRequest:
+      required: [car_id, query]
+      properties:
+        car_id:
+          type: string
+          format: uuid
+          description: "ID автомобиля"
+        query:
+          type: string
+          minLength: 10
+          maxLength: 2000
+          description: "Текстовое описание проблемы автомобиля"
+      description: "Запрос на AI-диагностику"
+
+    DiagnoseResponse:
+      required: [id, car_id, user_id, query, causes, confidence, needs_stc]
+      properties:
+        id:
+          type: string
+          format: uuid
+        car_id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+          description: "ID владельца диагностики (для верификации на клиенте)"
+        query:
+          type: string
+        causes:
+          type: array
+          items:
+            $ref: "#/components/schemas/DiagnosisCause"
+          description: "Возможные причины неисправности"
+        confidence:
+          type: number
+          format: double
+          minimum: 0.0
+          maximum: 1.0
+          description: "Общий уровень уверенности (0.0-1.0)"
+        confidence_level:
+          type: string
+          enum: [high, medium, low]
+          description: "FIX #11 (v13): UI hint for color coding — high>=0.8, medium>=0.6, low<0.6. Computed server-side."
+        stc_warning_message:
+          type: string
+          nullable: true
+          description: "FIX #11 (v13): Human-readable STC warning when confidence < 0.7. Null when confidence >= 0.7."
+        is_confirmed:
+          type: boolean
+          description: "Подтверждена ли диагностика пользователем"
+          default: false
+        status:
+          type: string
+          enum: [pending, analyzing, complete, confirmed, clarified, failed, archived]
+          description: "FIX (CF-13, v14): Full status ENUM matching DB CHECK constraint. State machine enforced at DB level via trigger trg_diagnosis_transition."
+        needs_stc:
+          type: boolean
+          description: "Нужна ли диагностика в СТО (при confidence < 0.7)"
+          example: false
+        parts_needed:
+          type: boolean
+          description: "Требуются ли запчасти"
+          example: true
+        follow_up_questions:
+          type: array
+          items:
+            type: string
+          description: "Уточняющие вопросы от AI (если недостаточно информации)"
+        suggested_parts_query:
+          type: string
+          nullable: true
+          description: "FIX: Machine-generated search string for parts search prefill."
+        created_at:
+          type: string
+          format: date-time
+      description: "Результат AI-диагностики"
+
+    # FIX (CF-06, v14): SSE chunk schema for mobile state mapping
+    SSEChunk:
+      required: [type, status]
+      properties:
+        type:
+          type: string
+          enum: [analyzing, clarifying, answer, complete, heartbeat]
+          description: "FIX (CF-06, v14): Chunk type for mobile LD-05 state mapping. Maps to Screen-06 loading states."
+        status:
+          type: string
+          enum: [analyzing, clarifying, complete, alive]
+        progress:
+          type: number
+          format: double
+          minimum: 0.0
+          maximum: 1.0
+          nullable: true
+        stage:
+          type: string
+          description: "Human-readable stage (e.g., 'Расшифровка проблемы')"
+        question:
+          type: string
+          nullable: true
+          description: "Clarifying question (type=clarifying)"
+        options:
+          type: array
+          items:
+            type: string
+          nullable: true
+          description: "Answer options (type=clarifying)"
+        diagnosis:
+          $ref: "#/components/schemas/DiagnoseResponse"
+          nullable: true
+          description: "Full diagnosis result (type=complete)"
+
+    # FIX (CF-12, v14): TechCard status ENUM — was TEXT CHECK, now proper ENUM type
+    TechCardStatus:
+      type: string
+      enum: [generating, ready, failed, expired, downloaded, archived]
+      description: "FIX (CF-12, v14): Full TechCard status ENUM. Consistent with DB ENUM type (02-Data-Model.md §2.5)."
+
+    DiagnosisCause:
+      required: [description, probability]
+      properties:
+        description:
+          type: string
+          description: "Описание вероятной причины"
+        probability:
+          type: number
+          format: double
+          minimum: 0.0
+          maximum: 1.0
+          description: "Вероятность (0.0-1.0), сумма по всем причинам ≤ 1.0"
+        recommended_action:
+          type: string
+          description: "Рекомендуемое действие"
+        parts_count:
+          type: integer
+          nullable: true
+          description: "FIX (CF-07, v14): Expected parts count for this cause (offline cache hint)"
+      description: "Вероятная причина неисправности"
+
+    DiagnoseHistoryItem:
+      required: [id, car_id, query, confidence, status, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        car_id:
+          type: string
+          format: uuid
+        car_name:
+          type: string
+          description: "Имя автомобиля (make model year)"
+        query:
+          type: string
+          description: "Описание проблемы (сокращённо)"
+        confidence:
+          type: number
+          format: double
+        status:
+          type: string
+          enum: [pending, analyzing, complete, confirmed, clarified, failed, archived]
+          description: "Статус lifecycle диагностики (state machine). DB CHECK constraint enforced via trigger trg_diagnosis_transition (CF-13, v14)."
+        is_confirmed:
+          type: boolean
+          description: "Подтверждена ли диагностика"
+        needs_stc:
+          type: boolean
+        has_techcard:
+          type: boolean
+          description: "Сформирована ли техкарта"
+        updated_at:
+          type: string
+          format: date-time
+          description: "Дата последнего обновления (смена статуса, подтверждение)"
+        created_at:
+          type: string
+          format: date-time
+      description: "Элемент истории диагоназов"
+
+    # ── Parts ───────────────────────────────────────────────
+    PartsSearchRequest:
+      required: [car_id, query]
+      properties:
+        car_id:
+          type: string
+          format: uuid
+          description: "ID автомобиля"
+        query:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: "Запрос на поиск запчасти"
+        budget_min:
+          type: number
+          format: double
+          description: "Минимальный бюджет (опционально)"
+        budget_max:
+          type: number
+          format: double
+          description: "Максимальный бюджет (опционально)"
+      description: "Поиск запчастей"
+
+    PartItem:
+      required: [id, name, article, is_original, price_min, price_max]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: "Название запчасти"
+        article:
+          type: string
+          description: "Артикул производителя"
+        is_original:
+          type: boolean
+          description: "Оригинальная запчасть"
+        manufacturer:
+          type: string
+          description: "Производитель"
+        price_min:
+          type: number
+          format: double
+          description: "Минимальная цена"
+        price_max:
+          type: number
+          format: double
+          description: "Максимальная цена"
+        price_range:
+          type: string
+          description: "Диапазон цен (автоматически сгенерированное поле, example: '5000-7000 RUB')"
+        compatibility:
+          type: number
+          format: double
+          minimum: 0.0
+          maximum: 1.0
+          description: "Совместимость с авто (для аналогов)"
+        online_stores:
+          type: array
+          items:
+            type: string
+            description: "Ссылки на онлайн-магазины"
+      description: "Запчасть"
+
+    PartAnalogsResponse:
+      required: [part_id, analogs]
+      properties:
+        part_id:
+          type: string
+          format: uuid
+          description: "ID оригинальной запчасти"
+        analogs:
+          type: array
+          items:
+            $ref: "#/components/schemas/PartItem"
+          minItems: 3
+          description: "Список аналогов (мин. 3)"
+      description: "Аналоги запчасти"
+
+    # ── Collections ─────────────────────────────────────────
+    CollectionRequest:
+      required: [name, parts]
+      properties:
+        name:
+          type: string
+          maxLength: 200
+          description: "Название подборки"
+        car_id:
+          type: string
+          format: uuid
+          description: "Связанный автомобиль"
+        parts:
+          type: array
+          items:
+            type: string
+            format: uuid
+            description: "IDs запчастей"
+      description: "Сохранение подборки запчастей"
+
+    Collection:
+      required: [id, name, parts_count, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        car_id:
+          type: string
+          format: uuid
+        parts_count:
+          type: integer
+          description: "Количество запчастей"
+        parts:
+          type: array
+          items:
+            $ref: "#/components/schemas/PartItem"
+        created_at:
+          type: string
+          format: date-time
+      description: "Сохранённая подборка"
+
+    # ── Tech Cards ──────────────────────────────────────────
+    TechCardRequest:
+      required: [car_id, diagnosis_id]
+      properties:
+        car_id:
+          type: string
+          format: uuid
+        diagnosis_id:
+          type: string
+          format: uuid
+          description: "FIX (CF-15, v14): Must reference a CONFIRMED diagnosis. Diagnosis status must be 'confirmed' before techcard generation. Separate lifecycle from diagnosis."
+        selected_parts:
+          type: array
+          items:
+            type: string
+            format: uuid
+            description: "ID выбранных запчастей"
+      description: "Генерация технологической карты"
+
+    TechCard:
+      required: [id, car_id, diagnosis_id, docx_url, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        car_id:
+          type: string
+          format: uuid
+        car_name:
+          type: string
+        diagnosis_id:
+          type: string
+          format: uuid
+        diagnosis_summary:
+          type: string
+          description: "Краткое описание проблемы"
+        selected_parts:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              name:
+                type: string
+              article:
+                type: string
+              price:
+                type: number
+                format: double
+        docx_url:
+          type: string
+          format: uri
+          description: "Ссылка на скачивание DOCX"
+        docx_url_expires_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: "FIX #6 (v13): TTL 7 days from generation. UI shows expiry warning when < 48h remaining. Null during generating status."
+        status:
+          type: string
+          enum: [generating, ready, failed, expired, downloaded, archived]
+          description: "Статус lifecycle техкарты"
+        updated_at:
+          type: string
+          format: date-time
+          description: "Дата последнего обновления"
+        created_at:
+          type: string
+          format: date-time
+      description: "Технологическая карта"
+
+    TechCardHistoryItem:
+      required: [id, car_name, diagnosis_summary, status, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        car_name:
+          type: string
+        diagnosis_summary:
+          type: string
+        docx_url:
+          type: string
+          format: uri
+        status:
+          type: string
+          enum: [generating, ready, failed, expired, downloaded, archived]
+        updated_at:
+          type: string
+          format: date-time
+          description: "Дата последнего обновления"
+        created_at:
+          type: string
+          format: date-time
+      description: "Элемент истории техкарт"
+
+    # ── Billing ─────────────────────────────────────────────
+    PaymentRequest:
+      # FIX #3 (v13): Removed user_id — derived from JWT claim to prevent mass assignment.
+      # For anonymous payments (no LK): use anonymous_id or phone.
+      required: [amount, payment_method, service_type]
+      properties:
+        anonymous_id:
+          type: string
+          format: uuid
+          description: "Анонимный ID (для пользователей без ЛК)"
+        phone:
+          type: string
+          format: e164
+          description: "Телефон (для пользователей без ЛК)"
+        amount:
+          type: number
+          format: double
+          minimum: 0.01
+          description: "Сумма в рублях — Валидируется server-side против service_prices catalog. Возвращает 400 если не совпадает."
+        payment_method:
+          type: string
+          enum: [SBP, card, wallet]
+          description: "Способ оплаты"
+        idempotency_key:
+          type: string
+          format: uuid
+          description: "Ключ идемпотентности: гарантирует, что двойное нажатие кнопки оплаты не создаст два платежа."
+        service_type:
+          type: string
+          enum: [diagnosis_without_lk]
+          description: "Тип услуги"
+      description: "Создание платежа (user_id извлекается из JWT)"
+
+    Payment:
+      required: [id, user_id, amount, status, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        amount:
+          type: number
+          format: double
+        currency:
+          type: string
+          enum: [RUB]
+          default: RUB
+        payment_method:
+          type: string
+          enum: [SBP, card, wallet]
+        status:
+          type: string
+          enum: [pending, processing, paid, failed, refunded]
+        transaction_id:
+          type: string
+          description: "ID транзакции в платёжной системе"
+        created_at:
+          type: string
+          format: date-time
+        paid_at:
+          type: string
+          format: date-time
+      description: "Платёж"
+
+    # ── KB Admin ────────────────────────────────────────────
+    KBEntryCreateRequest:
+      required: [make, model, year, symptoms, diagnosis, solution, parts]
+      properties:
+        make:
+          type: string
+        model:
+          type: string
+        year:
+          type: integer
+        symptoms:
+          type: array
+          items:
+            type: string
+          description: "Симптомы"
+        diagnosis:
+          type: string
+          description: "Диагноз"
+        solution:
+          type: string
+          description: "Решение/рекомендация"
+        parts:
+          type: array
+          items:
+            type: string
+          description: "Связанные запчасти (IDs)"
+        # FIX #9 (v13): Added status field
+        status:
+          type: string
+          enum: [draft, published, archived, deleted]
+          description: "Статус кейса. Draft → Published по admin action. Archived для старых."
+      description: "Создание кейса в базе знаний"
+
+    KBEntry:
+      required: [id, make, model, year, symptoms]
+      properties:
+        id:
+          type: string
+          format: uuid
+        make:
+          type: string
+        model:
+          type: string
+        year:
+          type: integer
+        symptoms:
+          type: array
+          items:
+            type: string
+        diagnosis:
+          type: string
+        solution:
+          type: string
+        parts_count:
+          type: integer
+        # FIX #9 (v13): Added status field
+        status:
+          type: string
+          enum: [draft, published, archived, deleted]
+          description: "Статус кейса — определяет доступность для RAG (только published)."
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      description: "Кейс в базе знаний"
+
+    # ── Common ──────────────────────────────────────────────
+    Error:
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: "Код ошибки (из РЕЕСТР-КОДОВ-ОШИБОК.md)"
+          example: "AK-SYS-001"
+        message:
+          type: string
+          description: "Человекочитаемое сообщение"
+        details:
+          type: object
+          description: "Дополнительные детали"
+      description: "Формат ошибки API"
+
+    PaginatedResponse:
+      type: object
+      required: [items, total, page, page_size]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+        total:
+          type: integer
+          description: "Общее количество"
+        page:
+          type: integer
+          description: "Номер страницы"
+        page_size:
+          type: integer
+          description: "Размер страницы"
+      description: "Пагинированный ответ"
+
+    HealthResponse:
+      required: [status, version]
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unhealthy]
+        version:
+          type: string
+        uptime_seconds:
+          type: integer
+        database:
+          type: string
+          enum: [connected, disconnected]
+        gigachat:
+          type: string
+          enum: [available, unavailable, mock]
+          description: "Статус GigaChat"
+      description: "Health check"
+
+  # Response headers
+  headers:
+    X-RateLimit-Remaining:
+      description: "Оставшиеся запросы в минуту"
+      schema:
+        type: integer
+    X-Request-Id:
+      description: "ID запроса для трассировки"
+      schema:
+        type: string
+        format: uuid
+    Retry-After:
+      description: "Время ожидания при rate limit"
+      schema:
+        type: integer
+    X-Mock-Mode:
+      # FIX: Added x-mock-mode header (v13)
+      description: "Indicates if response is from mock service. UI shows loading states for 500ms+ regardless."
+      schema:
+        type: boolean
+
+  # Standard request headers (applied to all authenticated endpoints)
+  # Clients SHOULD include X-Request-Id for distributed tracing and support retry semantics.
+  # The server echoes X-Request-Id in the response headers for correlation.
+  requestHeaders:
+    X-Request-Id:
+      description: "Unique request ID for distributed tracing. Server echoes in response."
+      schema:
+        type: string
+        format: uuid
+    Accept-Language:
+      description: "Client locale preference (e.g., 'ru-RU', 'en-US')"
+      schema:
+        type: string
+        pattern: "^[a-z]{2}(-[A-Z]{2})?$"
+
+  # Reusable response examples
+  responses:
+    Unauthorized:
+      description: Невалидный или отсутствующий токен
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: "AK-AUTH-001"
+            message: "Недействительный или истёкший токен"
+    Forbidden:
+      description: Доступ запрещён
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: "AK-AUTH-002"
+            message: "Недостаточно прав"
+    NotFound:
+      description: Ресурс не найден
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: "AK-SYS-002"
+            message: "Ресурс не найден"
+    RateLimit:
+      description: Превышен лимит запросов
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: "AK-SYS-003"
+            message: "Превышен лимит запросов. Попробуйте позже."
+
+# ═══════════════════════════════════════════════════════════
+# PATHS
+# ═══════════════════════════════════════════════════════════
+
+paths:
+  # ── Auth ────────────────────────────────────────────────
+  /api/v1/auth/sms/request:
+    post:
+      tags: [auth]
+      summary: "Запрос SMS-кода"
+      description: "Отправляет 6-значный SMS-код на номер. Код действителен 5 минут."
+      operationId: requestSmsCode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PhoneRequest"
+      responses:
+        "200":
+          description: SMS-код отправлен
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "SMS-код отправлен"
+                  code_expires_in_seconds:
+                    type: integer
+                    example: 300
+        "400":
+          description: Неверный номер телефона
+        "429":
+          $ref: "#/components/responses/RateLimit"
+
+  /api/v1/auth/sms/verify:
+    post:
+      tags: [auth]
+      summary: "Верификация SMS-кода"
+      description: "Проверяет SMS-код и выдаёт JWT-токены."
+      operationId: verifySmsCode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SMSVerifyRequest"
+      responses:
+        "200":
+          description: Успешная аутентификация
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+        "400":
+          description: Неверный код
+        "401":
+          description: Код истёк
+
+  /api/v1/auth/token/refresh:
+    post:
+      tags: [auth]
+      summary: "Обновление JWT-токена"
+      description: |
+        Возвращает новый access token. Refresh token извлекается из тела запроса.
+        # FIX (CF-05, v14): Token refresh concurrency deduplication:
+        # iOS: shared async let refresh gate (concurrent requests serialized)
+        # Android: SharedFlow with replay(1) for dedup
+        # Backend: idempotency_key on refresh endpoint
+        # Pattern: Single refresh per user, all 401 requests wait for result
+      # FIX #16 (v13): Added security scheme — prevents unauthenticated token refresh.
+      security:
+        - bearer: []
+      operationId: refreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenRefreshRequest"
+      responses:
+        "200":
+          description: Новый токен
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/auth/logout:
+    post:
+      tags: [auth]
+      summary: "Выход из аккаунта"
+      operationId: logout
+      security: [bearer: []]
+      responses:
+        "204":
+          description: Успешный выход
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/auth/me:
+    get:
+      tags: [auth]
+      summary: "Профиль текущего пользователя"
+      operationId: getCurrentUser
+      security: [bearer: []]
+      responses:
+        "200":
+          description: Данные пользователя
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/auth/password/set:
+    post:
+      tags: [auth]
+      summary: "Установка пароля"
+      operationId: setPassword
+      security: [bearer: []]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PasswordSetRequest"
+      responses:
+        "200":
+          description: Пароль установлен
+        "400":
+          description: Пароль не соответствует политике сложности
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/auth/oauth/{provider}:
+    post:
+      tags: [auth]
+      summary: "OAuth авторизация"
+      operationId: oauthLogin
+      parameters:
+        - in: path
+          name: provider
+          required: true
+          schema:
+            type: string
+            enum: [google, apple]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OAuthRequest"
+      responses:
+        "200":
+          description: OAuth-авторизация успешна
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+        "400":
+          description: Неверный OAuth token
+        "409":
+          description: Аккаунт уже привязан к другому пользователю
+
+  # ── Cars ────────────────────────────────────────────────
+  /api/v1/cars:
+    get:
+      tags: [cars]
+      summary: "Список автомобилей пользователя"
+      operationId: listCars
+      security: [bearer: []]
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: page_size
+          schema: { type: integer, default: 20, maximum: 100 }
+      responses:
+        "200":
+          description: Список автомобилей
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Car"
+                  total: { type: integer }
+                  page: { type: integer }
+                  page_size: { type: integer }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    post:
+      tags: [cars]
+      summary: "Добавить автомобиль"
+      operationId: createCar
+      security: [bearer: []]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CarCreateRequest"
+      responses:
+        "201":
+          description: Автомобиль добавлен
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Car"
+        "400":
+          description: Ошибка валидации
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/cars/{car_id}:
+    get:
+      tags: [cars]
+      summary: "Информация об автомобиле"
+      description: "Возвращает данные ТОЛЬКО если cars.user_id == JWT user_id."
+      operationId: getCar
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: car_id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Данные автомобиля
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Car"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    put:
+      tags: [cars]
+      summary: "Обновить автомобиль"
+      description: "Обновляет автомобиль ТОЛЬКО если cars.user_id == JWT user_id."
+      operationId: updateCar
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: car_id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CarUpdateRequest"
+      responses:
+        "200":
+          description: Автомобиль обновлён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Car"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    delete:
+      tags: [cars]
+      summary: "Удалить автомобиль"
+      description: "Удаляет автомобиль ТОЛЬКО если cars.user_id == JWT user_id."
+      operationId: deleteCar
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: car_id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Автомобиль удалён
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/cars/catalog/search:
+    get:
+      tags: [cars]
+      summary: "Поиск в каталоге автомобилей"
+      operationId: searchCarCatalog
+      security: [bearer: []]
+      parameters:
+        - in: query
+          name: make
+          required: true
+          schema: { type: string }
+        - in: query
+          name: model
+          schema: { type: string }
+        - in: query
+          name: year
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Результаты поиска
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CarCatalogEntry"
+
+  # ── Diagnosis ───────────────────────────────────────────
+  /api/v1/diagnose:
+    post:
+      tags: [diagnose]
+      summary: "AI-диагностика"
+      description: "Отправляет текстовое описание проблемы. Возвращает причины с вероятностями."
+      operationId: diagnose
+      security: [bearer: []]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DiagnoseRequest"
+      responses:
+        "200":
+          description: Диагностика завершена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DiagnoseResponse"
+        "400":
+          description: Ошибка ввода
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimit"
+
+  /api/v1/diagnose/{id}:
+    get:
+      tags: [diagnose]
+      summary: "Детали диагностики"
+      description: "Возвращает детали ТОЛЬКО если diagnoses.user_id == JWT user_id. Возвращает 404 если diagnosis не принадлежит текущему пользователю."
+      operationId: getDiagnosis
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Детали диагностики
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DiagnoseResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/diagnose/{id}/confirm:
+    post:
+      tags: [diagnose]
+      summary: "Подтверждение диагностики"
+      description: "Пользователь подтверждает диагноз ТОЛЬКО если diagnoses.user_id == JWT user_id. Переводит diagnosis в статус 'confirmed'. Разблокирует генерацию техкарты."
+      operationId: confirmDiagnosis
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Диагностика подтверждена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DiagnoseResponse"
+        "400":
+          description: Невалидный переход состояния (не из 'complete')
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/diagnose/history:
+    get:
+      tags: [diagnose]
+      summary: "История диагностик"
+      description: "Возвращает ТОЛЬКО диагностики для текущего пользователя (WHERE diagnoses.user_id = JWT user_id)."
+      operationId: listDiagnoses
+      security: [bearer: []]
+      parameters:
+        - in: query
+          name: car_id
+          schema: { type: string, format: uuid }
+          description: "Фильтр по автомобилю (опционально)"
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: page_size
+          schema: { type: integer, default: 20, maximum: 100 }
+        # FIX #15 (v13): Added archived filter — archived diagnoses hidden by default
+        - in: query
+          name: include_archived
+          schema: { type: boolean, default: false }
+          description: "Включить архивные диагностики (30+ дней без активности). По умолчанию скрыты."
+      responses:
+        "200":
+          description: История диагоназов
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DiagnoseHistoryItem"
+                  total: { type: integer }
+                  page: { type: integer }
+                  page_size: { type: integer }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  # FIX #1 (v13): SSE streaming endpoint for diagnosis
+  # FIX (v14): SSE protocol spec with chunk schema, heartbeat, retry (CF-06)
+  /api/v1/diagnose/stream:
+    post:
+      tags: [diagnose]
+      summary: "AI-диагностика (SSE streaming)"
+      description: |
+        POST с stream=true возвращает SSE chunks. Первый chunk: status=analyzing, последний chunk: status=complete.
+        # FIX (CF-06, v14): Full SSE protocol spec:
+        # Chunk types: analyzing, clarifying, answer, complete, heartbeat
+        # Heartbeat: every 15s (event: heartbeat)
+        # Retry: retry: 1000 (1s reconnection)
+        # Timeout: 120s backend, 60s ingress proxy_read_timeout
+        # Mobile state mapping:
+        #   analyzing(30%) → LD-05 Step 1
+        #   clarifying → Screen-07 Q&A
+        #   complete → Screen-08 Result
+      operationId: diagnoseStream
+      security: [bearer: []]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DiagnoseRequest"
+      responses:
+        "200":
+          description: SSE stream с chunks (text/event-stream)
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: |
+                  SSE protocol (CF-06, v14):
+                  
+                  Chunk 1 - ANALYZING:
+                    event: chunk
+                    data: {"type":"analyzing","status":"analyzing","progress":0.3,"stage":"Расшифровка проблемы"}
+                  
+                  Chunk 2 - CLARIFYING (optional, max 3 rounds):
+                    event: chunk
+                    data: {"type":"clarifying","status":"clarifying","question":"...","options":["..."]}
+                  
+                  Chunk 3 - ANSWER_RECEIVED:
+                    event: chunk
+                    data: {"type":"answer","status":"analyzing","progress":0.6,"stage":"Анализ неисправностей"}
+                  
+                  Chunk N - COMPLETE:
+                    event: chunk
+                    data: {"type":"complete","status":"complete","progress":1.0,"stage":"Формирование рекомендаций","diagnosis":{"id":"...","causes":[...]}}
+                  
+                  Heartbeat (every 15s to keep proxy alive):
+                    event: heartbeat
+                    data: {"status":"alive"}
+                  
+                  Client reconnection:
+                    retry: 1000
+                  
+                  Timeout: 120s (backend graceful), 60s (ingress proxy_read_timeout)
+                  
+                  Mobile state mapping (CF-06, v14):
+                    analyzing(30%) → LD-05 Step 1
+                    analyzing(60%) → LD-05 Step 2
+                    clarifying → Screen-07 Q&A
+                    answer(60%) → LD-05 Step 2 re-analysis
+                    answer(90%) → LD-05 Step 3 re-analysis
+                    complete → Screen-08 Result
+        "429":
+          $ref: "#/components/responses/RateLimit"
+        "503":
+          description: Circuit breaker OPEN — AI service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: "AK-AI-001"
+                message: "AI service unavailable. Request queued for async processing."
+
+  # FIX #14 (v13): Follow-up endpoint for clarifying questions
+  /api/v1/diagnose/{id}/follow-up:
+    post:
+      tags: [diagnose]
+      summary: "Ответ на уточняющий вопрос"
+      description: "Ответ на follow_up_questions от AI. Переводит diagnosis из clarified в analyzing state. Max 3 rounds."
+      operationId: diagnoseFollowUp
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+          description: "ID диагностики"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [response]
+              properties:
+                response:
+                  type: string
+                  minLength: 10
+                  maxLength: 2000
+                  description: "Ответ пользователя на уточняющий вопрос"
+      responses:
+        "200":
+          description: Диагноз с новым ответом AI
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DiagnoseResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  # FIX #13 (v13): TechCard status polling endpoint
+  /api/v1/techcards/{id}/status:
+    get:
+      tags: [techcards]
+      summary: "Статус генерации техкарты"
+      description: "Polling endpoint для отслеживания progress генерации. Возвращает status (generating/ready/failed) и optionally progress (0.0-1.0)."
+      operationId: techCardStatus
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+          description: "ID техкарты"
+      responses:
+        "200":
+          description: Статус генерации
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, status]
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                    enum: [generating, ready, failed]
+                    description: "Текущий статус генерации"
+                  progress:
+                    type: number
+                    format: double
+                    minimum: 0.0
+                    maximum: 1.0
+                    nullable: true
+                    description: "Progress (0.0-1.0). Null если unavailable."
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  # ── Parts ───────────────────────────────────────────────
+  /api/v1/parts/search:
+    get:
+      tags: [parts]
+      summary: "Поиск запчастей"
+      operationId: searchParts
+      security: [bearer: []]
+      parameters:
+        - in: query
+          name: car_id
+          required: true
+          schema: { type: string, format: uuid }
+        - in: query
+          name: query
+          required: true
+          schema: { type: string }
+        - in: query
+          name: budget_min
+          schema: { type: number, format: double }
+        - in: query
+          name: budget_max
+          schema: { type: number, format: double }
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: page_size
+          schema: { type: integer, default: 20 }
+      responses:
+        "200":
+          description: Результаты поиска запчастей
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/PartItem"
+                  total: { type: integer }
+        "400":
+          description: Ошибка запроса
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/parts/{part_id}/analogs:
+    get:
+      tags: [parts]
+      summary: "Аналоги запчасти"
+      operationId: getPartAnalogs
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: part_id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Список аналогов
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PartAnalogsResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  # ── Collections ─────────────────────────────────────────
+  /api/v1/collections:
+    get:
+      tags: [collections]
+      summary: "Список подборок"
+      operationId: listCollections
+      security: [bearer: []]
+      responses:
+        "200":
+          description: Список подборок
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Collection"
+    post:
+      tags: [collections]
+      summary: "Сохранить подборку"
+      operationId: saveCollection
+      security: [bearer: []]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CollectionRequest"
+      responses:
+        "201":
+          description: Подборка сохранена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Collection"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/collections/{id}:
+    get:
+      tags: [collections]
+      summary: "Детали подборки"
+      description: "Возвращает подборку ТОЛЬКО если collections.user_id == JWT user_id."
+      operationId: getCollection
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Детали подборки
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    delete:
+      tags: [collections]
+      summary: "Удалить подборку"
+      description: "Удаляет подборку ТОЛЬКО если collections.user_id == JWT user_id."
+      operationId: deleteCollection
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Подборка удалена
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  # ── Tech Cards ──────────────────────────────────────────
+  /api/v1/techcards:
+    get:
+      tags: [techcards]
+      summary: "История техкарт"
+      operationId: listTechCards
+      security: [bearer: []]
+      parameters:
+        - in: query
+          name: car_id
+          schema: { type: string, format: uuid }
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: page_size
+          schema: { type: integer, default: 20 }
+      responses:
+        "200":
+          description: История техкарт
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TechCardHistoryItem"
+                  total: { type: integer }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    post:
+      tags: [techcards]
+      summary: "Сгенерировать техкарту"
+      operationId: generateTechCard
+      security: [bearer: []]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TechCardRequest"
+      responses:
+        "202":
+          description: Техкарта генерируется
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TechCard"
+        "400":
+          description: Неверный запрос
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/techcards/{id}:
+    get:
+      tags: [techcards]
+      summary: "Детали техкарты"
+      description: "Возвращает техкарту ТОЛЬКО если techcards.user_id == JWT user_id."
+      operationId: getTechCard
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Детали техкарты
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TechCard"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/techcards/{id}/download:
+    get:
+      tags: [techcards]
+      summary: "Скачать DOCX"
+      description: "Скачивает DOCX ТОЛЬКО если techcards.user_id == JWT user_id и status IN ('ready', 'downloaded')."
+      operationId: downloadTechCard
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: DOCX файл
+          content:
+            application/vnd.openxmlformats-officedocument.wordprocessingml.document:
+              schema:
+                type: string
+                format: binary
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  # ── Billing ─────────────────────────────────────────────
+  /api/v1/billing/payments:
+    get:
+      tags: [billing]
+      summary: "История платежей"
+      operationId: listPayments
+      security: [bearer: []]
+      responses:
+        "200":
+          description: Список платежей
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Payment"
+    post:
+      tags: [billing]
+      summary: "Создать платёж"
+      description: "Для пользователей без ЛК. Оплачивает диагностику. amount Валидируется server-side против service_prices catalog (service_type={diagnosis_without_lk}). Возвращает 400 если amount не совпадает с ценой услуги."
+      operationId: createPayment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentRequest"
+      responses:
+        "201":
+          description: Платёж создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+        "400":
+          description: Ошибка валидации (включая mismatch amount vs service price)
+        "402":
+          description: Платёж отклонён
+
+  /api/v1/billing/payments/{id}:
+    get:
+      tags: [billing]
+      summary: "Детали платежа"
+      operationId: getPayment
+      security: [bearer: []]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Детали платежа
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  # FIX #4 (v13): Webhook endpoint for payment gateway callbacks
+  /api/v1/billing/webhooks/{provider}:
+    post:
+      tags: [billing]
+      summary: "Webhook от платёжного шлюза"
+      description: "Async callback от payment gateway. Требует HMAC-SHA256 signature verification (X-Webhook-Signature + X-Webhook-Timestamp). Provider: sbp, card, wallet."
+      operationId: paymentWebhook
+      security: []  # No JWT — verified via HMAC signature
+      parameters:
+        - in: path
+          name: provider
+          required: true
+          schema:
+            type: string
+            enum: [sbp, card, wallet]
+          description: "Провайдер платёжного шлюза"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, intent_id, amount]
+              properties:
+                event:
+                  type: string
+                  enum: [paid, failed, refunded, processing]
+                  description: "Тип события"
+                intent_id:
+                  type: string
+                  format: uuid
+                  maxLength: 64
+                  pattern: "^[a-zA-Z0-9_-]+$"
+                  description: "ID платежа в системе автокулибин. UUID for card, 'SPB-XXXX' for SBP, provider-specific for wallet. FIXED (CF-14, v14): Changed from format:uuid to VARCHAR(64) to support non-UUID provider IDs."
+                amount:
+                  type: number
+                  format: double
+                  description: "Сумма платежа"
+                transaction_id:
+                  type: string
+                  description: "ID транзакции в платёжной системе"
+                metadata:
+                  type: object
+                  nullable: true
+                  description: "Дополнительные данные от провайдера"
+      # HMAC-SHA256 signature verification required
+      headers:
+        X-Webhook-Signature:
+          required: true
+          schema: { type: string }
+          description: "HMAC-SHA256 hex signature (verified against shared secret)"
+        X-Webhook-Timestamp:
+          required: true
+          schema: { type: integer, format: int64 }
+          description: "Unix epoch timestamp (max 5min skew allowed)"
+      responses:
+        "200":
+          description: "Webhook received and processed"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: "ok" }
+        "400":
+          description: "Bad signature or stale timestamp"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: "AK-BILL-001"
+                message: "Invalid webhook signature"
+        "401":
+          description: "Signature verification failed — logged for audit"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: "AK-BILL-002"
+                message: "Unauthorized webhook — invalid signature"
+  /api/v1/admin/kb:
+    get:
+      tags: [admin]
+      summary: "Список кейсов БЗ"
+      operationId: listKbEntries
+      security:
+        - admin_role: []
+      parameters:
+        - in: query
+          name: make
+          schema: { type: string }
+        - in: query
+          name: model
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: page_size
+          schema: { type: integer, default: 20 }
+      responses:
+        "200":
+          description: Список кейсов
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/KBEntry"
+                  total: { type: integer }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+    post:
+      tags: [admin]
+      summary: "Добавить кейс в БЗ"
+      description: "Создаёт KB entry и запись в audit_log (entity_type='kb_entry', action='create', actor_id=JWT user_id)."
+      operationId: createKbEntry
+      security:
+        - admin_role: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KBEntryCreateRequest"
+      responses:
+        "201":
+          description: Кейс добавлен
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KBEntry"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /api/v1/admin/kb/{id}:
+    put:
+      tags: [admin]
+      summary: "Обновить кейс БЗ"
+      description: "Обновляет KB entry и запись в audit_log (entity_type='kb_entry', action='update', actor_id=JWT user_id)."
+      operationId: updateKbEntry
+      security:
+        - admin_role: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KBEntryCreateRequest"
+      responses:
+        "200":
+          description: Кейс обновлён
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    delete:
+      tags: [admin]
+      summary: "Удалить кейс БЗ"
+      description: "Soft-deletes KB entry (status='deleted') и запись в audit_log (entity_type='kb_entry', action='delete', actor_id=JWT user_id)."
+      operationId: deleteKbEntry
+      security:
+        - admin_role: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Кейс удалён
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ── System ──────────────────────────────────────────────
+  /health:
+    get:
+      tags: [system]
+      summary: "Health check"
+      operationId: healthCheck
+      responses:
+        "200":
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+        "503":
+          description: Service unhealthy
+
+  /metrics:
+    get:
+      tags: [system]
+      summary: "Prometheus metrics"
+      operationId: prometheusMetrics
+      responses:
+        "200":
+          description: Metrics in Prometheus format
+          content:
+            text/plain:
+              schema:
+                type: string

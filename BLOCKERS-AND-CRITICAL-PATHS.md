@@ -306,7 +306,7 @@ Sprint 13 (25 SP)
 | **Этот документ** | `BLOCKERS-AND-CRITICAL-PATHS.md` | Centralized registry |
 | **Sprint Backlog Final** | `SPRINT-BACKLOG-FINAL.md` | Sprint distribution, dependency map |
 | **Remaining Work Audit** | `SPRINT-REMAINING-AUDIT.md` | 205 SP breakdown |
-| **Fake Registry** | `Фазы/2-Implementation/FAKE-REGISTRY.md` | Mock objects, blocker matrix |
+| **Fake Registry** | `Fazy/2-Implementation/FAKE-REGISTRY.md` | Mock objects, blocker matrix |
 | **Risk Register** | `05-Risk-Register.md` | 38 risks (updated) |
 | **Checkpoint** | `DEV-CHECKPOINT.md` | Session tracking, status |
 | **Sprints** | `Sprints.md` | Sprint definitions, timeline v6.0 |

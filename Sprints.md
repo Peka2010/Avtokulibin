@@ -191,8 +191,8 @@
 **Timeline:** 2026-10-19 → 2026-10-19 | **SP:** 56 | **Status:** ✅ **COMPLETE** — All 20/20 tasks approved, 9/9 SberTrack tickets APPROVED
 
 > **COMPLETE (2026-10-19):** Human PO approved all 17 screen designs, 19 states, 10 entity attribute specs, client-server mapping, and all 5 business logic flows.
-> **Approval record:** `Фазы/2-Implementation/2.5-Design-Approval/APPROVAL-RECORD.md`
-> **Execution tracker:** `Фазы/2-Implementation/2.5-Design-Approval/SPRINT-2.5-EXECUTION-TRACKER.md`
+> **Approval record:** `Fazy/2-Implementation/2.5-Design-Approval/APPROVAL-RECORD.md`
+> **Execution tracker:** `Fazy/2-Implementation/2.5-Design-Approval/SPRINT-2.5-EXECUTION-TRACKER.md`
 > **Gate status:** ✅ PASS — Sprint 3 (Mobile Screens) may begin.
 > **Purpose:** Утвердить все UI дизайны экранов и определить атрибуты данных + бизнес-логику.
 > **Deliverables:** DESIGN-REVIEW-PROTOTYPE-v3.0.html, DESIGN-SPRINT-REVIEW.md, DATA-ATTRIBUTES-SPEC.md, BUSINESS-LOGIC-SIGNOFF.md + 5 team docs
@@ -274,8 +274,8 @@
 > - ✅ **B-04:** SSE streaming `POST /api/v1/diagnose/stream` (SSEChunk schema per contract)
 > - ✅ **B-06:** Parts analogs `GET /api/v1/parts/{id}/analogs`
 > 
-> **Execution tracker:** `Фазы/2-Implementation/SPRINT-3-EXECUTION-TRACKER.md`
-> **Blocker details:** `Фазы/2-Implementation/SESSION-2.17-BLOCKERS-FIXED.md`
+> **Execution tracker:** `Fazy/2-Implementation/SPRINT-3-EXECUTION-TRACKER.md`
+> **Blocker details:** `Fazy/2-Implementation/SESSION-2.17-BLOCKERS-FIXED.md`
 
 > **v3.0 Update:** All mobile screens consolidated into single sprint.
 > ⚠️ **NEW DEPENDENCY:** Cannot start until Sprint 2.5 (Design Approval + Data Attributes) is COMPLETE.
@@ -321,7 +321,7 @@
 ## Sprint 4: Offline + Advanced AI
 **Timeline:** 11.24 → 12.07 | **SP:** 47 | **Status:** ⬜ Pending — 4 sessions planned (≤16 SP each)
 
-> **Session plan:** `Фазы/2-Implementation/SPRINT-4-SESSIONS-BREAKDOWN.md`
+> **Session plan:** `Fazy/2-Implementation/SPRINT-4-SESSIONS-BREAKDOWN.md`
 > **Sprint 3 status:** ✅ COMPLETE — all 20 iOS + 20 Android screens implemented
 
 ### Sprint 4 Sessions (4 чата, ≤16 SP each)

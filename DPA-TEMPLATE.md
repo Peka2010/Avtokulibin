@@ -4,7 +4,7 @@
 **Версия:** 1.0  
 **Дата:** 2026-10-23  
 
-> **Moved:** `Фазы/2-Implementation/DPA-TEMPLATE.md` → `DPA-TEMPLATE.md` (root, Session 68)  
+> **Moved:** `Fazy/2-Implementation/DPA-TEMPLATE.md` → `DPA-TEMPLATE.md` (root, Session 68)  
 
 ---
 

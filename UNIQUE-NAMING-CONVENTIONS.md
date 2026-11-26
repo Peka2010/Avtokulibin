@@ -20,16 +20,16 @@
 
 | Артефакт | DEV Track (`master`) | MKTG Track (`track/marketing-investor`) |
 |----------|---------------------|----------------------------------------|
-| **Чекпоинт** | `DEV-CHECKPOINT.md` | `Фазы/3-Marketing/MKTG-CHECKPOINT.md` |
-| **Спринты** | `Sprints.md` | `Фазы/3-Marketing/MKTG-SPRINTS.md` (будущее) |
-| **План** | `DEVELOPMENT-PROTOCOL.md` | `Фазы/3-Marketing/INVESTOR-TRACK-PLAN.md` |
-| **Контекст** | `PROJECT-CONTEXT.md` | `Фазы/3-Marketing/PROJECT-CONTEXT.md` (будущее) |
+| **Чекпоинт** | `DEV-CHECKPOINT.md` | `Fazy/3-Marketing/MKTG-CHECKPOINT.md` |
+| **Спринты** | `Sprints.md` | `Fazy/3-Marketing/MKTG-SPRINTS.md` (будущее) |
+| **План** | `DEVELOPMENT-PROTOCOL.md` | `Fazy/3-Marketing/INVESTOR-TRACK-PLAN.md` |
+| **Контекст** | `PROJECT-CONTEXT.md` | `Fazy/3-Marketing/PROJECT-CONTEXT.md` (будущее) |
 
 ### Общие артефакты (оба трека)
 
 | Артефакт | Путь | Примечание |
 |----------|------|------------|
-| **Мастер-план** | `Фазы/3-Marketing/MASTER-PLAN.md` | Связующее звено между треками |
+| **Мастер-план** | `Fazy/3-Marketing/MASTER-PLAN.md` | Связующее звено между треками |
 | **Глоссарий** | `GLOSSARY.md` | Общий для обоих треков |
 | **ADR** | `ADR-INDEX.md` | Архитектурные решения (общий) |
 | **Cross-Ref** | `CROSS-REFERENCE.md` | Перекрёстные ссылки (общий) |
@@ -67,13 +67,13 @@
 ### Для MKTG Track (track/marketing-investor)
 
 ```
-Фазы/3-Marketing/[PHASE]/[PREFIX]-[ARTIFACT-TYPE]-[SUFFIX].md
+Fazy/3-Marketing/[PHASE]/[PREFIX]-[ARTIFACT-TYPE]-[SUFFIX].md
 ```
 
 Примеры:
-- `Фазы/3-Marketing/MKTG-CHECKPOINT.md` — чекпоинт MKTG
-- `Фазы/3-Marketing/3.0-Investor-Deck/INVESTOR-DECK-OUTLINE.md`
-- `Фазы/3-Marketing/3.2-Business-Case/RESOURCE-PLAN-v1.md`
+- `Fazy/3-Marketing/MKTG-CHECKPOINT.md` — чекпоинт MKTG
+- `Fazy/3-Marketing/3.0-Investor-Deck/INVESTOR-DECK-OUTLINE.md`
+- `Fazy/3-Marketing/3.2-Business-Case/RESOURCE-PLAN-v1.md`
 
 ### Правило PREFIX
 
@@ -97,20 +97,20 @@ CHECKPOINT.md          ← нельзя отличить
 
 ```
 DEV-CHECKPOINT.md                      ← DEV Track, корень
-Фазы/3-Marketing/MKTG-CHECKPOINT.md    ← MKTG Track, маркетинг-директория
+Fazy/3-Marketing/MKTG-CHECKPOINT.md    ← MKTG Track, маркетинг-директория
 ```
 
 ### ❌ ПРАВИЛЬНО (будущее — если будет дубликат)
 
 ```
-Фазы/3-Marketing/SPRINTS.md            ← конфликт с Sprints.md на master
+Fazy/3-Marketing/SPRINTS.md            ← конфликт с Sprints.md на master
 ```
 
 ### ✅ ПРАВИЛЬНО (будущее — уникальные имена)
 
 ```
 Sprints.md                                        ← DEV Track
-Фазы/3-Marketing/MKTG-SPRINTS.md                  ← MKTG Track
+Fazy/3-Marketing/MKTG-SPRINTS.md                  ← MKTG Track
 ```
 
 ---
@@ -134,7 +134,7 @@ git ls-files | grep -i "FILENAME.md"
 git ls-files | grep -i "checkpoint.md"
 # Должно показать:
 # DEV-CHECKPOINT.md
-# Фазы/3-Marketing/MKTG-CHECKPOINT.md
+# Fazy/3-Marketing/MKTG-CHECKPOINT.md
 ```
 
 ---
@@ -143,11 +143,11 @@ git ls-files | grep -i "checkpoint.md"
 
 | Артефакт | DEV | MKTG | Конфликт? |
 |----------|-----|------|-----------|
-| Чекпоинт | `DEV-CHECKPOINT.md` | `Фазы/3-Marketing/MKTG-CHECKPOINT.md` | ✅ Нет |
+| Чекпоинт | `DEV-CHECKPOINT.md` | `Fazy/3-Marketing/MKTG-CHECKPOINT.md` | ✅ Нет |
 | Спринты | `Sprints.md` | *(не создан)* | ⬜ N/A |
-| План | `DEVELOPMENT-PROTOCOL.md` | `Фазы/3-Marketing/INVESTOR-TRACK-PLAN.md` | ✅ Нет |
+| План | `DEVELOPMENT-PROTOCOL.md` | `Fazy/3-Marketing/INVESTOR-TRACK-PLAN.md` | ✅ Нет |
 | Контекст | `PROJECT-CONTEXT.md` | *(не создан)* | ⬜ N/A |
-| Мастер-план | — | `Фазы/3-Marketing/MASTER-PLAN.md` | ✅ Нет (общий) |
+| Мастер-план | — | `Fazy/3-Marketing/MASTER-PLAN.md` | ✅ Нет (общий) |
 
 ---
 

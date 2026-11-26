@@ -1,8 +1,8 @@
 # План реализации: Код под согласованные экранные формы (Sprint 17-19)
 
 **Дата:** 2026-11-09
-**Исходный документ:** `Фазы/1-Design/UI-Implementation-Audit-Report.md`
-**Источник истины:** `Фазы/1-Design/Screen-Forms-Specification.md` v2.0 (Согласовано 2026-11-09)
+**Исходный документ:** `Fazy/1-Design/UI-Implementation-Audit-Report.md`
+**Источник истины:** `Fazy/1-Design/Screen-Forms-Specification.md` v2.0 (Согласовано 2026-11-09)
 **Правило:** `RULE-4 Frozen Design` — изменения только в коде (frontend + backend), не в спецификации
 **Исполнители:** Frontend Developer (Web SPA), Backend Developer (dev_server.py)
 **Лимит:** 26 SP на спринт
@@ -307,7 +307,7 @@ API endpoints ←→ Frontend screens
 | ✅ Все stub-тесты обновлены | `sprint-14.spec.ts` и `sprint-15.spec.ts` содержат реальные проверки |
 | ✅ 82 теста проходят | Playwright test на chromium + firefox |
 | ✅ Чекпоинт обновлён | DEV-CHECKPOINT.md отражает состояние |
-| ✅ Артефакты в правильном месте | Все файлы в `Фазы/` и `src/web/` |
+| ✅ Артефакты в правильном месте | Все файлы в `Fazy/` и `src/web/` |
 
 ### 6.3 Что считается завершённым спринтом
 

@@ -31,7 +31,7 @@ git checkout track/marketing-investor
 | Чекпоинт | [DEV-CHECKPOINT.md](DEV-CHECKPOINT.md) | [MKTG-CHECKPOINT.md](MKTG-CHECKPOINT.md) | Статус сессий |
 | Правила | [GIGACODE.md](GIGACODE.md) | [GIGACODE.md](GIGACODE.md) | Общие правила (RULE-1..7) |
 | Индекс | Эта страница | [MKTG/INDEX.md](MKTG/INDEX.md) | Трек-специфичный индекс |
-| Регламент | [РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md](Мультиагентная-команда/РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md) | [MKTG/WORK-REGULATIONS.md](MKTG/WORK-REGULATIONS.md) | Agent workflows |
+| Регламент | [REGLAMENT-RABOTY-KOMANDY.md](Мультиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md) | [MKTG/WORK-REGULATIONS.md](MKTG/WORK-REGULATIONS.md) | Agent workflows |
 
 > ⚠️ **Правило:** Всегда проверяйте `git branch` перед чтением чекпоинта. Файл [RULE-1](GIGACODE.md) определяет scope изменений.
 
@@ -44,8 +44,8 @@ git checkout track/marketing-investor
 | [GIGACODE.md](GIGACODE.md) | `GIGACODE.md` | PROJECT RULES (RULE-1…RULE-7) |
 | [DEV-CHECKPOINT.md](DEV-CHECKPOINT.md) | `DEV-CHECKPOINT.md` | Текущий статус, чекпоинт сессий |
 | [CROSS-REFERENCE.md](CROSS-REFERENCE.md) | `CROSS-REFERENCE.md` | Связи между артефактами |
-| [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md) | `PROJECT-CONTEXT.md` | Бизнес-контекст, stack, vision |
-| [PROJECT-PLAN-v6.0.md](PROJECT-PLAN-v6.0.md) | `PROJECT-PLAN-v6.0.md` | План проекта v6.0 |
+| [PROJECT-CONTEXT.md.bak](PROJECT-CONTEXT.md.bak) — [deprecated] | `PROJECT-CONTEXT.md` | Бизнес-контекст, stack, vision |
+| [PROJECT-MASTER-PLAN-v1.0.md](PROJECT-MASTER-PLAN-v1.0.md) | `PROJECT-MASTER-PLAN-v1.0.md` | План проекта v6.0 |
 | [PROJECT-CONTEXT-HUB.md](PROJECT-CONTEXT-HUB.md) | `PROJECT-CONTEXT-HUB.md` | Хаб контекста v1.2 |
 
 ---
@@ -54,10 +54,11 @@ git checkout track/marketing-investor
 
 | Документ | Путь | Описание |
 |----------|------|----------|
-| [GIGACODE.md](GIGACODE.md) | `GIGACODE.md` | PROJECT RULES: RULE-1…RULE-7 |
+| [GIGACODE.md](GIGACODE.md) | `GIGACODE.md` | PROJECT RULES: RULE-1…RULE-9 |
 | [DEVELOPMENT-PROTOCOL.md](DEVELOPMENT-PROTOCOL.md) | `DEVELOPMENT-PROTOCOL.md` | Dev protocols, CI/CD gates |
 | [ENVIRONMENT-GUIDE.md](ENVIRONMENT-GUIDE.md) | `ENVIRONMENT-GUIDE.md` | Environment setup guide |
 | [UNIQUE-NAMING-CONVENTIONS.md](UNIQUE-NAMING-CONVENTIONS.md) | `UNIQUE-NAMING-CONVENTIONS.md` | Правила уникальных имён артефактов |
+| [GLOSSARY.md](GLOSSARY.md) | `GLOSSARY.md` | 150+ терминов и 60+ акронимов |
 | [ADR-INDEX.md](ADR-INDEX.md) | `ADR-INDEX.md` | Architecture Decision Records |
 | [BLOCKERS-AND-CRITICAL-PATHS.md](BLOCKERS-AND-CRITICAL-PATHS.md) | `BLOCKERS-AND-CRITICAL-PATHS.md` | Блокеры и критические пути |
 | [Sprints.md](Sprints.md) | `Sprints.md` | Sprint definitions, timeline v6.0 |
@@ -68,9 +69,10 @@ git checkout track/marketing-investor
 
 | Документ | Путь | Описание |
 |----------|------|----------|
-| [План-проекта.md](План-проекта.md) | `План-проекта.md` | Detailed project plan (6 phases) |
-| [05-Risk-Register.md](05-Risk-Register.md) | `05-Risk-Register.md` | Risk Register: 38 risks (moved from Фазы/0-Analiz/) |
-| [Consensus-Fix-List-v13.md](Consensus-Fix-List-v13.md) | `Consensus-Fix-List-v13.md` | 82 findings from 4 validators |
+| [project-plan-overview.md](project-plan-overview.md) | `project-plan-overview.md` | Detailed project plan (6 phases, renamed from План-проекта.md) |
+| [05-Risk-Register.md](05-Risk-Register.md) | `05-Risk-Register.md` | Risk Register: 38 risks (moved from Fazy/0-Analiz/) |
+| [TECHNICAL-DEBT-BACKLOG.md](TECHNICAL-DEBT-BACKLOG.md) | `TECHNICAL-DEBT-BACKLOG.md` | TD-01…TD-13, 56% closed, 11 SP remaining |
+| [Consensus-Fix-List-v13.md.bak](Consensus-Fix-List-v13.md.bak) | `Consensus-Fix-List-v13.md.bak` | 82 findings from 4 validators (deprecated, superseded by specs/) |
 
 ---
 
@@ -81,9 +83,10 @@ git checkout track/marketing-investor
 | [BUG-TRACKER.md](BUG-TRACKER.md) | `BUG-TRACKER.md` | Текущие баги (B-BUG-41…B-BUG-48) |
 | [TOKEN-METRICS.md](TOKEN-METRICS.md) | `TOKEN-METRICS.md` | 10 метрик потребления токенов (определения + мониторинг) |
 | [TOKEN-METRICS-HISTORY.md](TOKEN-METRICS-HISTORY.md) | `TOKEN-METRICS-HISTORY.md` | История метрик токенов (baseline: 2026-11-19) |
+| [TOKEN-LOGS.md](TOKEN-LOGS.md) | `TOKEN-LOGS.md` | Описание CSV-формата и финансовый шаблон |
 | [GAP-FIX-PLAN-v1.0.md](GAP-FIX-PLAN-v1.0.md) | `GAP-FIX-PLAN-v1.0.md` | План устранения разрывов аудита |
 | [PROJECT-AUDIT-2026-11-13.md](PROJECT-AUDIT-2026-11-13.md) | `PROJECT-AUDIT-2026-11-13.md` | Project audit report (Health: 67% YELLOW) |
-| [ARTIFACT-AUDIT-REPORT-2026-10-30.md](ARTIFACT-AUDIT-REPORT-2026-10-30.md) | `ARTIFACT-AUDIT-REPORT-2026-10-30.md` | Артефакт-аудит Oct 30 |
+| [SECURITY-CLEANUP-REPORT-2026-11-26.md](SECURITY-CLEANUP-REPORT-2026-11-26.md) | `SECURITY-CLEANUP-REPORT-2026-11-26.md` | Security cleanup audit Nov 26 |
 
 ---
 
@@ -91,9 +94,9 @@ git checkout track/marketing-investor
 
 | Документ | Путь | Описание |
 |----------|------|----------|
-| [TECHNICAL-DEBT-BACKLOG.md](TECHNICAL-DEBT-BACKLOG.md) | `TECHNICAL-DEBT-BACKLOG.md` | TD-01…TD-13, 56% closed, 11 SP remaining (moved from Фазы/2-Implementation/) |
-| [RETROSPECTIVE-PHASE2.md](RETROSPECTIVE-PHASE2.md) | `RETROSPECTIVE-PHASE2.md` | Session 2.5 retrospective (moved from Фазы/2-Implementation/) |
-| [COMPLIANCE-AUDIT-152FZ.md](COMPLIANCE-AUDIT-152FZ.md) | `COMPLIANCE-AUDIT-152FZ.md` | 152-FZ compliance audit (moved from Фазы/2-Implementation/) |
+| [TECHNICAL-DEBT-BACKLOG.md](TECHNICAL-DEBT-BACKLOG.md) | `TECHNICAL-DEBT-BACKLOG.md` | TD-01…TD-13, 56% closed, 11 SP remaining (moved from Fazy/2-Implementation/) |
+| [RETROSPECTIVE-PHASE2.md](RETROSPECTIVE-PHASE2.md) | `RETROSPECTIVE-PHASE2.md` | Session 2.5 retrospective (moved from Fazy/2-Implementation/) |
+| [COMPLIANCE-AUDIT-152FZ.md](COMPLIANCE-AUDIT-152FZ.md) | `COMPLIANCE-AUDIT-152FZ.md` | 152-FZ compliance audit (moved from Fazy/2-Implementation/) |
 
 > **Примечание:** `TECHNICAL-DEBT-BACKLOG.md` — ЕДИНСТВЕННЫЙ регистр TD для code-review findings (TD-01…TD-13). Архитектурные deferred features (G-04+) задокументированы в нём же (§Архитектурный техдолг).
 
@@ -103,19 +106,19 @@ git checkout track/marketing-investor
 
 | Документ | Путь | Описание |
 |----------|------|----------|
-| [APP-STORE-IOS-PREP.md](APP-STORE-IOS-PREP.md) | `APP-STORE-IOS-PREP.md` | App Store iOS prep (moved from Фазы/2-Implementation/) |
-| [APP-STORE-ANDROID-PREP.md](APP-STORE-ANDROID-PREP.md) | `APP-STORE-ANDROID-PREP.md` | Google Play prep (moved from Фазы/2-Implementation/) |
-| [PRIVACY-POLICY.md](PRIVACY-POLICY.md) | `PRIVACY-POLICY.md` | Политика ПДн (moved from Фазы/2-Implementation/) |
-| [DPA-TEMPLATE.md](DPA-TEMPLATE.md) | `DPA-TEMPLATE.md` | Шаблон DPA (moved from Фазы/2-Implementation/) |
+| [APP-STORE-IOS-PREP.md](APP-STORE-IOS-PREP.md) | `APP-STORE-IOS-PREP.md` | App Store iOS prep (moved from Fazy/2-Implementation/) |
+| [APP-STORE-ANDROID-PREP.md](APP-STORE-ANDROID-PREP.md) | `APP-STORE-ANDROID-PREP.md` | Google Play prep (moved from Fazy/2-Implementation/) |
+| [PRIVACY-POLICY.md](PRIVACY-POLICY.md) | `PRIVACY-POLICY.md` | Политика ПДн (moved from Fazy/2-Implementation/) |
+| [DPA-TEMPLATE.md](DPA-TEMPLATE.md) | `DPA-TEMPLATE.md` | Шаблон DPA (moved from Fazy/2-Implementation/) |
 
 ---
 
 ## Phase Directories (Deep Dives)
 
-### Фазы/0-Analiz/ — Analysis & Planning (7 files)
+### Fazy/0-Analiz/ — Analysis & Planning (7 files)
 
 ```
-Фазы/0-Analiz/
+Fazy/0-Analiz/
 ├── 01-Requirements-Traceability-Matrix.md
 ├── 02-User-Stories-Backlog.md
 ├── 03-Sprint-Plan-and-RICE.md
@@ -127,10 +130,10 @@ git checkout track/marketing-investor
 
 > ⚠️ `05-Risk-Register.md` перемещён в корень (Session 68). См. таблицу выше.
 
-### Фазы/1-Design/ — Design & Architecture (18 files)
+### Fazy/1-Design/ — Design & Architecture (18 files)
 
 ```
-Фазы/1-Design/
+Fazy/1-Design/
 ├── 01-API-Contract.yaml          # OpenAPI 3.0, v1.2.1, 39 endpoints
 ├── 02-Data-Model.md              # 15 tables, v3.1
 ├── 03-State-Machines.md          # 4 state machines, v2.0
@@ -152,10 +155,10 @@ git checkout track/marketing-investor
 
 > ⚠️ `Screen-Forms-Specification.md` защищён RULE-4 — не модифицировать без PO.
 
-### Фазы/2-Implementation/ — Implementation (remaining files)
+### Fazy/2-Implementation/ — Implementation (remaining files)
 
 ```
-Фазы/2-Implementation/
+Fazy/2-Implementation/
 ├── 2.5-Design-Approval/          # Design approval artifacts
 ├── ROADMAP-WEB-VERSION.md        # Web roadmap v2.0
 ├── SESSION-P0-P1-FIXED-20261019.md
@@ -171,8 +174,8 @@ git checkout track/marketing-investor
 
 | Документ | Путь | Описание |
 |----------|------|----------|
-| [РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md](Мультиагентная-команда/РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md) | `Мультиагентная-команда/РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md` | Agent workflows, handoff, quality gates |
-| [ПРОФИЛИ-АГЕНТОВ-КОМАНДЫ.md](Мультиагентная-команда/ПРОФИЛИ-АГЕНТОВ-КОМАНДЫ.md) | `Мультиагентная-команда/ПРОФИЛИ-АГЕНТОВ-КОМАНДЫ.md` | Agent role instructions |
+| [REGLAMENT-RABOTY-KOMANDY.md](Мультиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md) | `Мультиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md` | Agent workflows, handoff, quality gates |
+| [PROFILI-AGENTOV-KOMANDY.md](Мультиагентная-команда/PROFILI-AGENTOV-KOMANDY.md) | `Мультиагентная-команда/PROFILI-AGENTOV-KOMANDY.md` | Agent role instructions |
 | [retrospective-sprint-1.md](Мультиагентная-команда/retrospective-sprint-1.md) | `Мультиагентная-команда/retrospective-sprint-1.md` | Sprint 1 retrospective |
 
 ---
@@ -248,14 +251,14 @@ git checkout track/marketing-investor
 
 | Файл | Откуда | Куда | Причина |
 |------|--------|------|---------|
-| `TECHNICAL-DEBT-BACKLOG.md` | `Фазы/2-Implementation/` | `TECHNICAL-DEBT-BACKLOG.md` (root) | Главный регистр TD |
-| `RETROSPECTIVE-PHASE2.md` | `Фазы/2-Implementation/` | `RETROSPECTIVE-PHASE2.md` (root) | Источник TD-01…TD-13 |
-| `PRIVACY-POLICY.md` | `Фазы/2-Implementation/` | `PRIVACY-POLICY.md` (root) | Юридический документ |
-| `DPA-TEMPLATE.md` | `Фазы/2-Implementation/` | `DPA-TEMPLATE.md` (root) | Шаблон договора |
-| `APP-STORE-IOS-PREP.md` | `Фазы/2-Implementation/` | `APP-STORE-IOS-PREP.md` (root) | Подготовка к релизу |
-| `APP-STORE-ANDROID-PREP.md` | `Фазы/2-Implementation/` | `APP-STORE-ANDROID-PREP.md` (root) | Подготовка к релизу |
-| `05-Risk-Register.md` | `Фазы/0-Analiz/` | `05-Risk-Register.md` (root) | Risk Register |
-| `COMPLIANCE-AUDIT-152FZ.md` | `Фазы/2-Implementation/` | `COMPLIANCE-AUDIT-152FZ.md` (root) | Юридический аудит 152-ФЗ |
+| `TECHNICAL-DEBT-BACKLOG.md` | `Fazy/2-Implementation/` | `TECHNICAL-DEBT-BACKLOG.md` (root) | Главный регистр TD |
+| `RETROSPECTIVE-PHASE2.md` | `Fazy/2-Implementation/` | `RETROSPECTIVE-PHASE2.md` (root) | Источник TD-01…TD-13 |
+| `PRIVACY-POLICY.md` | `Fazy/2-Implementation/` | `PRIVACY-POLICY.md` (root) | Юридический документ |
+| `DPA-TEMPLATE.md` | `Fazy/2-Implementation/` | `DPA-TEMPLATE.md` (root) | Шаблон договора |
+| `APP-STORE-IOS-PREP.md` | `Fazy/2-Implementation/` | `APP-STORE-IOS-PREP.md` (root) | Подготовка к релизу |
+| `APP-STORE-ANDROID-PREP.md` | `Fazy/2-Implementation/` | `APP-STORE-ANDROID-PREP.md` (root) | Подготовка к релизу |
+| `05-Risk-Register.md` | `Fazy/0-Analiz/` | `05-Risk-Register.md` (root) | Risk Register |
+| `COMPLIANCE-AUDIT-152FZ.md` | `Fazy/2-Implementation/` | `COMPLIANCE-AUDIT-152FZ.md` (root) | Юридический аудит 152-ФЗ |
 
 ---
 

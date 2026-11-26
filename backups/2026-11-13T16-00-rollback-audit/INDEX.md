@@ -260,9 +260,9 @@ _None currently._
 
 ## Migration Notes
 
-- **2026-11-13 (v1.0.0):** Initial migration from monolithic `Фазы/1-Design/Screen-Forms-Specification.md` (2510 lines) to Open-Spec framework
+- **2026-11-13 (v1.0.0):** Initial migration from monolithic `Fazy/1-Design/Screen-Forms-Specification.md` (2510 lines) to Open-Spec framework
 - **2026-11-13 (v2.0.0):** Platform subdirectory structure — shared spec + web/ios/android specs per feature
-- Original files preserved in `Фазы/1-Design/` for backward compatibility (deprecated in favor of `specs/`)
+- Original files preserved in `Fazy/1-Design/` for backward compatibility (deprecated in favor of `specs/`)
 
 ---
 

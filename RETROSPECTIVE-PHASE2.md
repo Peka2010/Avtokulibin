@@ -3,7 +3,7 @@
 **Дата:** 2026-10-19 | **Статус:** Зафиксировано в TECHNICAL-DEBT-BACKLOG.md → TD-01…TD-13
 **Период:** Фиксы B-03, B-05, B-07, B-08
 
-> **Moved:** `Фазы/2-Implementation/RETROSPECTIVE-PHASE2.md` → `RETROSPECTIVE-PHASE2.md` (root, Session 68)
+> **Moved:** `Fazy/2-Implementation/RETROSPECTIVE-PHASE2.md` → `RETROSPECTIVE-PHASE2.md` (root, Session 68)
 **Формат:** 4 столпа ретроспективы + технический долг
 
 ---

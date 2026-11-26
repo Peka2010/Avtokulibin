@@ -30,9 +30,9 @@
 | `CHECKPOINT.md` | Текущий статус сессии, что сделано, что дальше, метрики | Вся команда, PM |
 | `Sprints.md` | Бэклог спринта, задачи, приоритеты, статусы | PM, Devs, QA |
 | `PROJECT-CONTEXT-HUB.md` | Этот файл — навигатор по всем артефактам | Вся команда |
-| `Фазы/2-Implementation/2.5-Design-Approval/ESCALATION-MATRIX-v1.0.md` | Кого эскалировать при проблемах, SLA, контуры | PM, Tech Lead, QA |
-| `Фазы/2-Implementation/2.5-Design-Approval/ROLE-INSTRUCTIONS-v1.0.md` | Обязанности, KPI, компетенции каждого специалиста | Команда, HR/Onboarding |
-| `Фазы/2-Implementation/2.5-Design-Approval/WORK-PROCESSES-v1.0.md` | Как работают спринты, код-ревью, деплой, тесты | Tech Lead, QA, Devs |
+| `Fazy/2-Implementation/2.5-Design-Approval/ESCALATION-MATRIX-v1.0.md` | Кого эскалировать при проблемах, SLA, контуры | PM, Tech Lead, QA |
+| `Fazy/2-Implementation/2.5-Design-Approval/ROLE-INSTRUCTIONS-v1.0.md` | Обязанности, KPI, компетенции каждого специалиста | Команда, HR/Onboarding |
+| `Fazy/2-Implementation/2.5-Design-Approval/WORK-PROCESSES-v1.0.md` | Как работают спринты, код-ревью, деплой, тесты | Tech Lead, QA, Devs |
 
 **Паттерн использования:** Открываются в начале каждой рабочей сессии или при возникновении вопроса «что делать дальше?» / «кто за это отвечает?» / «как принято делать?».
 
@@ -45,10 +45,10 @@
 | Файл/Директория | Описание | Для кого |
 |-----------------|----------|----------|
 | `PROJECT-CONTEXT.md` | Общее видение, стек, статус архитектуры, открытые вопросы | PM, Architect, Tech Lead |
-| `Фазы/1-Design/01-API-Contract.yaml` | OpenAPI 3.0 контракт (39 endpoints) | Backend, Mobile, QA, Architect |
-| `Фазы/1-Design/02-Data-Model.md` | ERD, DDL, индексы, триггеры, миграции | Backend, DB Dev, Architect |
-| `Фазы/1-Design/03-State-Machines.md` | 6 машин состояний, 46 переходов | Backend, Architect |
-| `Фазы/1-Design/09-Designer-Handoff.md` | Спецификации экранов, компоненты, токены | Designer, Mobile, Backend |
+| `Fazy/1-Design/01-API-Contract.yaml` | OpenAPI 3.0 контракт (39 endpoints) | Backend, Mobile, QA, Architect |
+| `Fazy/1-Design/02-Data-Model.md` | ERD, DDL, индексы, триггеры, миграции | Backend, DB Dev, Architect |
+| `Fazy/1-Design/03-State-Machines.md` | 6 машин состояний, 46 переходов | Backend, Architect |
+| `Fazy/1-Design/09-Designer-Handoff.md` | Спецификации экранов, компоненты, токены | Designer, Mobile, Backend |
 | `Мультиагентная-команда/` | Роли агентов, протоколы взаимодействия, реестр кодов | PM, Architect, AI/ML |
 | `infrastructure/` | Helm, CI/CD, K8s манифесты, NetworkPolicies | DevOps, Architect, Backend |
 
@@ -62,14 +62,14 @@
 
 | Файл/Директория | Описание | Для кого |
 |-----------------|----------|----------|
-| `Фазы/0-Analiz/` | Требования, User Stories, Roadmap, Risk Register, Resource Allocation | PM, Architect |
-| `Фазы/1-Design/14-User-Flows.md` | PlantUML потоки пользователей | Designer, Product |
-| `Фазы/1-Design/15-Screen-Specifications.md` | ASCII wireframes, API mapping | Designer, Mobile |
-| `Фазы/1-Design/16-Empty-Error-Loading-States.md` | 19 состояний UI | Designer, QA |
+| `Fazy/0-Analiz/` | Требования, User Stories, Roadmap, Risk Register, Resource Allocation | PM, Architect |
+| `Fazy/1-Design/14-User-Flows.md` | PlantUML потоки пользователей | Designer, Product |
+| `Fazy/1-Design/15-Screen-Specifications.md` | ASCII wireframes, API mapping | Designer, Mobile |
+| `Fazy/1-Design/16-Empty-Error-Loading-States.md` | 19 состояний UI | Designer, QA |
 | `security-review-scans/` | STRIDE, OWASP результаты, патчи | Security Officer |
 | `source-documents/` | Исходные PDF/HTML ТЗ | PM, Architect |
 | `src/backend/`, `src/mobile/` | Исходный код | Devs, QA |
-| `Фазы/2-Implementation/2.5-Design-Approval/` | Прототипы v3.0, фидбэк-история, анализ v4.0 | Designer, PM |
+| `Fazy/2-Implementation/2.5-Design-Approval/` | Прототипы v3.0, фидбэк-история, анализ v4.0 | Designer, PM |
 
 **Паттерн использования:** Открываются при глубоком ревью архитектуры, подготовке к релизу, расследовании инцидентов или обучении новых членов команды.
 
@@ -97,10 +97,10 @@
 | Тип изменения | Действие | Пример |
 |---------------|----------|--------|
 | **Завершённая задача/спринт** | Статус → `✅ COMPLETED`, перенос в раздел «Завершено» | `Sprints.md`, `CHECKPOINT.md` |
-| **Обновлённая архитектура** | Создаётся новый ADR, старый помечается `[OBSOLETE]` | `Фазы/1-Design/` |
+| **Обновлённая архитектура** | Создаётся новый ADR, старый помечается `[OBSOLETE]` | `Fazy/1-Design/` |
 | **Обновлённый дизайн** | Версионирование файлов `v1.0 → v2.0 → v3.0` | `DESIGN-REVIEW-PROTOTYPE-v3.0.html` |
-| **Новый процесс/правило** | Добавляется в `WORK-PROCESSES.md`, дублируется в Хаб | `Фазы/2-Implementation/2.5-Design-Approval/ESCALATION-MATRIX-v1.0.md` |
-| **Устаревший документ** | Перемещается в `архив/` или помечается `⚠️ DEPRECATED` | `Фазы/1-Design/` (если заменён) |
+| **Новый процесс/правило** | Добавляется в `WORK-PROCESSES.md`, дублируется в Хаб | `Fazy/2-Implementation/2.5-Design-Approval/ESCALATION-MATRIX-v1.0.md` |
+| **Устаревший документ** | Перемещается в `архив/` или помечается `⚠️ DEPRECATED` | `Fazy/1-Design/` (если заменён) |
 
 ### Версионирование
 - Все файлы с историей версий хранят `**Версия:** X.Y` в шапке
@@ -112,10 +112,10 @@
 ## 🚀 Как использовать
 
 1. **Начало сессии:** Откройте `CHECKPOINT.md` → `Sprints.md` → `PROJECT-CONTEXT-HUB.md`
-2. **Вопрос по архитектуре:** Перейдите в `Фазы/1-Design/` → выберите нужный спецификатор (API, Data, State)
-3. **Вопрос по дизайну:** `Фазы/1-Design/09-Designer-Handoff.md` + `DESIGN-REVIEW-PROTOTYPE-v3.0.html`
-4. **Проблема/блок:** Откройте `Фазы/2-Implementation/2.5-Design-Approval/ESCALATION-MATRIX-v1.0.md` → найдите уровень эскалации
-5. **Набор команды / онбординг:** `Фазы/2-Implementation/2.5-Design-Approval/ROLE-INSTRUCTIONS-v1.0.md` + `PROJECT-CONTEXT-HUB.md`
+2. **Вопрос по архитектуре:** Перейдите в `Fazy/1-Design/` → выберите нужный спецификатор (API, Data, State)
+3. **Вопрос по дизайну:** `Fazy/1-Design/09-Designer-Handoff.md` + `DESIGN-REVIEW-PROTOTYPE-v3.0.html`
+4. **Проблема/блок:** Откройте `Fazy/2-Implementation/2.5-Design-Approval/ESCALATION-MATRIX-v1.0.md` → найдите уровень эскалации
+5. **Набор команды / онбординг:** `Fazy/2-Implementation/2.5-Design-Approval/ROLE-INSTRUCTIONS-v1.0.md` + `PROJECT-CONTEXT-HUB.md`
 
 ---
 

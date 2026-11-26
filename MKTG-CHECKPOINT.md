@@ -70,9 +70,9 @@ git checkout track/marketing-investor
 | Investor Deck slides 1-2 | PROJECT-CONTEXT.md | ✅ Available |
 | Investor Deck slides 7-8 | DEV-CHECKPOINT.md (master) | ✅ Available |
 | Demo reel | HTML Prototype + iOS/Android | ✅ Available |
-| Architecture slides | Фазы/1-Design/05-System-Architecture.md | ✅ Available |
+| Architecture slides | Fazy/1-Design/05-System-Architecture.md | ✅ Available |
 | Risk Register | CROSS-CODE-REVIEW-2026-10-21.md | ✅ Available |
-| ROI Model | База-знаний-продукта/ | ✅ Available |
+| ROI Model | Baza-znaniĭ-produkta/ | ✅ Available |
 | Sprint 8+ roadmap | Approval от LPTD | ⬜ Blocking |
 
 **Ключевой вывод:** Все артефакты для старта S0 доступны. Зависимость только от чтения документации с master.

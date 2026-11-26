@@ -194,7 +194,7 @@ npx playwright install --with-deps
 
 ## Добавление нового тест-кейса
 
-1. Определить TC в `Фазы/1-Design/Test-Cases-Web.md`
+1. Определить TC в `Fazy/1-Design/Test-Cases-Web.md`
 2. Создать новый файл в `tests/` или добавить `test.describe` в существующий
 3. Использовать page objects из `fixtures/page-objects/`
 4. Привязать TC-ID в `test.describe()` name

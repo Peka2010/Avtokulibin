@@ -22,7 +22,7 @@ related_specs:
 change_log:
   - date: "2026-11-13"
     version: "1.0.0"
-    description: "Initial migration from Фазы/1-Design/03-State-Machines.md to Open-Spec structure."
+    description: "Initial migration from Fazy/1-Design/03-State-Machines.md to Open-Spec structure."
   - date: "2026-11-13"
     version: "2.0.0"
     description: "G-01 fix: expand Diagnosis 4→7, Techcard 2→7, Payment 4→5, Collection 0→3 states to match DB (M011, M012, M007, M005)."
@@ -30,7 +30,7 @@ change_log:
 
 # State Machines — AutoKulibin
 
-> **Source:** Migrated from `Фазы/1-Design/03-State-Machines.md`
+> **Source:** Migrated from `Fazy/1-Design/03-State-Machines.md`
 > **Status:** `approved` (frozen per RULE-4)
 > **G-01 fix (2026-11-13):** All state machines aligned with DB ENUM types from M011, M012, M007, M005.
 

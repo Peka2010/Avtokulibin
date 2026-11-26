@@ -129,7 +129,7 @@ npx serve src/web -l 3000 &
 }
 ```
 
-Полный список: `Фазы/1-Design/12-Design-Tokens.md`
+Полный список: `Fazy/1-Design/12-Design-Tokens.md`
 
 ---
 

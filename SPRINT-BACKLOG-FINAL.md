@@ -414,7 +414,7 @@ Sprint 16 (UI Test Fix & Coverage)
 
 **Дата:** 2026-11-09
 **Цель:** Спроектировать критические экраны корзины и пересоздания техкарты.
-**Источник задачи:** `Фазы/1-Design/Screen-Forms-Missing-Specs.md`
+**Источник задачи:** `Fazy/1-Design/Screen-Forms-Missing-Specs.md`
 **Детальный план:** `SPRINT-MISSING-SCREENS-PLAN.md`
 
 | # | Задача | ID | Сценарий | SP | Описание |
@@ -434,7 +434,7 @@ Sprint 16 (UI Test Fix & Coverage)
 
 **Дата:** 2026-11-09
 **Цель:** Спроектировать оставшиеся экраны: удаление подборок, историю платежей, фильтры.
-**Источник задачи:** `Фазы/1-Design/Screen-Forms-Missing-Specs.md`
+**Источник задачи:** `Fazy/1-Design/Screen-Forms-Missing-Specs.md`
 **Детальный план:** `SPRINT-MISSING-SCREENS-PLAN.md`
 
 | # | Задача | ID | Сценарий | SP | Описание |
@@ -469,9 +469,9 @@ Sprint 16 (UI Test Fix & Coverage)
 |----------|------|------------|
 | **Этот документ** | `SPRINT-BACKLOG-FINAL.md` | Точное распределение 257 SP по спринтам 7-16 |
 | **UX Design Missing Screens** | `SPRINT-MISSING-SCREENS-PLAN.md` | Детальный план Sprint 14-15 (26 SP, 9 задач D-MISS) |
-| **UI Test Audit** | `Фазы/1-Design/UI-Test-Audit-Report.md` (NEW) | 37 сценариев vs Screen Forms v2.0, покрытие, gaps |
+| **UI Test Audit** | `Fazy/1-Design/UI-Test-Audit-Report.md` (NEW) | 37 сценариев vs Screen Forms v2.0, покрытие, gaps |
 | **Аудит оставшихся задач** | `SPRINT-REMAINING-AUDIT.md` | Детальная инвентаризация всех 257 SP по категориям |
-| **Registry Mock Objects** | `Фазы/2-Implementation/FAKE-REGISTRY.md` | Инвентарь 28 mock объектов (F-001 → F-028) |
+| **Registry Mock Objects** | `Fazy/2-Implementation/FAKE-REGISTRY.md` | Инвентарь 28 mock объектов (F-001 → F-028) |
 | **Web Roadmap** | `ROADMAP-WEB-VERSION.md` | Web production plan (Sprint 9-10 из старого плана) |
 | **Checkpoint** | `DEV-CHECKPOINT.md` | Полное состояние проекта (v15.0) |
 | **Sprints** | `Sprints.md` | Базовый sprint backlog (v5.1, needs update) |

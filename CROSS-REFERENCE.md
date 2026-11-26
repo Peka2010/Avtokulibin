@@ -91,7 +91,7 @@
 
 | Тема | Team Architecture | Agent Profiles | Work Regulations | Error Codes | Product Agents |
 |------|-------------------|----------------|------------------|-------------|----------------|
-| **12 Agents** | `АРХИТЕКТУРА-КОМАНДЫ.md` | `ПРОФИЛИ-АГЕНТОВ-КОМАНДЫ.md` | `РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md` | `РЕЕСТР-КОДОВ-ОШИБОК.md` | `МУЛЬТИАГЕНТНАЯ-СИСТЕМА-ПРОДУКТА.md` |
+| **12 Agents** | `ARKHITEKTURA-KOMANDY.md` | `PROFILI-AGENTOV-KOMANDY.md` | `REGLAMENT-RABOTY-KOMANDY.md` | `REESTR-KODOV-OShIBOK.md` | `MULTIAGENTNAYaSISTEMA-PRODUKTA.md` |
 | **Roles** | PM, Architect, Security, Designer, Backend, iOS, Android, DB, QA, AI, DevOps, BusTester | P0/P1 priorities, Quality Gates | Escalation protocols, PR reviews | 35 codes, 9 types | Diagnostician, PartsExpert, TechCard, LibsManager, Billing |
 | **Pipeline** | §4 Pipeline | §Profiles | §Regulations | §Codes | §Product agents |
 
@@ -198,7 +198,7 @@
 | `CACHE_001` | Redis unavailable | `04-Integration-Specs.md` §7.4.7 |
 | `RATE_001` | Rate limit exceeded | `04-Integration-Specs.md` §7.4.3 |
 
-Полный реестр: [`РЕЕСТР-КОДОВ-ОШИБОК.md`](Мультиагентная-команда/РЕЕСТР-КОДОВ-ОШИБОК.md)
+Полный реестр: [`REESTR-KODOV-OShIBOK.md`](Мультиагентная-команда/REESTR-KODOV-OShIBOK.md)
 
 ---
 

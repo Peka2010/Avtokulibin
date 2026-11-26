@@ -196,7 +196,7 @@
 | **VALID_001** | Invalid input data | 400 |
 | **SYS_001** | Internal server error | 500 |
 
-Полный реестр: [`РЕЕСТР-КОДОВ-ОШИБОК.md`](Мультиагентная-команда/РЕЕСТР-КОДОВ-ОШИБОК.md)
+Полный реестр: [`REESTR-KODOV-OShIBOK.md`](Мультиагентная-команда/REESTR-KODOV-OShIBOK.md)
 
 ---
 

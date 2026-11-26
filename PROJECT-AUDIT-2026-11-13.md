@@ -321,12 +321,12 @@
 
 | Category | Files |
 |----------|-------|
-| BRD | `База-знаний-продукта/01-Видение/`, `03-Стратегия/`, `06-Бэклог/`, `Фазы/0-Analiz/01-RTM.md`, `02-User-Stories.md` |
-| Architecture | `Фазы/1-Design/01-API-Contract.yaml`, `02-Data-Model.md`, `03-State-Machines.md`, `04-Integration-Specs.md`, `05-System-Architecture.md` |
+| BRD | `Baza-znaniĭ-produkta/01-Videnie/`, `03-Strategiya/`, `06-Beklog/`, `Fazy/0-Analiz/01-RTM.md`, `02-User-Stories.md` |
+| Architecture | `Fazy/1-Design/01-API-Contract.yaml`, `02-Data-Model.md`, `03-State-Machines.md`, `04-Integration-Specs.md`, `05-System-Architecture.md` |
 | Specs (Open-Spec) | `specs/api/01-API-Contract.yaml`, `specs/data-model/*.md`, `specs/screens/*/spec.md` |
 | Code | `src/backend/src/routers/*.py`, `src/backend/alembic/versions/*.py`, `src/web/index.html`, `src/web/js/api-*.js` |
 | Tests | `src/backend/tests/*.py`, `src/web/tests/tests/*.spec.ts` |
-| Scenarios | `Фазы/1-Design/User-Scenarios-Web.md`, `Test-Cases-Web.md`, `14-User-Flows.md` |
+| Scenarios | `Fazy/1-Design/User-Scenarios-Web.md`, `Test-Cases-Web.md`, `14-User-Flows.md` |
 | Plans | `PROJECT-MASTER-PLAN-v1.0.md`, `Sprints.md`, `DEV-CHECKPOINT.md`, `BLOCKERS-AND-CRITICAL-PATHS.md`, `BUG-TRACKER.md` |
 
 ---

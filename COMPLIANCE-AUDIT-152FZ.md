@@ -5,7 +5,7 @@
 **Аудитор:** Architect Agent (automated)  
 **Статус:** 🟡 PARTIAL — Core controls встроены, требуется финальная документация  
 
-> **Moved:** `Фазы/2-Implementation/COMPLIANCE-AUDIT-152FZ.md` → `COMPLIANCE-AUDIT-152FZ.md` (root, Session 68)  
+> **Moved:** `Fazy/2-Implementation/COMPLIANCE-AUDIT-152FZ.md` → `COMPLIANCE-AUDIT-152FZ.md` (root, Session 68)  
 
 ---
 

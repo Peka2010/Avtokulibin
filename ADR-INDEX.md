@@ -42,7 +42,7 @@
 
 **Экономия:** ~80% бюджета до Sprint 6 (~500K руб/мес)
 
-**Файл:** [`04-Integration-Specs.md`](Фазы/1-Design/04-Integration-Specs.md) §7
+**Файл:** [`04-Integration-Specs.md`](Fazy/1-Design/04-Integration-Specs.md) §7
 
 ---
 
@@ -70,7 +70,7 @@
 -/pgvector не так масштабируем как специализированные решения
 - При > 1M записей может потребоваться миграция
 
-**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.9
+**Файл:** [`02-Data-Model.md`](Fazy/1-Design/02-Data-Model.md) §2.9
 
 ---
 
@@ -102,7 +102,7 @@
 -/pgcrypto производительность при высокой нагрузке
 - Key management (Vault migration план)
 
-**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.1
+**Файл:** [`02-Data-Model.md`](Fazy/1-Design/02-Data-Model.md) §2.1
 
 ---
 
@@ -130,7 +130,7 @@
 - Поддерживает Pgcrypto encrypt_pii(data, key) с параметром ключа
 - session mode не работает с PgBouncer (session-level не сохраняется)
 
-**Файл:** [`05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) §2.4
+**Файл:** [`05-System-Architecture.md`](Fazy/1-Design/05-System-Architecture.md) §2.4
 
 ---
 
@@ -167,7 +167,7 @@ class GatewayFactory:
 - Seamless switch (только settings менять)
 - Типобезопасно (ABC интерфейс)
 
-**Файл:** [`04-Integration-Specs.md`](Фазы/1-Design/04-Integration-Specs.md) §7.2
+**Файл:** [`04-Integration-Specs.md`](Fazy/1-Design/04-Integration-Specs.md) §7.2
 
 ---
 
@@ -192,7 +192,7 @@ class GatewayFactory:
 
 **Миграция:** M011 (diagnosis), M012 (techcard)
 
-**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.4, [`03-State-Machines.md`](Фазы/1-Design/03-State-Machines.md)
+**Файл:** [`02-Data-Model.md`](Fazy/1-Design/02-Data-Model.md) §2.4, [`03-State-Machines.md`](Fazy/1-Design/03-State-Machines.md)
 
 ---
 
@@ -217,7 +217,7 @@ pending → generating → ready → downloaded/expired → archived
 
 **Trigger:** `trg_techcard_on_diagnosis_confirmed` создаёт techcard со статусом `pending`.
 
-**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.5, [`03-State-Machines.md`](Фазы/1-Design/03-State-Machines.md)
+**Файл:** [`02-Data-Model.md`](Fazy/1-Design/02-Data-Model.md) §2.5, [`03-State-Machines.md`](Fazy/1-Design/03-State-Machines.md)
 
 ---
 
@@ -241,9 +241,9 @@ pending → generating → ready → downloaded/expired → archived
 
 **Фаза 3 (Production):** Redis Cluster (6 nodes, 3 shards × 2 replicas).
 
-**Миграция план:** [`04-Integration-Specs.md`](Фазы/1-Design/04-Integration-Specs.md) §7.10
+**Миграция план:** [`04-Integration-Specs.md`](Fazy/1-Design/04-Integration-Specs.md) §7.10
 
-**Файл:** [`05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) §2.3.3
+**Файл:** [`05-System-Architecture.md`](Fazy/1-Design/05-System-Architecture.md) §2.3.3
 
 ---
 
@@ -267,7 +267,7 @@ pending → generating → ready → downloaded/expired → archived
 - `proxy-read-timeout: 300` (для SSE streaming)
 - `limit-rps: 5` (rate limiting)
 
-**Файл:** [`05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) §4.3
+**Файл:** [`05-System-Architecture.md`](Fazy/1-Design/05-System-Architecture.md) §4.3
 
 ---
 
@@ -291,7 +291,7 @@ pending → generating → ready → downloaded/expired → archived
 | **ift** | YC Managed PostgreSQL | Closest to prod, automated backups |
 | **prod** | YC Managed PostgreSQL + pgvector | High availability, auto-failover |
 
-**Файл:** [`05-System-Architecture.md`](Фазы/1-Design/05-System-Architecture.md) §4.1
+**Файл:** [`05-System-Architecture.md`](Fazy/1-Design/05-System-Architecture.md) §4.1
 
 ---
 
@@ -315,7 +315,7 @@ CHECK (password_hash IS NULL OR password_hash LIKE '$argon2id$%')
 
 **Почему:** Позволяет менять параметры (m, t, p) без DDL. Фактические параметры хранятся в metadata.
 
-**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.1
+**Файл:** [`02-Data-Model.md`](Fazy/1-Design/02-Data-Model.md) §2.1
 
 ---
 
@@ -339,7 +339,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 
 **Почему:** `amount` может измениться (после processing), `amount_snapshot` — immutable historical record.
 
-**Файл:** [`02-Data-Model.md`](Фазы/1-Design/02-Data-Model.md) §2.11
+**Файл:** [`02-Data-Model.md`](Fazy/1-Design/02-Data-Model.md) §2.11
 
 ---
 
@@ -372,7 +372,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 | `clarifying` | Screen-07: Clarifying questions |
 | `complete` | Screen-08: Diagnosis result |
 
-**Файл:** [`01-API-Contract.yaml`](Фазы/1-Design/01-API-Contract.yaml) SSEChunk, [`18-Architecture-v14-Consensus-Fixes.md`](Фазы/1-Design/18-Architecture-v14-Consensus-Fixes.md) §2
+**Файл:** [`01-API-Contract.yaml`](Fazy/1-Design/01-API-Contract.yaml) SSEChunk, [`18-Architecture-v14-Consensus-Fixes.md`](Fazy/1-Design/18-Architecture-v14-Consensus-Fixes.md) §2
 
 ---
 

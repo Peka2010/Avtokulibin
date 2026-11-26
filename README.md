@@ -28,7 +28,7 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 | **Cross-Ref** | [CROSS-REFERENCE.md](CROSS-REFERENCE.md) — 150+ cross-links |
 | **Specs** | [specs/INDEX.md](specs/INDEX.md) — Open-Spec index (13 specs) |
 | **Environment** | [ENVIRONMENT-GUIDE.md](ENVIRONMENT-GUIDE.md) — Setup guide |
-| **Team** | [Мультиагентная-команда/РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md](Мультиагентная-команда/РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md) |
+| **Team** | [Мультиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md](Мультиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md) |
 | **Glossary** | [GLOSSARY.md](GLOSSARY.md) — 150+ terms, 60+ acronyms |
 
 ## Phase Status
@@ -68,7 +68,7 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 ```
 autokulibin/
 ├── .github/workflows/         # CI/CD pipeline
-├── Фазы/                      # Phase documentation
+├── Fazy/                      # Phase documentation
 │   ├── 0-Analiz/              # Phase 0: Analysis
 │   ├── 1-Design/              # Phase 1: Design
 │   └── 2-Implementation/      # Phase 2: Implementation

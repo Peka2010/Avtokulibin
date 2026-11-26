@@ -1,0 +1,25 @@
+```html
+<!--
+  Шаблон HTML-отчёта Java Performance Analyzer.
+  Содержит плейсхолдеры {{PLACEHOLDER}}, которые заменяются
+  скриптом report_builder.py на реальные данные.
+  
+  Плейсхолдеры:
+    {{POD_NAME}}        — имя анализируемого пода
+    {{CONTAINER_NAME}}  — имя контейнера
+    {{NAMESPACE}}       — namespace
+    {{MODULES}}         — строка активных модулей
+    {{TIMESTAMP}}       — временная метка
+    {{CRITICAL_COUNT}}  — количество CRITICAL находок
+    {{HIGH_COUNT}}      — количество HIGH находок
+    {{MEDIUM_COUNT}}    — количество MEDIUM находок
+    {{LOW_COUNT}}       — количество LOW находок
+    {{CRITICAL_PCT}}    — процент CRITICAL
+    {{HIGH_PCT}}        — процент HIGH
+    {{MEDIUM_PCT}}      — процент MEDIUM
+    {{LOW_PCT}}         — процент LOW
+    {{MODULE_SECTIONS}} — HTML-секции модулей
+    {{CROSS_ANALYSIS_SECTION}} — секция кросс-анализа
+    {{SUMMARY_SECTION}} — сводная секция
+-->
+```

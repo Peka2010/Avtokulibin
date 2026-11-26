@@ -1,0 +1,54 @@
+# ============================================================
+# AutoKulibin — Dev Environment Values
+# ============================================================
+
+replicaCount: 1
+
+image:
+  tag: dev-latest
+
+resources:
+  limits:
+    cpu: 250m
+    memory: 256Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+autoscaling:
+  enabled: false
+
+ingress:
+  enabled: true
+  hosts:
+    - host: dev.autokulibin.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+postgresql:
+  primary:
+    persistence:
+      size: 5Gi
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+
+redis:
+  master:
+    persistence:
+      size: 1Gi
+    resources:
+      limits:
+        cpu: 250m
+        memory: 128Mi
+      requests:
+        cpu: 50m
+        memory: 32Mi
+
+pdb:
+  enabled: false

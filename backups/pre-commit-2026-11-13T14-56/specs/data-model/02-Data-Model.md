@@ -27,12 +27,12 @@ related_specs:
 change_log:
   - date: "2026-11-13"
     version: "1.0.0"
-    description: "Initial migration from Фазы/1-Design/02-Data-Model.md to Open-Spec structure."
+    description: "Initial migration from Fazy/1-Design/02-Data-Model.md to Open-Spec structure."
 ---
 
 # Data Model — AutoKulibin
 
-> **Source:** Migrated from `Фазы/1-Design/02-Data-Model.md`
+> **Source:** Migrated from `Fazy/1-Design/02-Data-Model.md`
 > **Status:** `approved` (frozen per RULE-4)
 
 ## Entities
@@ -149,7 +149,7 @@ Diagnosis N───1 Car (nullable)
 
 ## Migration Notes
 
-- Original location: `Фазы/1-Design/02-Data-Model.md`
+- Original location: `Fazy/1-Design/02-Data-Model.md`
 - Open-Spec version: 1.0.0 (initial migration)
 - Entity fields aligned with API contract `specs/api/01-API-Contract.yaml`
 - `is_primary` on Car: added in m018, unique partial index per user

@@ -5,7 +5,7 @@
 **Дата вступления в силу:** 2026-10-23  
 **Оператор:** [Наименование организации / ИП ФИО]  
 
-> **Moved:** `Фазы/2-Implementation/PRIVACY-POLICY.md` → `PRIVACY-POLICY.md` (root, Session 68)  
+> **Moved:** `Fazy/2-Implementation/PRIVACY-POLICY.md` → `PRIVACY-POLICY.md` (root, Session 68)  
 
 ---
 

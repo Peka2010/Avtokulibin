@@ -2,9 +2,9 @@
 
 ## GigaCode Added Memories
 - GigaChat credentials for АвтоКулибин project: Client ID=01a0f214-e049-7fd7-8205-bd7e634a84c1, Client Secret=51718eba-43e2-47b1-8002-11a7b3515adf, Scope=GIGACHAT_API_PERS, Endpoint=https://gigachat.sbercloud.ru
-- All design prototype files live in /Users/16699948/Documents/Рабочая/Автокулибин/Фазы/2-Implementation/2.5-Design-Approval/ — main file is DESIGN-REVIEW-PROTOTYPE.html (versioned by .html filename).
+- All design prototype files live in /Users/16699948/Documents/Рабочая/Автокулибин/Fazy/2-Implementation/2.5-Design-Approval/ — main file is DESIGN-REVIEW-PROTOTYPE.html (versioned by .html filename).
 - Выбран вариант команды +2 (2 специалиста + AI agent). Задачи: пересчитать план, создать матрицу эскалаций, переработать должностные инструкции, переписать процессы работы.
-- UI Regression Test Plan created at Фазы/1-Design/UI-Regression-Test-Plan.md — covers 82 Playwright tests across 8 test files, 15 page objects, 27 screens. 48% coverage (13/27 screens tested), 33% stub (9 screens), 19% no test (5 screens). Critical blocker: Chrome channel hang on page.goto().
+- UI Regression Test Plan created at Fazy/1-Design/UI-Regression-Test-Plan.md — covers 82 Playwright tests across 8 test files, 15 page objects, 27 screens. 48% coverage (13/27 screens tested), 33% stub (9 screens), 19% no test (5 screens). Critical blocker: Chrome channel hang on page.goto().
 
 ## CURRENT PROJECT STATUS & PHASED PLAN (v7.0)
 - **Фаза 1 (Local Mocks):** ✅ COMPLETE — 100% (Web SPA, Mock API, Mobile UI Specs ready)
@@ -24,8 +24,8 @@
 - Поиска релевантной информации для выполнения задачи
 
 **Примеры:**
-- `Ветка: track/marketing-investor` → команды меняют файлы в `MKTG/`, но AI может читать `Фазы/1-Design/` для контекста
-- `Ветка: track/development` → команды меняют файлы в `Фазы/`, но AI может читать `MKTG/` для маркетингового контекста
+- `Ветка: track/marketing-investor` → команды меняют файлы в `MKTG/`, но AI может читать `Fazy/1-Design/` для контекста
+- `Ветка: track/development` → команды меняют файлы в `Fazy/`, но AI может читать `MKTG/` для маркетингового контекста
 
 **Запрещено:** Модифицировать файлы другой ветки без явного запроса пользователя «перенеси в другую ветку».
 
@@ -81,16 +81,16 @@
 
 | Категория | Файлы / Источники (PRIMARY) | Файлы / Источники (DEPRECATED) | Платформы |
 |-----------|-----------------------------|--------------------------------|-----------|
-| Экранная спецификация | `specs/screens/{feature}/spec.md` (shared) + `web/ios/android/spec.md` | `Фазы/1-Design/Screen-Forms-Specification.md` | iOS + Android + Web |
-| Пользовательские сценарии | `Фазы/1-Design/User-Scenarios-Web.md`, `Фазы/1-Design/Test-Cases-Web.md` | — | iOS + Android + Web |
-| UI-прототипы | `Фазы/2-Implementation/2.5-Design-Approval/DESIGN-REVIEW-PROTOTYPE.html` | — | Все 3 платформы |
-| Архитектура | `Фазы/1-Design/05-System-Architecture.md` | — | Backend + Frontend |
+| Экранная спецификация | `specs/screens/{feature}/spec.md` (shared) + `web/ios/android/spec.md` | `Fazy/1-Design/Screen-Forms-Specification.md` | iOS + Android + Web |
+| Пользовательские сценарии | `Fazy/1-Design/User-Scenarios-Web.md`, `Fazy/1-Design/Test-Cases-Web.md` | — | iOS + Android + Web |
+| UI-прототипы | `Fazy/2-Implementation/2.5-Design-Approval/DESIGN-REVIEW-PROTOTYPE.html` | — | Все 3 платформы |
+| Архитектура | `Fazy/1-Design/05-System-Architecture.md` | — | Backend + Frontend |
 | UI-тесты (автоматизированная проверка дизайна) | `src/web/tests/tests/*.spec.ts`, все Page Objects | — | Web SPA |
-| План регрессии | `Фазы/1-Design/UI-Regression-Test-Plan.md` | — | Web SPA |
-| API контракт | `specs/api/01-API-Contract.yaml` | `Фазы/1-Design/01-API-Contract.yaml` | Backend + Mobile |
-| Data Model | `specs/data-model/02-Data-Model.md` | `Фазы/1-Design/02-Data-Model.md` | Backend + Mobile |
-| State Machines | `specs/data-model/03-State-Machines.md` | `Фазы/1-Design/03-State-Machines.md` | Backend + Mobile |
-| Integration Specs | `specs/data-model/04-Integration-Specs.md` | `Фазы/1-Design/04-Integration-Specs.md` | Backend + Mobile |
+| План регрессии | `Fazy/1-Design/UI-Regression-Test-Plan.md` | — | Web SPA |
+| API контракт | `specs/api/01-API-Contract.yaml` | `Fazy/1-Design/01-API-Contract.yaml` | Backend + Mobile |
+| Data Model | `specs/data-model/02-Data-Model.md` | `Fazy/1-Design/02-Data-Model.md` | Backend + Mobile |
+| State Machines | `specs/data-model/03-State-Machines.md` | `Fazy/1-Design/03-State-Machines.md` | Backend + Mobile |
+| Integration Specs | `specs/data-model/04-Integration-Specs.md` | `Fazy/1-Design/04-Integration-Specs.md` | Backend + Mobile |
 
 **Запрещено БЕЗ прямого согласования Product Owner:**
 
@@ -395,7 +395,7 @@ specs/
 3. `ios/spec.md` — iOS-спецификация
 4. `android/spec.md` — Android-спецификация
 
-**Запрещено:** Создавать новые спецификации вне `specs/` директории. Существующие спецификации в `Фазы/1-Design/` считаются **deprecated** и должны быть перенесены в `specs/`.
+**Запрещено:** Создавать новые спецификации вне `specs/` директории. Существующие спецификации в `Fazy/1-Design/` считаются **deprecated** и должны быть перенесены в `specs/`.
 
 ---
 
@@ -534,7 +534,7 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 |------|----------|-------------|
 | **`GIGACODE.md`** | RULE-1..RULE-7 (проекtnые правила) | Бизнес-контекст, чекпоинты, agent job descriptions |
 | **`DEV-CHECKPOINT.md`** | Текущий статус, последние 3 сессии, приоритеты | Правила, specs, architecture |
-| **`穆льтиагентная-команда/РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md`** | Agent workflows (handoff, quality gates, conflicts) | RULE-X номера, spec lifecycle details |
+| **`穆льтиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md`** | Agent workflows (handoff, quality gates, conflicts) | RULE-X номера, spec lifecycle details |
 | **`open-spec.json`** | Open-Spec framework config (schema, validation, lifecycle) | Human-readable rules |
 | **`specs/`** | Спецификации (API, data model, screens) | Rules, checkpoints |
 | **`BUG-TRACKER.md`** | Текущие баги (B-BUG-XXX) | Закрытые баги,历史 |
@@ -543,7 +543,7 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 | **`PROJECT-PLAN-v6.0.md`** | Sprint plan, roadmap | Rules, daily status |
 
 **Пример нарушения:**
-> RULE-6 (SDD) продублировано в `GIGACODE.md` И в `РЕГЛАМЕНТ-РАБОТЫ-КОМАНДЫ.md` Appendix D.
+> RULE-6 (SDD) продублировано в `GIGACODE.md` И в `REGLAMENT-RABOTY-KOMANDY.md` Appendix D.
 > **Исправлено:** RULE-6 — полный текст в `GIGACODE.md`, Appendix D — короткая ссылка на RULE-6.
 
 ---
@@ -684,3 +684,42 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 **Дата введения:** 2026-11-25
 **Владелец правила:** Product Owner, АвтоКулибин
 **Кто обязан соблюдать:** Все члены мультиагентной команды (разработчики, QA, дизайнеры, AI-агенты)
+
+---
+
+### RULE-10: Naming Convention — Latin Transliteration for All Filenames
+
+**Все файлы и директории в проекте ДОЛЖНЫ иметь наименования на латинице.**
+
+При создании файла, содержащего русскоязычный термин или концепцию, наименование файла должно использовать транслитерацию этого термина (например, `База-знаний-продукта` → `Baza-znaniĭ-produkta`).
+
+**Цель:**
+- Совместимость с CI/CD системами (bash, Python, Git)
+- Исключение проблем с кодировками при обмене файлами между платформами
+- Упрощение работы с ссылками и навигацией
+- Поддержка кросс-платформенных инструментов (GitVerse, GitHub, VS Code, JetBrains)
+
+**Примеры:**
+
+| ❌ Неправильно | ✅ Правильно |
+|---------------|-------------|
+| `База-знаний-продукта/` | `Baza-znaniĭ-produkta/` |
+| `Фазы/1-Design/` | `Fazy/1-Design/` |
+| `Мультиагентная-команда/` | `Multiagentnaya-komanda/` |
+| `Спринты/` | `Sprinty/` |
+| `00-Обзор/` | `00-Obzor/` |
+
+**Исключения:**
+- `.gitignore`, `.gigacode/`, `README.md` (общепринятые имена)
+- Пути к внешним API (URL)
+- Текстовые содержимое внутри файлов
+
+**Применяется к:**
+- Все новые файлы, создаваемые в проекте
+- Все директории и поддиректории
+- Все ссылки в markdown, YAML, JSON файлах
+
+**Дата введения:** 2026-11-26
+**Владелец правила:** Product Owner, АвтоКулибин
+**Кто обязан соблюдать:** Все члены мультиагентной команды (разработчики, QA, дизайнеры, AI-агенты)
+

@@ -8,7 +8,7 @@
 
 > 📎 [📋 Project Index](PROJECT-INDEX.md) — Навигация по всем артефактам проекта
 
-> **Moved:** `Фазы/2-Implementation/TECHNICAL-DEBT-BACKLOG.md` → `TECHNICAL-DEBT-BACKLOG.md` (root, Session 68)
+> **Moved:** `Fazy/2-Implementation/TECHNICAL-DEBT-BACKLOG.md` → `TECHNICAL-DEBT-BACKLOG.md` (root, Session 68)
 
 ---
 

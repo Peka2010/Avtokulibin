@@ -4,7 +4,7 @@
 **Версия:** 2.0 (обновлён: mock-first strategy)
 **Owner:** PM Agent
 
-> **Moved:** `Фазы/0-Analiz/05-Risk-Register.md` → `05-Risk-Register.md` (root, Session 68)
+> **Moved:** `Fazy/0-Analiz/05-Risk-Register.md` → `05-Risk-Register.md` (root, Session 68)
 
 ---
 
