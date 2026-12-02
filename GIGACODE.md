@@ -50,24 +50,36 @@
 
 ---
 
-### RULE-3: Checkpoint Branch-Awareness & Token Capture
+### RULE-3: Checkpoint Resolution & Token Capture
 
-**Когда пользователь просит «актуализируй чек-пойнт», «обнови чек-пойнт» или «обратись к последнему чек-пойнту проекта» — AI работает с файлом чек-пойнта той ветки, в которой пользователь находится.**
+**Когда пользователь просит «актуализируй чек-пойнт», «обнови чек-пойнт» или «обратись к последнему чек-пойнту проекта» — AI ДОЛЖЕН работать с единым файлом `PROJECT-CHECKPOINT.md`.**
 
 **Порядок действий (STRICT ORDER):**
+
 1. **Захватить токены GigaCode:** `bash scripts/parse-gigacode-to-csv.sh` (до закрытия сессии)
 2. **Расчёт метрик:** `bash scripts/calculate-token-metrics.sh`
 3. **Определить ветку:** `git branch --show-current`
-4. **Работать с чек-поинтом ветки:**
+4. **Прочитать `PROJECT-CHECKPOINT.md`:**
+   - Найти раздел ветки, в которой работает пользователь
+   - Обновить информацию о последней сессии, статусе, приоритетах
+   - Добавить сессию в историю изменений
+5. **Работать с обновлённым чек-пойнтом**
 
-| Ветка | Чек-поинт файл |
-|-------|----------------|
-| `track/development` | `DEV-CHECKPOINT.md` |
-| `track/marketing-investor` | `MKTG-CHECKPOINT.md` |
+**Важно:**
+- ✅ ВСЕ ветки проекта обновляются в ОДНОМ файле `PROJECT-CHECKPOINT.md`
+- ✅ Каждая ветка имеет СВОЙ раздел с актуальным статусом
+- ✅ История изменений содержит ВСЕ сессии проекта
+- ❌ НЕЛЬЗЯ использовать разрозненные чекпоинты (`DEV-CHECKPOINT.md`, `MKTG-CHECKPOINT.md`)
+- ❌ НЕЛЬЗЯ смешивать контекст из разных веток
 
-**Не путать:** Файл `.git/refs/stash` или `CHECKPOINT.md` symlink не должны сбивать с толку — всегда проверять `git branch` и брать чек-пойнт соответствующей ветки.
+| Ветка | Раздел в PROJECT-CHECKPOINT.md |
+|-------|-------------------------------|
+| `main` | `### main (Development Track)` |
+| `track/marketing-investor` | `### track/marketing-investor (MKTG Track)` |
 
-**Если чек-пойнт ветки не найден:** Сообщить пользователю, что чек-пойнт для текущей ветки не существует, и предложить создать его.
+**Не путать:** Файл `.git/refs/stash` или `CHECKPOINT.md` symlink не должны сбивать с толку — всегда проверять `git branch` и брать чек-пойнт из `PROJECT-CHECKPOINT.md`.
+
+**Если чек-пойнт не найден:** Сообщить пользователю, что чек-пойнт для текущей ветки не существует, и предложить создать его.
 
 ---
 
@@ -532,8 +544,8 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 
 | Файл | Содержит | НЕ содержит |
 |------|----------|-------------|
-| **`GIGACODE.md`** | RULE-1..RULE-7 (проекtnые правила) | Бизнес-контекст, чекпоинты, agent job descriptions |
-| **`DEV-CHECKPOINT.md`** | Текущий статус, последние 3 сессии, приоритеты | Правила, specs, architecture |
+| **`GIGACODE.md`** | RULE-1..RULE-10 (проекtnые правила) | Бизнес-контекст, чекпоинты, agent job descriptions |
+| **`PROJECT-CHECKPOINT.md`** | Текущий статус, последние сессии, приоритеты | Правила, specs, architecture |
 | **`穆льтиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md`** | Agent workflows (handoff, quality gates, conflicts) | RULE-X номера, spec lifecycle details |
 | **`open-spec.json`** | Open-Spec framework config (schema, validation, lifecycle) | Human-readable rules |
 | **`specs/`** | Спецификации (API, data model, screens) | Rules, checkpoints |
@@ -649,7 +661,7 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 | Файл | Назначение | Действие при отсутствии |
 |------|------------|-------------------------|
 | **`GIGACODE.md`** | Правила работы, спецификации | ❌ **СТОП.** Запросить файл у пользователя. Без него работа невозможна. |
-| **`DEV-CHECKPOINT.md`** | История сессий, статусы, приоритеты | 🔍 Поиск в `backups/` или запрос у пользователя. |
+| **`PROJECT-CHECKPOINT.md`** | История сессий, статусы, приоритеты | 🔍 Поиск в `backups/` или запрос у пользователя. |
 | **`PROJECT-INDEX.md`** | Навигация по проекту | 🔍 Поиск в `backups/` или запрос у пользователя. |
 | **`specs/`** | Технические требования | 🔍 Поиск в `backups/` или запрос у пользователя. |
 | **`src/`** | Исходный код | 🔍 Поиск в `backups/` или запрос у пользователя. |
