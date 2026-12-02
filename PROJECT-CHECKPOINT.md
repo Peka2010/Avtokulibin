@@ -30,7 +30,7 @@
 | **Дата** | 2026-11-26 14:20:41 |
 | **Коммит** | `chore(checkpoint): Session 77 actualization — ROOT audit, GitVerse migration, token capture` |
 | **Спринт** | Sprint 21 COMPLETE (25 SP) |
-| **Gaps** | 17/24 CLOSED (71%) |
+| **Gaps** | 19/24 CLOSED (79%) |
 | **Tech Debt** | 11 SP Legacy + 29 SP Preventive |
 
 **Последние сессии:**
@@ -51,7 +51,7 @@
 - ✅ P5: Sprint 19 COMPLETE (26 SP)
 - ✅ P6: Sprint 20 COMPLETE (21 fixes)
 - ✅ P7: Manual Testing Screens 1–6
-- ✅ P8: GAP FIX — 17/24 CLOSED (71%)
+- ✅ P8: GAP FIX — 19/24 CLOSED (79%)
 - ✅ P9: Sprint 21 COMPLETE (25 SP)
 - ⏳ P10: Phase 2 (Procurement) PENDING
 - ⏳ P11: Phase 3 (PROМ MVP) PLANNED
@@ -60,7 +60,7 @@
 - `GIGACODE.md` — 10 Rules (RULE-1…RULE-10)
 - `Sprints.md` — Sprint 0-21, 205 SP
 - `BUG-TRACKER.md` — B-BUG-41…B-BUG-48
-- `GAP-FIX-PLAN-v1.0.md` — 7/24 CLOSED
+- `GAP-FIX-PLAN-v1.0.md` — 5/24 OPEN
 - `PROJECT-MASTER-PLAN-v1.0.md` — APPROVED
 - `ROADMAP-18-MONTH.md` — APPROVED
 
