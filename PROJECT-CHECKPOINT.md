@@ -12,9 +12,9 @@
 
 | Параметр | Значение |
 |----------|----------|
-| **Всего сессий** | 78 |
-| **Последняя сессия** | Session 78 — Cyrillic → Latin Transliteration + RULE-10 |
-| **Git HEAD** | `7e0a903` (Session 77) |
+| **Всего сессий** | 79 |
+| **Последняя сессия** | Session 79 — Единый PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты |
+| **Git HEAD** | `2425100` (Session 79) |
 | **Remote** | `git@gitverse.ru:Peka2010/Avtokulibin.git` |
 | **Статус** | ✅ Синхронизирован с GitVerse |
 
@@ -26,14 +26,16 @@
 
 | Параметр | Значение |
 |----------|----------|
-| **HEAD** | `7e0a903` — Session 77 |
-| **Дата** | 2026-11-26 14:20:41 |
-| **Коммит** | `chore(checkpoint): Session 77 actualization — ROOT audit, GitVerse migration, token capture` |
+| **HEAD** | `2425100` — Session 79 |
+| **Дата** | 2026-12-02 |
+| **Коммит** | `chore(checkpoint): Session 79 — unified PROJECT-CHECKPOINT.md, removed redundant checkpoint files` |
 | **Спринт** | Sprint 21 COMPLETE (25 SP) |
 | **Gaps** | 19/24 CLOSED (79%) |
 | **Tech Debt** | 11 SP Legacy + 29 SP Preventive |
 
 **Последние сессии:**
+- **Session 79** (2026-12-02) — Единый PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты
+- **Session 78** (2026-11-26) — Cyrillic → Latin Transliteration (удалён из main)
 - **Session 77** (2026-11-26) — ROOT audit, GitVerse migration, token capture
 - **Session 76** (2026-11-25) — Repository Migration to GitVerse & RULE-9 Protocol
 - **Session 75** — Roadmap & Financial Plan (18-Month Strategy)
@@ -89,6 +91,7 @@
 
 | Версия | Дата | Описание |
 |--------|------|----------|
+| **v1.1** | 2026-12-02 | Session 79 — unified PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты |
 | **v1.0** | 2026-12-02 | Единый чекпоинт проекта (Session 79) — разделение по веткам |
 | **Session 78** | 2026-11-26 | Cyrillic → Latin Transliteration (удалён из main) |
 | **Session 77** | 2026-11-26 | ROOT audit, GitVerse migration, token capture |
@@ -129,6 +132,7 @@
 3. **История изменений** — все сессии проекта в одном месте
 4. **Удаление Session 78** — Session 78 был "обрезанным" проектом для миграции, удалён из main
 5. **Восстановление Session 77** — полный проект (~2700 файлов, ~104К строк)
+6. **Удалены дублирующие чекпоинты** из git: `DEV-CHECKPOINT.md`, `MKTG-CHECKPOINT.md`, `MKTG/MKTG-CHECKPOINT.md`, `Multiagentnaya-komanda/CHECKPOINT.md`
 
 ---
 
