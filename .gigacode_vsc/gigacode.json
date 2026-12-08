@@ -1,0 +1,11 @@
+{
+  "model": "gigacode/GigaCode",
+  "small_model": "gigacode/GigaCode",
+  "default_agent": "code",
+  "compaction": {
+    "auto": true,
+    "prune": true
+  },
+  "share": "manual",
+  "snapshot": true
+}
