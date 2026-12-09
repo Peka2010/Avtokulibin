@@ -1,7 +1,7 @@
 # PROJECT-CHECKPOINT — АвтоКулибин
 
-**Дата ревизии:** 2026-12-02
-**Дата создания:** 2026-12-02 (Session 79 — единый чекпоинт)
+**Дата ревизии:** 2026-12-09
+**Дата создания:** 2026-12-02 (Session 79 — единый чекпоинт) | **Обновлено:** 2026-12-09 (Session 80 — RULE-11, ветки GitVerse)
 **Проект:** DTSNSSUM — AI-агент «Автоконсультант АвтоКулибин»
 **Архитектура:** v15.2 (SberCloud K8s + iOS + Android + Web API Integrated)
 **План:** v8.0 (Team +2 Option — 3 platforms: iOS, Android, Web)
@@ -12,11 +12,11 @@
 
 | Параметр | Значение |
 |----------|----------|
-| **Всего сессий** | 79 |
-| **Последняя сессия** | Session 79 — Единый PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты |
-| **Git HEAD** | `2425100` (Session 79) |
+| **Всего сессий** | 80 |
+| **Последняя сессия** | Session 80 — RULE-11 (Checkpoint Maintenance), добавлены ветки GitVerse, GIGACODE.md обновлён |
+| **Git HEAD** | `7d7f227` (Session 80) |
 | **Remote** | `git@gitverse.ru:Peka2010/Avtokulibin.git` |
-| **Статус** | ✅ Синхронизирован с GitVerse |
+| **Статус** | ✅ Синхронизирован с GitVerse (100%) |
 
 ---
 
@@ -26,14 +26,15 @@
 
 | Параметр | Значение |
 |----------|----------|
-| **HEAD** | `2425100` — Session 79 |
-| **Дата** | 2026-12-02 |
-| **Коммит** | `chore(checkpoint): Session 79 — unified PROJECT-CHECKPOINT.md, removed redundant checkpoint files` |
+| **HEAD** | `7d7f227` — Session 80 |
+| **Дата** | 2026-12-09 |
+| **Коммит** | `chore(rules): добавить RULE-11 — Project Checkpoint Maintenance` |
 | **Спринт** | Sprint 21 COMPLETE (25 SP) |
 | **Gaps** | 19/24 CLOSED (79%) |
 | **Tech Debt** | 11 SP Legacy + 29 SP Preventive |
 
 **Последние сессии:**
+- **Session 80** (2026-12-09) — RULE-11 (Checkpoint Maintenance), актуализация веток GitVerse, GIGACODE.md → 11 Rules
 - **Session 79** (2026-12-02) — Единый PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты
 - **Session 78** (2026-11-26) — Cyrillic → Latin Transliteration (удалён из main)
 - **Session 77** (2026-11-26) — ROOT audit, GitVerse migration, token capture
@@ -59,12 +60,72 @@
 - ⏳ P11: Phase 3 (PROМ MVP) PLANNED
 
 **Ключевые артефакты:**
-- `GIGACODE.md` — 10 Rules (RULE-1…RULE-10)
+- `GIGACODE.md` — 11 Rules (RULE-1…RULE-11)
 - `Sprints.md` — Sprint 0-21, 205 SP
 - `BUG-TRACKER.md` — B-BUG-41…B-BUG-48
 - `GAP-FIX-PLAN-v1.0.md` — 5/24 OPEN
 - `PROJECT-MASTER-PLAN-v1.0.md` — APPROVED
 - `ROADMAP-18-MONTH.md` — APPROVED
+
+---
+
+### `specs` (Specifications Track)
+
+| Параметр | Значение |
+|----------|----------|
+| **HEAD** | TBD |
+| **Дата** | TBD |
+| **Статус** | ⏳ NOT STARTED (remote branch exists) |
+
+**Назначение:** Хранение спецификаций `specs/` (API, Data Model, Screens)
+
+---
+
+### `src/backend` (Backend Track)
+
+| Параметр | Значение |
+|----------|----------|
+| **HEAD** | TBD |
+| **Дата** | TBD |
+| **Статус** | ⏳ NOT STARTED (remote branch exists) |
+
+**Назначение:** Backend-код (FastAPI, Python, Alembic migrations)
+
+---
+
+### `src/web` (Web Frontend Track)
+
+| Параметр | Значение |
+|----------|----------|
+| **HEAD** | TBD |
+| **Дата** | TBD |
+| **Статус** | ⏳ NOT STARTED (remote branch exists) |
+
+**Назначение:** Web SPA (Vanilla JS, HTML5, CSS3)
+
+---
+
+### `src/mobile` (Mobile Frontend Track)
+
+| Параметр | Значение |
+|----------|----------|
+| **HEAD** | TBD |
+| **Дата** | TBD |
+| **Статус** | ⏳ NOT STARTED (remote branch exists) |
+
+**Назначение:** Mobile-фронтенд (iOS SwiftUI + Android Jetpack Compose)
+
+---
+
+### `checkpoint-78-small` (Checkpoint Branch)
+
+| Параметр | Значение |
+|----------|----------|
+| **HEAD** | TBD |
+| **Дата** | TBD |
+| **Статус** | ⏳ ARCHIVED (checkpoint branch) |
+
+**Назначение:** Чекпоинт состояния проекта на Session 78
 
 ---
 
@@ -91,6 +152,7 @@
 
 | Версия | Дата | Описание |
 |--------|------|----------|
+| **v1.2** | 2026-12-09 | Session 80 — RULE-11 добавлен, актуализация веток GitVerse (6 веток), GIGACODE.md → 11 Rules |
 | **v1.1** | 2026-12-02 | Session 79 — unified PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты |
 | **v1.0** | 2026-12-02 | Единый чекпоинт проекта (Session 79) — разделение по веткам |
 | **Session 78** | 2026-11-26 | Cyrillic → Latin Transliteration (удалён из main) |
@@ -136,7 +198,18 @@
 
 ---
 
+## 📌 Ключевые решения (Session 80)
+
+1. **RULE-11 добавлен в GIGACODE.md** — Project Checkpoint Maintenance (format, triggers, ownership)
+2. **Все ветки GitVerse отражены в чекпоинте** — 6 веток: main, specs, src/backend, src/web, src/mobile, checkpoint-78-small
+3. **GIGACODE.md обновлён** — 11 Rules (было 8)
+4. **HEAD актуализирован** — `7d7f227` (Session 80)
+5. **Версионирование чекпоинта** — v1.2
+
+---
+
 **Дата составления:** 2026-12-02
-**Автор:** GigaCode Assistant (Session 79)
+**Дата обновления:** 2026-12-09 (Session 80)
+**Автор:** GigaCode Assistant (Session 79 + Session 80)
 **Статус:** ✅ APPROVED
-**Следующая сессия:** Session 80
+**Следующая сессия:** Session 81
