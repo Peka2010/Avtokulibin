@@ -10,7 +10,7 @@
 - **Фаза 1 (Local Mocks):** ✅ COMPLETE — 100% (Web SPA, Mock API, Mobile UI Specs ready)
 - **Фаза 2 (Procurement):** ⚠️ IN PROGRESS — 0% (External keys, Hosting, Accounts, Domain required)
 - **Фаза 3 (PROМ MVP):** 🔴 NOT STARTED (Depends on Phase 2 completion)
-- **Rules:** 8 Rules (GIGACODE.md) | 17/24 Gaps Closed (71%) | Tech Debt: 11 SP Legacy + 29 SP Preventive
+- **Rules:** 11 Rules (GIGACODE.md) | 17/24 Gaps Closed (71%) | Tech Debt: 11 SP Legacy + 29 SP Preventive
 
 ## PROJECT RULES — обязательные к выполнению
 
@@ -544,7 +544,7 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 
 | Файл | Содержит | НЕ содержит |
 |------|----------|-------------|
-| **`GIGACODE.md`** | RULE-1..RULE-10 (проекtnые правила) | Бизнес-контекст, чекпоинты, agent job descriptions |
+| **`GIGACODE.md`** | RULE-1..RULE-11 (проектные правила) | Бизнес-контекст, чекпоинты, agent job descriptions |
 | **`PROJECT-CHECKPOINT.md`** | Текущий статус, последние сессии, приоритеты | Правила, specs, architecture |
 | **`穆льтиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md`** | Agent workflows (handoff, quality gates, conflicts) | RULE-X номера, spec lifecycle details |
 | **`open-spec.json`** | Open-Spec framework config (schema, validation, lifecycle) | Human-readable rules |
@@ -577,13 +577,13 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 
 | Метрика | До оптимизации | После оптимизации |
 |---------|:-------------:|:----------------:|
-| `GIGACODE.md` | 437 строк | 442 строк (+5, RULE-7 добавлена) |
+| `GIGACODE.md` | 442 строки | ~590 строк (+148, RULE-11 добавлена) |
 | `DEV-CHECKPOINT.md` | **4104 строк** | **123 строк** (97% сокращение) |
 | REGULARMENT Appendix D | ~135 строк RULE-6 | **~74 строк** (ссылка на RULE-6) |
 | **Экономия токенов сессии** | — | **~5000 токенов** (93% сокращение) |
 
 **Session start token budget:**
-- `GIGACODE.md`: ~570 токенов (8 правил)
+- `GIGACODE.md`: ~780 токенов (11 правил)
 - `DEV-CHECKPOINT.md`: ~160 токенов (123 строки)
 - **Итого:** ~730 токенов вместо ~6000+
 
@@ -734,4 +734,134 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 **Дата введения:** 2026-11-26
 **Владелец правила:** Product Owner, АвтоКулибин
 **Кто обязан соблюдать:** Все члены мультиагентной команды (разработчики, QA, дизайнеры, AI-агенты)
+
+---
+
+### RULE-11: Project Checkpoint Maintenance — Format, Triggers & Ownership
+
+**Чекпоинт проекта — единственный источник истины о состоянии проекта.** Каждое изменение должно быть задокументировано, версионировано и связано с контекстом.
+
+---
+
+#### 11.1 Размещение
+
+| Элемент | Путь |
+|---------|------|
+| **Единый чекпоинт** | `PROJECT-CHECKPOINT.md` (корень проекта) |
+| **История изменений** | Встроенная таблица в `PROJECT-CHECKPOINT.md` |
+| **Бэкап чекпоинта** | `backups/{timestamp}-checkpoint/PROJECT-CHECKPOINT.md` |
+
+**Запрещено:** Создавать отдельные чекпоинты (`DEV-CHECKPOINT.md`, `MKTG-CHECKPOINT.md`).
+
+---
+
+#### 11.2 Формат чекпоинта (обязательная структура)
+
+```
+# PROJECT-CHECKPOINT — {Название проекта}
+
+**Дата ревизии:** YYYY-MM-DD
+**Дата создания:** YYYY-MM-DD (Session {N})
+**Проект:** {Название + краткое описание}
+**Архитектура:** v{X.Y}
+**План:** v{X.Y}
+
+---
+
+## 📊 Executive Summary
+
+| Параметр | Значение |
+|----------|----------|
+| **Всего сессий** | {N} |
+| **Последняя сессия** | Session {N} — {краткое описание} |
+| **Git HEAD** | `{hash}` (Session {N}) |
+| **Remote** | `{url}` |
+| **Статус** | ✅/⏳/🔴 {статус} |
+
+---
+
+## 🌿 Ветки проекта
+
+### `{branch-name}` ({Название трека})
+
+| Параметр | Значение |
+|----------|----------|
+| **HEAD** | `{hash}` — Session {N} |
+| **Дата** | YYYY-MM-DD |
+| **Коммит** | `{последний коммит}` |
+| **Спринт** | {Sprint N COMPLETE / PENDING / NOT STARTED} |
+| **Gaps** | {X/Y CLOSED (Z%)} |
+| **Tech Debt** | {X SP Legacy + Y SP Preventive} |
+
+**Последние сессии:**
+- **Session {N}** (YYYY-MM-DD) — {описание}
+- **Session {N-1}** (YYYY-MM-DD) — {описание}
+
+**Приоритеты:**
+- ✅ P1: {закрыто}
+- ⏳ P2: {в процессе}
+- 🔴 P3: {блок}
+
+**Ключевые артефакты:**
+- `{файл}` — {описание}
+```
+
+---
+
+#### 11.3 Триггеры автоматического обновления
+
+| Триггер | Действие | Кто |
+|---------|----------|-----|
+| **Запрос пользователя** «актуализируй чекпоинт» | Полное обновление раздела ветки + история | AI Agent |
+| **Завершение спринта** | Обновить Sprint статус, SP, Gaps | Product Owner |
+| **Новая сессия GigaCode** | Добавить сессию в историю + HEAD | AI Agent |
+| **Критический баг (P0)** | Обновить статус проекта, добавить в Executive Summary | QA Agent |
+| **Изменение архитектуры** | Обновить Architecture version | Architect Agent |
+| **Push в GitVerse** | Проверить, что HEAD в чекпоинте совпадает с remote | AI Agent |
+
+---
+
+#### 11.4 Связь с контекстом проекта
+
+| Артефакт | Связь с чекпоинтом |
+|----------|-------------------|
+| `GIGACODE.md` | RULE-3 определяет порядок обновления |
+| `Sprints.md` | Чекпоинт ссылается на текущий спринт |
+| `BUG-TRACKER.md` | P0-баги отражаются в Executive Summary |
+| `TECHNICAL-DEBT-BACKLOG.md` | Tech Debt SP в Executive Summary |
+| `PROJECT-MASTER-PLAN-v1.0.md` | Чекпоинт отражает прогресс по плану |
+| `TOKEN-LOGS.md` | Токены захватываются при обновлении |
+
+---
+
+#### 11.5 Версионирование
+
+| Событие | Версия |
+|---------|--------|
+| Новая сессия | `v{major}.{minor}` (minor +1) |
+| Новый спринт | `v{major}.0` (major +1) |
+| Критическое изменение | `v{major}.0` + запись в change_log |
+
+**Пример:**
+- Session 79 → `v1.0`
+- Session 80 → `v1.1`
+- Sprint 22 → `v2.0`
+
+---
+
+#### 11.6 Контроль качества
+
+| Чек | Кто | Как часто |
+|-----|-----|-----------|
+| HEAD в чекпоинте совпадает с `git rev-parse HEAD` | AI Agent | Каждый коммит |
+| Все ветки GitVerse отражены в разделе `## 🌿 Ветки проекта` | AI Agent | Каждый спринт |
+| История изменений не старше 7 дней | QA Agent | Еженедельно |
+| Executive Summary актуален | Product Owner | Каждый спринт |
+
+---
+
+**Дата введения:** 2026-12-09
+**Владелец правила:** Product Owner, АвтоКулибин
+**Кто обязан соблюдать:** Все члены мультиагентной команды (разработчики, QA, дизайнеры, AI-агенты)
+**Ссылки:** `PROJECT-CHECKPOINT.md`, `GIGACODE.md RULE-3`
 
