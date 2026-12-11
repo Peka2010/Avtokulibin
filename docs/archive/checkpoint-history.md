@@ -12,6 +12,8 @@
 
 | Версия | Дата | Описание |
 |--------|------|----------|
+| **v2.0-FINAL** | 2026-12-11 | Session 83 FINAL — финализация по новому регламенту: контентные коммиты (fix скрипта бэкапа `хардкод→-Session`, снапшот `2026-12-12T00-33-session-83-checkpoint`) → anchor `d1e5ac6` → коммит чекпоинта → тег `session-83-final` → push --follow-tags. Метрики без изменений (строка Session 83 — в jsonl после закрытия окна, верификация M3/M4 в Session 84) |
+| **v2.0** | 2026-12-11 | Session 83 — структура «состояние + окно»: чекпоинт 21,1→5,7 KB; история перенесена в `docs/archive/checkpoint-history.md`; RULE-3 §3.4 (ярусы R1–R4), RULE-11 компакт-норма, `docs/sessions/session-83.md`; L3-2 решение PO, rationale `docs/why/checkpoint-tiered-reading.md` |
 | **v1.14** | 2026-12-11 | Session 83 — «Сравнение с наймом» (₽/час ролей) отложено решением PO → `TD-15` (1 SP, Sprint 22, ожидает данных PO); TD-остаток: 6 open / 15 SP |
 | **v1.13** | 2026-12-11 | Session 83 — ставка GigaCode принята PO: 65 ₽ за 10 000 токенов = 6,5 ₽/1K (`logs/pricing.csv`, default для source=GigaCode); калькулятор считает полный ₽-контур C1/C1a/C1b: **C1 = 178 783,97 ₽** lifetime (C1a GigaCode = 178 783,97; C1b Backend = 0 — строк source=Backend ещё нет) |
 | **v1.12** | 2026-12-11 | Session 83 — финансовый контур метрик (решение PO «поиск в интернете»): `logs/pricing.csv` — единый источник тарифов (RULE-7, дубли в TOKEN-METRICS/TOKEN-LOGS свёрнуты); сведено с developers.sber.ru (юр. тариф, ₽/1K токенов): Lite 0,065/Pro 0,5/Max 0,65 sync, ×0,5 async, embedding 0,014, мин 600 ₽/мес; ⚠️ GigaChat API остановлен 2026-11-30 → цены last-known, обновление на cloud.ru при TD-14; GigaCode — публичного прайса нет (TBD от PO); калькулятор выдаёт C0/C1 (₽) |

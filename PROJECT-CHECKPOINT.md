@@ -12,10 +12,11 @@
 | Параметр | Значение |
 |----------|----------|
 | **Всего сессий** | 83 |
-| **Git HEAD (anchor)** | `d1f3851` + финальные коммиты Session 83 (тег `session-83-checkpoint-v1.7` и предшественники — см. git) |
+| **Статус** | ✅ Session 83 FINAL (тег `session-83-final`) |
+| **Git HEAD (anchor)** | `d1e5ac6` chore(backup) + финальный коммит чекпоинта = тег `session-83-final` (RULE-3 §3.1) |
 | **Remote** | `git@gitverse.ru:Peka2010/Avtokulibin.git` · main синхронен с origin/main |
 | **Спринт** | Sprint 21 COMPLETE (25 SP); Sprint 22 — не открыт (TD 15 SP, 20-24% — в норме RULE-8) |
-| **Метрики** | M1=27 505 226 · M7=611 185.74/h · **C1=178 783,97 ₽** (GigaCode 6,5 ₽/1K — PO; RULE-13) |
+| **Метрики** | M1=27 505 226 · M7=611 185.74/h · **C1=178 783,97 ₽** (GigaCode 6,5 ₽/1K — PO; RULE-13). Строка Session 83 появится в jsonl по закрытии окна → верификация M3/M4-тегирования на старте Session 84 |
 | **Открытый риск** | ⚠️ GigaChat API остановлен 2026-11-30 (миграция на cloud.ru) — влияет на TD-14/продуктовый бэкенд |
 
 ---
@@ -32,7 +33,7 @@
 | **Дефекты** | B-BUG-54 IN REVIEW (VERIFIED на старте Session 84) — источник `60-defects.md` |
 
 **Окно сессий (последние 5; полные описания — `docs/sessions/` и архив):**
-- **Session 83** (2026-12-11) — B-BUG-54 (RCA+фикс A+B+C), сверка GitVerse, дыры метрик M3–M10 закрыты решениями PO, финансовый контур (C1=178,8k ₽), структура чекпоинта v2.0. Детали: `docs/sessions/session-83.md`
+- **Session 83** (2026-12-11, FINAL) — B-BUG-54 (RCA+фикс A+B+C), сверка GitVerse, дыры метрик M3–M10 закрыты решениями PO, финансовый контур (C1=178,8k ₽), чекпоинт v2.0 «состояние+окно». Детали: `docs/sessions/session-83.md`
 - **Session 82** (2026-12-11) — финализация сессии-цикла: RULE-3 triggers, RULE-13 metrics, RULE-15 diff, 12-binding. ✅ 7/7 задач Session 81
 - **Session 81** (2026-12-11) — сессия-цикл: триггеры завершения, индексация, RULE-12, метрики M1-M10. ⚠️ 6 задач перенесены
 - **Session 80** (2026-12-09) — RULE-11 checkpoint maintenance, актуализация веток GitVerse, 11 Rules

@@ -15,7 +15,13 @@
 | M8–M10: отложены триггером `PLAN-TRIGGER-02` + `TD-14` (3 SP, Sprint 22) | `5da2267` |
 | Финансы: `logs/pricing.csv` — единый источник тарифов; официальные GigaChat (developers.sber.ru, юр., ₽/1K): Lite 0,065 / Pro 0,5 / Max 0,65 sync, async ×0,5, embedding 0,014, мин 600 ₽/мес; ⚠️ GigaChat API остановлен 2026-11-30 → cloud.ru; GigaCode: ставка PO 65 ₽/10K = 6,5 ₽/1K → **C1 = 178 783,97 ₽** lifetime | `918431f`, `cfab7ea` |
 | TD-15 (сравнение с наймом, ₽/час ролей) — отложено решением PO | `d1f3851` |
-| Структура чекпоинта v2.0 «состояние + окно» (пункты 1+3+4提案 PO approved): история → `docs/archive/checkpoint-history.md`, детали сессий → `docs/sessions/`, протокол ярусного чтения → RULE-3 §3.4 | этот коммит, rationale `docs/why/checkpoint-tiered-reading.md` |
+| Структура чекпоинта v2.0 «состояние + окно» (пункты 1+3+4, утверждено PO): история → `docs/archive/checkpoint-history.md`, детали сессий → `docs/sessions/`, протокол ярусного чтения → RULE-3 §3.4 | этот коммит, rationale `docs/why/checkpoint-tiered-reading.md` |
+
+## Итоги финализации
+
+- Финализация впервые выполнена по новому регламенту RULE-3 §3.1 (B-BUG-54 fix): контентные коммиты → anchor `d1e5ac6` → коммит чекпоинта → тег `session-83-final` → push --follow-tags
+- **Замечание (устранено в сессии):** `create-checkpoint-backup.ps1` был одноразовым с хардкодом имени — перотёр снапшот session-82 (восстановлен из git) → параметризован `-Session`
+- **Проверки на старте Session 84:** (1) строка Session 83 появится в usage_record.jsonl после закрытия окна → калькулятор должен показать M3>0 и M4 с ролью Defect-Owner; (2) индексация §3.2 — синхронность без пере-актуализации → B-BUG-54 VERIFIED; (3) чтение чекпоинта по §3.4 — только ярус R1
 
 ## Изменённые правила
 - `00-project.md`: RULE-3 §3.1/§3.2 (B-BUG-54), §3.4 (чтение), RULE-11 (структура v2.0)
