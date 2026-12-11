@@ -57,11 +57,5 @@
 
 ---
 
-## Правило смены модели (строка происхождения)
-
-> **Правила проекта из `~/.gigacode/rules/`:** Отсутствуют. В пользовательском каталоге `~/.gigacode/rules/` каталог не существует (проверено Session 2612111). Проектные правила хранятся исключительно в `.gigacode/rules/00-project.md` (репозиторий проекта). Переезд из `~/.gigacode/rules/` не выполнен — нечего переносить.
-
----
-
 **Владелец:** Product Owner (Human PO) + Architect Agent
 **Связанные файлы:** `10-roles.md`, `20-scope.md`, `30-planning.md`, `40-workflow.md`, `50-testing.md`, `60-defects.md`, `70-techdebt.md`, `80-escalation.md`, `90-retrospective.md`, DEVELOPMENT-PROTOCOL.md
