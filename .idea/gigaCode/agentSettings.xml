@@ -42,6 +42,18 @@
         <Execute>
           <option name="pattern" value="mkdir -p &quot;C:/Users/user/Avtokulibin/docs/why&quot;" />
         </Execute>
+        <Execute>
+          <option name="pattern" value="Get-ChildItem -Path &quot;backups\2026-12-11T-session-2612111-checkpoint&quot; -Name -ErrorAction SilentlyContinue" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="echo *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="mkdir -p backups/2026-12-11T-session-81-checkpoint" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item -Path &quot;PROJECT-CHECKPOINT.md&quot; -Destination &quot;backups\2026-12-11T-session-81-checkpoint\PROJECT-CHECKPOINT.md&quot; -Force" />
+        </Execute>
       </list>
     </option>
     <option name="autoApprovedReads">
