@@ -8,7 +8,7 @@ GigaChat,GigaChat-2-Max,async,generation,0.325,incl,https://developers.sber.ru/d
 GigaChat,GigaChat-embedding,sync,embedding,0.014,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,/embedding (RAG/KB векторизация)
 GigaChat,GigaChat-ai-check,sync,check,0.5,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,/ai-check за запрос
 GigaChat,min-month,,payment,600,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,₽/месяц минимальный платеж (не за токен)
-GigaCode,TBD,TBD,generation,TBD,TBD,нет публичного прайс-листа (gigacode.ru/workspace.sber.ru проверены 2026-12-11),2026-12-11,внутренняя лицензия Сбера; цифры — от PO/договора
+GigaCode,GigaCode-Tokens,sync,generation,6.5,no-vat-data,решение Human PO в чате Session 83 (65 ₽ за 10000 токенов),2026-12-11,default=1 (GigaCode); публичного прайс-листа нет — ставка из условий договора/оценки PO
 role,frontend,day,hire_rate,TBD,,рыночные/внутренние допущения — решает PO,,₽/час сравнение с наймом
 role,backend,day,hire_rate,TBD,,рыночные/внутренние допущения — решает PO,,₽/час сравнение с наймом
 role,architect,day,hire_rate,TBD,,рыночные/внутренние допущения — решает PO,,₽/час сравнение с наймом

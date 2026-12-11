@@ -227,28 +227,35 @@ $m10 = "N/A (requires data volume logging)"
 
 # ---------- 5. Финансовый контур (₽) — logs/pricing.csv ----------
 $pricingFile = Join-Path $OutputDir "pricing.csv"
-$defaultPrice = $null
-$defaultModel = ""
+$priceBySource = @{}
+$priceNote = @()
 if (Test-Path $pricingFile) {
     $pricing = Import-Csv -Path $pricingFile
-    $d = $pricing | Where-Object { $_.note -like "default=1*" } | Select-Object -First 1
-    if ($d -and $d.price_rub_per_1k_tokens -ne "TBD") {
-        $defaultPrice = [double]$d.price_rub_per_1k_tokens
-        $defaultModel = "$($d.model) ($($d.mode))"
+    foreach ($srcName in @("GigaChat", "GigaCode")) {
+        $rows = @($pricing | Where-Object { $_.source -eq $srcName -and $_.kind -eq "generation" -and $_.price_rub_per_1k_tokens -ne "TBD" })
+        $d = @($rows | Where-Object { $_.note -like "default=1*" }) | Select-Object -First 1
+        if (-not $d -and $rows.Count -gt 0) { $d = $rows[0] }
+        if ($d) {
+            $priceBySource[$srcName] = [double]$d.price_rub_per_1k_tokens
+            $priceNote += "$($srcName)=$($d.price_rub_per_1k_tokens) RUB/1K ($($d.model))"
+        } else {
+            $priceNote += "$srcName=TBD"
+        }
     }
 }
-# GigaChat тариф единый за токен (prompt/completion не различаются).
+# Тарифы единые за токен (prompt/completion не различаются).
 $costBackend = 0.0
-$costGigaCodeSkipped = 0.0
+$costGigaCode = 0.0
 foreach ($row in $data) {
-    if ($row.source -eq "Backend" -and $null -ne $defaultPrice) {
-        $costBackend += ([long]$row.total_tokens / 1000.0) * $defaultPrice
-    } elseif ($row.source -eq "GigaCode") {
-        $costGigaCodeSkipped += [long]$row.total_tokens
+    $src = if ($row.source -eq "Backend") { "GigaChat" } elseif ($row.source -eq "GigaCode") { "GigaCode" } else { $null }
+    if ($src -and $priceBySource.ContainsKey($src)) {
+        $c = ([long]$row.total_tokens / 1000.0) * $priceBySource[$src]
+        if ($src -eq "GigaChat") { $costBackend += $c } else { $costGigaCode += $c }
     }
 }
-$c1 = [math]::Round($costBackend, 2)
-$c1note = "Backend-only; GigaCode TBD ($costGigaCodeSkipped tokens)"
+$c1  = [math]::Round($costBackend + $costGigaCode, 2)
+$c1a = [math]::Round($costGigaCode, 2)
+$c1b = [math]::Round($costBackend, 2)
 
 # ---------- 6. Запись результатов ----------
 "metric_id,metric_name,value,unit" | Set-Content -Path $OutputFile -Encoding UTF8
@@ -264,8 +271,9 @@ foreach ($role in ($m4.Keys | Sort-Object)) {
 "M8::TOKENS_PER_DIAGNOSIS_REQUEST,$m8,tokens/req" | Add-Content -Path $OutputFile -Encoding UTF8
 "M9::TOKENS_PER_DIAGNOSIS_WITH_KB_CACHE,$m9,tokens/req" | Add-Content -Path $OutputFile -Encoding UTF8
 "M10::DATA_VOLUME_PER_DIAGNOSIS,$m10,bytes/req" | Add-Content -Path $OutputFile -Encoding UTF8
-"C1::LIFETIME_COST_RUB_BACKEND,$c1,₽ ($c1note)" | Add-Content -Path $OutputFile -Encoding UTF8
-"C0::MODEL_PRICE_USED,$defaultPrice,₽/1K tokens ($defaultModel, см. logs/pricing.csv)" | Add-Content -Path $OutputFile -Encoding UTF8
+"C1::LIFETIME_COST_RUB,$c1,₽ ($($priceNote -join '; '))" | Add-Content -Path $OutputFile -Encoding UTF8
+"C1a::COST_GIGACODE_RUB,$c1a,₽" | Add-Content -Path $OutputFile -Encoding UTF8
+"C1b::COST_BACKEND_RUB,$c1b,₽" | Add-Content -Path $OutputFile -Encoding UTF8
 
 # ---------- 7. Отчёт ----------
 $taggedSessions = @($mapRows | Where-Object { (($_ -split ",")[2] -ne "" ) }).Count
@@ -279,4 +287,4 @@ Write-Host "  M5 (avg by role): $m5 tokens/agent/SP"
 Write-Host "  M6 (Per task): $m6 tokens (unique tasks: $($uniqueTasks.Count))"
 Write-Host "  M7 (Per hour): $m7 tokens"
 Write-Host "Audit map: $MapFile  [ID→SP: $($spMap.Count), coverage: $taggedSessions/$sessionCount sessions]"
-Write-Host "  C1 (₽, Backend-часть): $c1  [$c1note]"
+Write-Host "  C1 (₽): $c1  [$c1a GigaCode + $c1b Backend]  ($($priceNote -join '; '))"

@@ -28,7 +28,7 @@
 
 ## 💰 Целевой расчёт
 
-> **Единый источник тарифов — `logs/pricing.csv`** (RULE-7, схлопнуто 2026-12-11; значения и источники — в `TOKEN-METRICS.md` §Финансовый расчёт). Себестоимость считается `scripts/calculate-token-metrics.ps1` в строки C0/C1 файла `logs/token-metrics-calculation.csv`.
+> **Единый источник тарифов — `logs/pricing.csv`** (RULE-7, схлопнуто 2026-12-11; значения и источники — в `TOKEN-METRICS.md` §Финансовый расчёт). Себестоимость считается `scripts/calculate-token-metrics.ps1` в строки C1/C1a/C1b файла `logs/token-metrics-calculation.csv`.
 
 ---
 
