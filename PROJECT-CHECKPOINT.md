@@ -1,7 +1,7 @@
 # PROJECT-CHECKPOINT — АвтоКулибин
 
 **Дата ревизии:** 2026-12-11
-**Дата создания:** 2026-12-02 (Session 79 — единый чекпоинт) | **Обновлено:** 2026-12-11 (Session 81 — сессия-цикл, триггеры, метрики)
+**Дата создания:** 2026-12-02 (Session 79 — единый чекпоинт) | **Обновлено:** 2026-12-11 (Session 81 — сессия-цикл, триггеры, метрики) | **Актуализация:** 2026-12-11 (Session 82 — HEAD update + token CSV)
 **Проект:** DTSNSSUM — AI-агент «Автоконсультант АвтоКулибин»
 **Архитектура:** v15.2 (SberCloud K8s + iOS + Android + Web API Integrated)
 **План:** v8.0 (Team +2 Option — 3 platforms: iOS, Android, Web)
@@ -14,9 +14,9 @@
 |----------|----------|
 | **Всего сессий** | 81 |
 | **Последняя сессия** | Session 81 — Сессия-цикл: триггеры завершения, индексация, Rule-to-Artifact Binding, финализация, метрики M1-M10 |
-| **Git HEAD** | `de71180` (Session 81 — FINAL) |
+| **Git HEAD** | `d46a67d` (Session 82 — HEAD update) |
 | **Remote** | `git@gitverse.ru:Peka2010/Avtokulibin.git` |
-| **Статус** | ✅ Сессия 81 завершена (финализация) |
+| **Статус** | ✅ Сессия 81 завершена + HEAD актуализирован |
 
 ---
 
@@ -26,14 +26,15 @@
 
 | Параметр | Значение |
 |----------|----------|
-| **HEAD** | `de71180` — Session 81 (FINAL) |
+| **HEAD** | `d46a67d` — Session 82 (HEAD update) |
 | **Дата** | 2026-12-11 |
-| **Коммит** | `session 2612111: config updates, checkpoint backup, session summary with pending tasks` |
+| **Коммит** | `d46a67d chore(config): final IDE agentSettings.xml update for session 81` |
 | **Спринт** | Sprint 21 COMPLETE (25 SP) |
 | **Gaps** | 19/24 CLOSED (79%) |
 | **Tech Debt** | 11 SP Legacy + 29 SP Preventive |
 
 **Последние сессии:**
+- **Session 82** (2026-12-11) — HEAD актуализация (`d46a67d`), инициализация scripts/parse-gigacode-to-csv.ps1, генерация logs/token-consumption.csv
 - **Session 81** (2026-12-11) — Сессия-цикл: триггеры завершения сессии (RULE-3), индексация, RULE-12 Rule-to-Artifact Binding, финализация (90-retrospective), метрики M1-M10. ⚠️ 6 задач перенесены.
 - **Session 80** (2026-12-09) — RULE-11 (Checkpoint Maintenance), актуализация веток GitVerse, GIGACODE.md → 11 Rules
 - **Session 79** (2026-12-02) — Единый PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты
@@ -153,6 +154,7 @@
 
 | Версия | Дата | Описание |
 |--------|------|----------|
+| **v1.4** | 2026-12-11 | Session 82 — HEAD актуализация (`d46a67d`), инициализация parse-gigacode-to-csv, генерация token-consumption.csv
 | **v1.3** | 2026-12-11 | Session 81 — Сессия-цикл: триггеры завершения, индексация, финализация, метрики M1-M10. 6 задач перенесены (см. SESSION-SUMMARY-2612111.md) |
 | **v1.2** | 2026-12-09 | Session 80 — RULE-11 добавлен, актуализация веток GitVerse (6 веток), GIGACODE.md → 11 Rules |
 | **v1.1** | 2026-12-02 | Session 79 — unified PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты |
@@ -220,8 +222,8 @@
 ---
 
 **Дата составления:** 2026-12-02
-**Дата обновления:** 2026-12-11 (Session 81)
-**Автор:** GigaCode Assistant (Session 79 + Session 80 + Session 81)
+**Дата обновления:** 2026-12-11 (Session 82 — HEAD update)
+**Автор:** GigaCode Assistant (Session 79 + Session 80 + Session 81 + Session 82)
 **Статус:** ✅ ACTIVE (6 задач перенесены)
-**Следующая сессия:** Session 82
+**Следующая сессия:** Session 83
 **Перенесённые задачи:** `SESSION-SUMMARY-2612111.md` (6 задач: RULE-3 триггеры, RULE-12 binding, финализация, метрики)
