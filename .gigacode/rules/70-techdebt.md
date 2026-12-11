@@ -17,8 +17,9 @@
 | TD-08 | i18n: hardcoded RU strings в SSE | diagnosis.py:567,578,590 | 2 | 🔴 Не закрыт | 22 |
 | TD-10 | Mock-to-DB migration: pytest.fixture | conftest.py | 2 | 🟡 Частично | 22 |
 | TD-11 | Rate limiting на follow-up endpoint | diagnosis.py | 2 | 🔴 Не закрыт | 22 |
+| TD-14 | Токен-лог GigaChat middleware для M8-M10 (`source=Backend`, kb_cache/context_bytes; триггер PLAN-TRIGGER-02) | src/backend (трек) | 3 | 🔴 Не начат | 22 |
 
-> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8/13).
+> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8/14).
 
 ## Гейт: раз-в-спринт остаток
 

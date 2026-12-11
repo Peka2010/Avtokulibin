@@ -129,6 +129,8 @@ echo "GIGACHAT_LOG_TOKENS=true" >> src/backend/.env
 # Все API-вызовы автоматически пишутся в logs/token-consumption.csv
 ```
 
+> **Статус (2026-12-11):** middleware не реализован, M8-M10 = N/A. Исполнение по триггеру `PLAN-TRIGGER-02` (`30-planning.md`), учтено как `TD-14` (3 SP, Sprint 22).
+
 ### GigaCode (чат с AI)
 
 ```bash
