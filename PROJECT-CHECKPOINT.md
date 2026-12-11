@@ -31,7 +31,7 @@
 | **Дата** | 2026-12-11 |
 | **Коммит** | `81daf2d chore(repo): .gitignore для .idea, транслитерация имени файла (RULE-2/RULE-10)` |
 | **Спринт** | Sprint 21 COMPLETE (25 SP); Sprint 22 — не открыт |
-| **Gaps** | 14/24 CLOSED (58%), 10 PENDING — сверено по таблице `20-scope.md` (строка «Итого: 17 CLOSED, 7 PENDING» расходится с таблицей — требует правки Planner) |
+| **Gaps** | 14/24 CLOSED (58%), 10 PENDING — сверено по таблице `20-scope.md` (строка «Итого: 17 CLOSED, 7 PENDING» расходится с таблицей — задача `PLAN-TASK-01`, Planner) |
 | **Tech Debt** | Open: TD-05, TD-08, TD-10, TD-11 = 11 SP → Sprint 22; закрыто 8/13 (TD-01…TD-12) |
 
 **Последние сессии:**
@@ -95,6 +95,7 @@
 | **HEAD** | `8658f1a` — feat: src/backend — API + DB migrations + tests |
 | **Дата** | 2026-11-26 |
 | **Статус** | ✅ ЕСТЬ НА REMOTE (118 файлов в дереве; в сообщении коммита заявлено 171 — сверить) |
+| **Вход в трек** | ⚠️ Обязательная сверка по триггеру `PLAN-TRIGGER-01` (`30-planning.md`): состав `src/backend` в `8658f1a` (171 vs 118) |
 
 **Назначение:** Backend-код (FastAPI, Python, Alembic migrations)
 
@@ -160,6 +161,7 @@
 
 | Версия | Дата | Описание |
 |--------|------|----------|
+| **v1.8** | 2026-12-11 | Session 83 — наблюдения сверки зарегистрированы как задачи в `30-planning.md`: `PLAN-TASK-01` (строка «Итого» 20-scope.md → 14/10, Planner, перед sprint planning), `PLAN-TRIGGER-01` (сверка состава `src/backend` 171 vs 118 — триггер при входе в бэкэнд-трек) |
 | **v1.7** | 2026-12-11 | Session 83 — сверка local ↔ GitVerse: HEAD-ы трек-веток (`specs` `00fb6f6`, `src/backend` `8658f1a`, `src/web` `6e835bf`, `src/mobile` `be0e0b7`, `checkpoint-78-small` `0491f64`); `track/marketing-investor` отсутствует на remote → воссоздана из main (решение PO, L3); созданы локальные отслеживающие ветки; теги release-состояний (RULE-5 L3) |
 | **v1.6** | 2026-12-11 | Session 83 — актуализация: HEAD `3e3759e`, индексация gaps (14/24 CLOSED по факту) и TD (4 open / 11 SP), артефакты → `.gigacode/rules/`, GIGACODE.md/BUG-TRACKER.md — архив, ROADMAP-18-MONTH.md удалён из списка (отсутствует в main), метрики RULE-13 пересчитаны |
 | **v1.5** | 2026-12-11 | Session 82 FINAL — session end: RULE-3 expanded, RULE-13 metrics+checkpoint, RULE-15 diff, 12-binding, «Где живёт информация», session finalization. All 7 Session 81 tasks completed. SESSION-SUMMARY-2612111.md removed.
