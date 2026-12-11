@@ -34,7 +34,7 @@
 | **Tech Debt** | 11 SP Legacy + 29 SP Preventive |
 
 **Последние сессии:**
-- **Session 82** (2026-12-11) — HEAD актуализация (`d46a67d`), инициализация scripts/parse-gigacode-to-csv.ps1, генерация logs/token-consumption.csv
+- **Session 82** (2026-12-11) — HEAD актуализация (`d46a67d`), инициализация scripts/parse-gigacode-to-csv.ps1, генерация logs/token-consumption.csv, RULE-13 Metric Counters Initialization
 - **Session 81** (2026-12-11) — Сессия-цикл: триггеры завершения сессии (RULE-3), индексация, RULE-12 Rule-to-Artifact Binding, финализация (90-retrospective), метрики M1-M10. ⚠️ 6 задач перенесены.
 - **Session 80** (2026-12-09) — RULE-11 (Checkpoint Maintenance), актуализация веток GitVerse, GIGACODE.md → 11 Rules
 - **Session 79** (2026-12-02) — Единый PROJECT-CHECKPOINT.md, удалены дублирующие чекпоинты
