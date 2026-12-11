@@ -13,8 +13,9 @@
 
 | Файл | Содержание |
 |------|-----------|
-| `00-project.md` | Правила проекта, смена модели, границы мобильное↔веб, RULE-13 Metric Counters |
+| `00-project.md` | Правила проекта, RULE-13 Metric Counters, RULE-15 Diff Review |
 | `10-roles.md` | Контракт 13 ролей и зон ответственности (v2.0) |
+| `12-binding.md` | Rule-to-Artifact Binding матрица |
 | `20-scope.md` | Gaps, user stories, приоритеты, критерии "готово" |
 | `30-planning.md` | Порядок планирования (6 шагов) |
 | `40-workflow.md` | Цикл задачи (6 шагов) |
@@ -22,7 +23,7 @@
 | `60-defects.md` | Регистрация и классификация дефектов |
 | `70-techdebt.md` | Бэклог техдолга, оценка |
 | `80-escalation.md` | Матрица эскалаций L1/L2/L3 |
-| `90-retrospective.md` | Ретроспектива спринта, улучшение процессов |
+| `90-retrospective.md` | Ретроспектива спринта, финализация сессии |
 
 ---
 
@@ -55,13 +56,58 @@
 
 ---
 
-## RULE-3: Checkpoint Resolution & Token Capture
+## RULE-3: Checkpoint Resolution, Session Triggers & Token Capture
 
 **Привязка к ролям:** Process-Owner (90) — обновляет PROJECT-CHECKPOINT.md при запросе пользователя. Architect (00) — читает чекпоинт для контекста.
 
 **Правило:** Когда пользователь просит «актуализируй чек-пойнт», «обнови чек-пойнт» или «обратись к последнему чек-пойнту проекта» — AI ДОЛЖЕН работать с единым файлом `PROJECT-CHECKPOINT.md`.
 
-**Порядок действий:**
+### 3.1 Триггеры завершения сессии
+
+**Триггеры, по которым AI ДОЛЖЕН актуализировать чекпоинт:**
+
+| Триггер (фраза пользователя) | Действие | Когда |
+|------------------------------|----------|-------|
+| **«заверши сессию»** | Полный финальный чекпоинт: HEAD, метрики, статус спринта | При запросе |
+| **«заверши работу»** | Полный финальный чекпоинт + бэкап | При запросе |
+| **«актуализируй чекпоинт»** | Обновить раздел ветки + история сессий | При запросе |
+| **«обнови чекпоинт»** | Обновить раздел ветки + история сессий | При запросе |
+| **«обратись к последнему чекпоинту»** | Прочитать и показать текущий чекпоинт | При запросе |
+| **Авто-чекпоинт при закрытии окна** | Автоматический финальный чекпоинт | В конце сессии |
+
+**Порядок действий при завершении сессии:**
+1. Определить ветку: `git branch --show-current`
+2. Прочитать `PROJECT-CHECKPOINT.md`
+3. Найти раздел ветки, обновить информацию о последней сессии, статусе, приоритетах
+4. Добавить сессию в историю изменений
+5. Запустить парсер метрик: `pwsh -File scripts/parse-gigacode-to-csv.ps1`
+6. Запустить расчёт метрик: `pwsh -File scripts/calculate-token-metrics.ps1`
+7. Зафиксировать метрики в чекпоинте
+8. Создать бэкап: `pwsh -File scripts/create-checkpoint-backup.ps1`
+9. Закоммитить: `git add . && git commit -m "chore(checkpoint): Session {N} — финализация"`
+10. Показать пользователю: HEAD, версия чекпоинта, статус
+
+### 3.2 Триггеры индексации
+
+**Триггеры, по которым AI ДОЛЖЕН провести индексацию проекта:**
+
+| Триггер (фраза пользователя) | Действие | Когда |
+|------------------------------|----------|-------|
+| **«актуализируй чекпоинт»** | Индексация: обновить все разделы чекпоинта | При запросе |
+| **«заверши сессию»** | Полная индексация + метрики + бэкап | При запросе |
+| **По поручению пользователя** | Индексация по запросу | При запросе |
+
+**Порядок индексации:**
+1. Прочитать `PROJECT-CHECKPOINT.md`
+2. Проверить актуальность HEAD: `git log -1 --oneline`
+3. Проверить статус спринта: `git log --oneline | grep -i sprint`
+4. Проверить gaps: `grep -c CLOSED 20-scope.md`
+5. Проверить техдолг: `grep -c TD- 70-techdebt.md`
+6. Обновить все разделы чекпоинта
+7. Закоммитить изменения
+
+### 3.3 Порядок работы с чекпоинтом
+
 1. Определить ветку: `git branch --show-current`
 2. Прочитать `PROJECT-CHECKPOINT.md`
 3. Найти раздел ветки, обновить информацию о последней сессии, статусе, приоритетах
@@ -179,6 +225,40 @@
 | **`60-defects.md`** | Текущие баги (B-BUG-XXX) | Закрытые баги |
 
 **Cross-Reference Rule:** Если правило относится к более чем одному файлу — главный источник `.gigacode/rules/`, ссылка из других файлов. НИКОГДА не копировать полный текст.
+
+### Где живёт информация
+
+| Артефакт | Путь | Владелец |
+|----------|------|----------|
+| Правила проекта | `.gigacode/rules/00-project.md` | Process-Owner (90) |
+| Контракты ролей | `.gigacode/rules/10-roles.md` | Planner (30) |
+| Scope / Gaps | `.gigacode/rules/20-scope.md` | Planner (30) |
+| Планирование | `.gigacode/rules/30-planning.md` | Planner (30) |
+| Workflow | `.gigacode/rules/40-workflow.md` | Architect (00) |
+| Тестирование | `.gigacode/rules/50-testing.md` | Tester (50) |
+| Баги | `.gigacode/rules/60-defects.md` | Tester (50) |
+| Техдолг | `.gigacode/rules/70-techdebt.md` | TechDebt-Owner (70) |
+| Эскалации | `.gigacode/rules/80-escalation.md` | Process-Owner (90) |
+| Ретроспектива | `.gigacode/rules/90-retrospective.md` | Process-Owner (90) |
+| Binding | `.gigacode/rules/12-binding.md` | Process-Owner (90) |
+| Чекпоинт | `PROJECT-CHECKPOINT.md` | Process-Owner (90) |
+| Метрики | `TOKEN-METRICS.md` | Process-Owner (90) |
+| Метрики CSV | `logs/token-consumption.csv` | scripts/ |
+| Бэкапы | `backups/{timestamp}-checkpoint/` | scripts/ |
+| Спецификации | `specs/` (future) | Architect (00) |
+| Backend код | `src/backend/` (future) | Implementer (40) |
+| Web код | `src/web/` (future) | Web-Frontend (40) |
+| Mobile код | `src/mobile/` (future) | Implementer (40) |
+| Профили агентов | `docs/agent-profiles/` | Architect (00) |
+| Архив правил | `docs/archive/rules-pre-reorg/` | Process-Owner (90) |
+| GIGACODE.md (архив) | `docs/archive/GIGACODE.md` | Process-Owner (90) |
+| Продуктовые агенты | `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` | Architect (00) |
+| Sprints | `Sprints.md` | Planner (30) |
+| Баг-трекер | `BUG-TRACKER.md` | Tester (50) |
+| Master Plan | `PROJECT-MASTER-PLAN-v1.0.md` | Planner (30) |
+| Roadmap | `ROADMAP-18-MONTH.md` | Planner (30) |
+| Архитектура | `Fazy/1-Design/01-API-Contract.yaml` | Architect (00) |
+| Backend код (факт) | `Multiagentnaya-komanda/` | Implementer (40) |
 
 ---
 
@@ -331,11 +411,33 @@
 
 ---
 
+## RULE-15: Diff Review Before Apply
+
+**Привязка к ролям:** Все роли — при изменении файлов. Reviewer (40) — проверяет diff.
+
+**Правило:** После любых изменений файлов AI-агент ДОЛЖЕН показать diff и ждать команды пользователя «применяй».
+
+**Порядок действий:**
+1. Выполнить все необходимые изменения файлов
+2. Показать пользователю: `git diff --stat` (список изменённых файлов)
+3. Показать ключевые изменения: `git diff` (или `git diff <file>` для больших изменений)
+4. **Ждать команды пользователя:** «применяй», «коммити», или «отмени»
+5. Только после команды — выполнить `git add . && git commit -m "..."`
+
+**Исключения (diff не показывать):**
+- ✅ Создание новых файлов (показать `git status` вместо diff)
+- ✅ Команды пользователя «коммити без diff»
+- ✅ Тривиальные изменения (опечатки, форматирование)
+
+---
+
 ## RULE-13: Metric Counters Initialization on Session Start
 
 **Привязка к ролям:** Process-Owner (90) — инициализирует счетчики. Architect (00) — читает метрики для контекста. Tester (50) — проверяет корректность сбора.
 
-**Правило:** При запуске новой сессии чата GigaCode, по триггеру первого обращения пользователя (первому сообщению), AI-агент ДОЛЖЕН инициализировать запуск счетчиков метрик проекта.
+**Источник:** `TOKEN-METRICS.md` (10 метрик M1-M10), `scripts/parse-gigacode-to-csv.{sh,ps1}`, `scripts/calculate-token-metrics.{sh,ps1}`
+
+**Правило:** При запуске новой сессии чата GigaCode, по триггеру первого обращения пользователя (первому сообщению), AI-агент ДОЛЖЕН инициализировать запуск счетчиков метрик проекта и зафиксировать результат с чекпоинтом.
 
 **Триггер инициализации:**
 - Первое сообщение пользователя в новой сессии (после открытия нового чата/окна)
@@ -349,23 +451,33 @@
 4. Запустить расчёт метрик: `pwsh -File scripts/calculate-token-metrics.ps1`
 5. Зафиксировать результат инициализации в логе сессии
 6. Обновить `TOKEN-METRICS.md` при изменении структуры метрик
+7. **Зафиксировать с чекпоинтом:** добавить строку в `PROJECT-CHECKPOINT.md` в раздел «Последние сессии» с метриками M1-M10 текущей сессии
 
-**Метрики для отслеживания (M1-M10 из TOKEN-METRICS.md):**
-- `M1::TOTAL_LIFETIME_TOKENS` — общее потребление с начала проекта
-- `M2::TOKENS_PER_SESSION` — потребление за одну сессию
-- `M3::TOKENS_PER_STORY_POINT` — токены на один SP
-- `M4::TOKENS_PER_AGENT_ROLE_PER_SP[role]` — токены ролью на SP
-- `M5::AVG_TOKENS_PER_AGENT_PER_SP` — среднее на агента на SP
-- `M6::TOKENS_PER_TASK` — токены на одну задачу
-- `M7::TOKENS_PER_HOUR` — токены проекта в час
-- `M8::TOKENS_PER_DIAGNOSIS_REQUEST` — токены на запрос диагностики
-- `M9::TOKENS_PER_DIAGNOSIS_WITH_KB_CACHE` — токены диагностики с KB
-- `M10::DATA_VOLUME_PER_DIAGNOSIS` — объём данных на диагностику
+**Метрики (M1-M10 из TOKEN-METRICS.md):**
+
+| # | ID | Название | Ед. изм. | Источник данных |
+|---|-----|----------|----------|----------------|
+| 1 | `M1::TOTAL_LIFETIME_TOKENS` | Общее потребление с начала проекта | tokens | `logs/token-consumption.csv` |
+| 2 | `M2::TOKENS_PER_SESSION` | Потребление за одну сессию | tokens/session | `logs/token-consumption.csv` |
+| 3 | `M3::TOKENS_PER_STORY_POINT` | Токены на один SP | tokens/SP | `logs/token-consumption.csv` + `Sprints.md` |
+| 4 | `M4::TOKENS_PER_AGENT_ROLE_PER_SP[role]` | Токены ролью на SP | tokens/role/SP | `logs/token-consumption.csv` |
+| 5 | `M5::AVG_TOKENS_PER_AGENT_PER_SP` | Среднее на агента на SP | tokens/agent/SP | `logs/token-consumption.csv` |
+| 6 | `M6::TOKENS_PER_TASK` | Токены на одну задачу | tokens/task | `logs/token-consumption.csv` |
+| 7 | `M7::TOKENS_PER_HOUR` | Токены проекта в час | tokens/hour | `logs/token-consumption.csv` |
+| 8 | `M8::TOKENS_PER_DIAGNOSIS_REQUEST` | Токены на запрос диагностики | tokens/req | `logs/token-consumption.csv` |
+| 9 | `M9::TOKENS_PER_DIAGNOSIS_WITH_KB_CACHE` | Токены диагностики с KB | tokens/req | `logs/token-consumption.csv` |
+| 10 | `M10::DATA_VOLUME_PER_DIAGNOSIS` | Объём данных на диагностику | bytes/req | `logs/token-consumption.csv` |
+
+**Формат фиксации в чекпоинте:**
+```
+| Session {N} | {date} | M1={val}, M2={val}, M3={val}, ..., M10={val} |
+```
 
 **Запрещено:**
 - ❌ Пропускать инициализацию счетчиков при первом обращении
 - ❌ Игнорировать ошибки парсинга токенов
 - ❌ Работать без актуальных метрик (если CSV не существует — создать пустой и начать сбор)
+- ❌ Фиксировать метрики без привязки к чекпоинту
 
 **Исключения:**
 - ✅ Если метрики уже инициализированы в текущей сессии — повторная инициализация не требуется
