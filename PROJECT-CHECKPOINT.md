@@ -161,6 +161,8 @@
 
 | Версия | Дата | Описание |
 |--------|------|----------|
+| **v1.10** | 2026-12-11 | Session 83 — применён фикс B-BUG-54 (решение PO A+B+C): RULE-3 §3.1 — финализация в строгом порядке «контентные коммиты → коммит чекпоинта (HEAD=anchor) → тег session-{N}-final → push --follow-tags», коммиты после чекпоинта запрещены; RULE-3 §3.2 — правило синхронности (tag/anchor/потомок только через chore|docs), пере-актуализация при синхронности запрещена; Гейт 90.4 (90-retrospective.md) приведён в соответствие; rationale — `docs/why/checkpoint-head-anchor.md`. Статус B-BUG-54: IN REVIEW, VERIFIED на старте Session 84 |
+| **v1.9** | 2026-12-11 | Session 83 — зарегистрирован процессный дефект `B-BUG-54` (60-defects.md): HEAD в чекпоинте отстаёт от фактического на коммит финализации; RCA выполнен (структурная причина: коммит не может содержать собственный SHA; RULE-3 пишет HEAD до коммита); фикс-варианты A/B/C ожидают решения PO (L3-2) |
 | **v1.8** | 2026-12-11 | Session 83 — наблюдения сверки зарегистрированы как задачи в `30-planning.md`: `PLAN-TASK-01` (строка «Итого» 20-scope.md → 14/10, Planner, перед sprint planning), `PLAN-TRIGGER-01` (сверка состава `src/backend` 171 vs 118 — триггер при входе в бэкэнд-трек) |
 | **v1.7** | 2026-12-11 | Session 83 — сверка local ↔ GitVerse: HEAD-ы трек-веток (`specs` `00fb6f6`, `src/backend` `8658f1a`, `src/web` `6e835bf`, `src/mobile` `be0e0b7`, `checkpoint-78-small` `0491f64`); `track/marketing-investor` отсутствует на remote → воссоздана из main (решение PO, L3); созданы локальные отслеживающие ветки; теги release-состояний (RULE-5 L3) |
 | **v1.6** | 2026-12-11 | Session 83 — актуализация: HEAD `3e3759e`, индексация gaps (14/24 CLOSED по факту) и TD (4 open / 11 SP), артефакты → `.gigacode/rules/`, GIGACODE.md/BUG-TRACKER.md — архив, ROADMAP-18-MONTH.md удалён из списка (отсутствует в main), метрики RULE-13 пересчитаны |
@@ -183,16 +185,11 @@
 
 ## 🔄 Процедура обновления
 
-**Когда пользователь просит «актуализируй чек-пойнт», «обнови чек-пойнт» или «обратись к последнему чек-пойнту проекта» — AI ДОЛЖЕН:**
-
-1. **Определить ветку:** `git branch --show-current`
-2. **Обновить раздел ветки** в `PROJECT-CHECKPOINT.md`
-3. **Добавить сессию** в историю изменений
-4. **Обновить Git HEAD** в заголовке
-5. **Захватить токены GigaCode:** `bash scripts/parse-gigacode-to-csv.sh` (до закрытия сессии)
-6. **Расчёт метрик:** `bash scripts/calculate-token-metrics.sh`
-7. **Закоммитить:** `git add PROJECT-CHECKPOINT.md && git commit -m "chore(checkpoint): Session {n} — {description}"`
-8. **Push в GitVerse:** `git push origin main`
+> **Единый источник правил процедуры — `.gigacode/rules/00-project.md` RULE-3 (RULE-7, дублирование текста запрещено):**
+> - триггеры и порядок финализации сессии — §3.1 (контентные коммиты → HEAD=anchor → коммит чекпоинта → тег `session-{N}-final` → `push --follow-tags`);
+> - триггеры и порядок индексации, включая сверку синхронности HEAD — §3.2 (B-BUG-54 fix);
+> - порядок работы с чекпоинтом — §3.3;
+> - сбор метрик — RULE-13 (`scripts/*.ps1`, Windows).
 
 **Важно:**
 - ✅ ВСЕ ветки проекта обновляются в ОДНОМ файле `PROJECT-CHECKPOINT.md`
