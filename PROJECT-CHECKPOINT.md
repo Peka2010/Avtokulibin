@@ -1,7 +1,7 @@
 # PROJECT-CHECKPOINT — АвтоКулибин
 
 **Дата ревизии:** 2026-12-11
-**Дата создания:** 2026-12-02 (Session 79 — единый чекпоинт) | **Обновлено:** 2026-12-11 (Session 81 — сессия-цикл, триггеры, метрики) | **Актуализация:** 2026-12-11 (Session 82 — HEAD update + token CSV) | **Финализация:** 2026-12-11 (Session 82 — session end, all tasks completed)
+**Дата создания:** 2026-12-02 (Session 79 — единый чекпоинт) | **Обновлено:** 2026-12-11 (Session 81 — сессия-цикл, триггеры, метрики) | **Актуализация:** 2026-12-11 (Session 82 — HEAD update + token CSV) | **Финализация:** 2026-12-11 (Session 82 — session end, all tasks completed) | **Актуализация:** 2026-12-11 (Session 83 — индексация, HEAD, сверка артефактов)
 **Проект:** DTSNSSUM — AI-агент «Автоконсультант АвтоКулибин»
 **Архитектура:** v15.2 (SberCloud K8s + iOS + Android + Web API Integrated)
 **План:** v8.0 (Team +2 Option — 3 platforms: iOS, Android, Web)
@@ -12,12 +12,12 @@
 
 | Параметр | Значение |
 |----------|----------|
-| **Всего сессий** | 82 |
-| **Последняя сессия** | Session 82 — Session end: RULE-3 triggers, RULE-13 metrics, RULE-15 diff, 12-binding, session finalization, all Session 81 tasks completed |
-| **Git HEAD** | `2460f60` (Session 82 — FINAL) |
+| **Всего сессий** | 83 |
+| **Последняя сессия** | Session 83 — актуализация чекпоинта: индексация, HEAD `3e3759e`, сверка артефактов правил (`.gigacode/rules/`), пересчёт gaps/TD |
+| **Git HEAD** | `3e3759e` (Session 82 FINAL) |
 | **Remote** | `git@gitverse.ru:Peka2010/Avtokulibin.git` |
-| **Статус** | ✅ Сессия 82 завершена (финализация) |
-| **Метрики** | M1=27505226, M2=13752613, M3=0, M6=13752613, M7=611185.74 |
+| **Статус** | 🔄 Session 83 — чекпоинт актуализирован |
+| **Метрики** | M1=27505226, M2=13752613, M3=0, M6=13752613, M7=611185.74 (пересчёт Session 83, RULE-13) |
 
 ---
 
@@ -27,14 +27,15 @@
 
 | Параметр | Значение |
 |----------|----------|
-| **HEAD** | `2460f60` — Session 82 (FINAL) |
+| **HEAD** | `3e3759e` — Session 82 FINAL (сверено Session 83) |
 | **Дата** | 2026-12-11 |
-| **Коммит** | `2460f60 chore: remove SESSION-SUMMARY-2612111.md — all tasks completed` |
-| **Спринт** | Sprint 21 COMPLETE (25 SP) |
-| **Gaps** | 19/24 CLOSED (79%) |
-| **Tech Debt** | 11 SP Legacy + 29 SP Preventive |
+| **Коммит** | `3e3759e chore(checkpoint): Session 82 FINAL — session end, all tasks completed` |
+| **Спринт** | Sprint 21 COMPLETE (25 SP); Sprint 22 — не открыт |
+| **Gaps** | 14/24 CLOSED (58%), 10 PENDING — сверено по таблице `20-scope.md` (строка «Итого: 17 CLOSED, 7 PENDING» расходится с таблицей — требует правки Planner) |
+| **Tech Debt** | Open: TD-05, TD-08, TD-10, TD-11 = 11 SP → Sprint 22; закрыто 8/13 (TD-01…TD-12) |
 
 **Последние сессии:**
+- **Session 83** (2026-12-11) — Актуализация чекпоинта: HEAD `2460f60` → `3e3759e`, индексация 20-scope.md (факт: 14 CLOSED / 10 PENDING) и 70-techdebt.md (4 open = 11 SP), артефакты сверены с `.gigacode/rules/` (RULE-7), ROADMAP-18-MONTH.md не найден в main — убран из списка, метрики пересчитаны (RULE-13).
 - **Session 82** (2026-12-11) — Session end: RULE-3 expanded (3.1 triggers, 3.2 indexing), RULE-13 merged with metrics task, RULE-15 diff review, 12-binding created, «Где живёт информация» section, session finalization in 90-retrospective.md. ✅ All 7 Session 81 tasks completed.
 - **Session 81** (2026-12-11) — Сессия-цикл: триггеры завершения сессии (RULE-3), индексация, RULE-12 Rule-to-Artifact Binding, финализация (90-retrospective), метрики M1-M10. ⚠️ 6 задач перенесены.
 - **Session 80** (2026-12-09) — RULE-11 (Checkpoint Maintenance), актуализация веток GitVerse, GIGACODE.md → 11 Rules
@@ -63,12 +64,15 @@
 - ⏳ P11: Phase 3 (PROМ MVP) PLANNED
 
 **Ключевые артефакты:**
-- `GIGACODE.md` — 11 Rules (RULE-1…RULE-11)
+- `.gigacode/rules/` — 11 файлов правил (00…90 + 12-binding) — единственный источник правил (RULE-7)
+- `docs/archive/rules-pre-reorg/GIGACODE.md` — архив (RULE-1…RULE-11, коммит `faa7112`)
 - `Sprints.md` — Sprint 0-21, 205 SP
-- `BUG-TRACKER.md` — B-BUG-41…B-BUG-48
-- `GAP-FIX-PLAN-v1.0.md` — 5/24 OPEN
+- `docs/archive/rules-pre-reorg/BUG-TRACKER.md` — B-BUG-01…B-BUG-53 (архив)
+- `.gigacode/rules/20-scope.md` — gaps: 14 CLOSED / 10 PENDING
+- `.gigacode/rules/70-techdebt.md` — TD: 8 закрыто, 4 open (11 SP, Sprint 22)
+- `GAP-FIX-PLAN-v1.0.md` — legacy-артефакт gap-fix
 - `PROJECT-MASTER-PLAN-v1.0.md` — APPROVED
-- `ROADMAP-18-MONTH.md` — APPROVED
+- `TOKEN-METRICS.md` — метрики M1-M10
 
 ---
 
@@ -155,6 +159,7 @@
 
 | Версия | Дата | Описание |
 |--------|------|----------|
+| **v1.6** | 2026-12-11 | Session 83 — актуализация: HEAD `3e3759e`, индексация gaps (14/24 CLOSED по факту) и TD (4 open / 11 SP), артефакты → `.gigacode/rules/`, GIGACODE.md/BUG-TRACKER.md — архив, ROADMAP-18-MONTH.md удалён из списка (отсутствует в main), метрики RULE-13 пересчитаны |
 | **v1.5** | 2026-12-11 | Session 82 FINAL — session end: RULE-3 expanded, RULE-13 metrics+checkpoint, RULE-15 diff, 12-binding, «Где живёт информация», session finalization. All 7 Session 81 tasks completed. SESSION-SUMMARY-2612111.md removed.
 | **v1.4** | 2026-12-11 | Session 82 — HEAD актуализация (`d46a67d`), инициализация parse-gigacode-to-csv, генерация token-consumption.csv
 | **v1.3** | 2026-12-11 | Session 81 — Сессия-цикл: триггеры завершения, индексация, финализация, метрики M1-M10. 6 задач перенесены (см. SESSION-SUMMARY-2612111.md) |
@@ -223,10 +228,20 @@
 
 ---
 
+## 📌 Ключевые решения (Session 83)
+
+1. **HEAD актуализирован** — `2460f60` → `3e3759e` (Session 82 FINAL)
+2. **Gaps пересчитаны по факту** — таблица `20-scope.md`: 14 CLOSED / 10 PENDING (строка «Итого» устарела — к исправлению Planner)
+3. **Артефакты сверены с RULE-7** — правила только в `.gigacode/rules/`; GIGACODE.md, BUG-TRACKER.md — в `docs/archive/rules-pre-reorg/`
+4. **ROADMAP-18-MONTH.md** — отсутствует в main (нет в рабочем дереве и в истории) — убран из ключевых артефактов
+5. **Метрики** — пересчитаны по RULE-13, расхождений с v1.5 нет
+
+---
+
 **Дата составления:** 2026-12-02
-**Дата обновления:** 2026-12-11 (Session 82 — FINAL)
-**Автор:** GigaCode Assistant (Session 79 + Session 80 + Session 81 + Session 82)
-**Статус:** ✅ Сессия 82 завершена (финализация)
-**Следующая сессия:** Session 83
+**Дата обновления:** 2026-12-11 (Session 83 — актуализация)
+**Автор:** GigaCode Assistant (Session 79 + Session 80 + Session 81 + Session 82 + Session 83)
+**Статус:** 🔄 Session 83 — чекпоинт актуализирован
+**Следующая сессия:** Session 84
 **Перенесённые задачи:** ✅ ВСЕ ЗАДАЧИ Session 81 выполнены (7/7)
 **Метрики сессии:** M1=27505226, M2=13752613, M3=0, M6=13752613, M7=611185.74
