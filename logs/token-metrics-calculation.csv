@@ -2,8 +2,8 @@ metric_id,metric_name,value,unit
 M1::TOTAL_LIFETIME_TOKENS,27505226,tokens
 M2::TOKENS_PER_SESSION,13752613,tokens/session
 M3::TOKENS_PER_STORY_POINT,0,tokens/SP
-M4::TOKENS_PER_AGENT_ROLE_PER_SP[CodeChat],0,tokens/role/SP
-M5::AVG_TOKENS_PER_AGENT_PER_SP,27505226,tokens/agent/SP
+M4::TOKENS_PER_AGENT_ROLE_PER_SP[Process-Owner],0,tokens/role/SP
+M5::AVG_TOKENS_PER_AGENT_PER_SP,0,tokens/agent/SP
 M6::TOKENS_PER_TASK,13752613,tokens/task
 M7::TOKENS_PER_HOUR,611185.74,tokens/hour
 M8::TOKENS_PER_DIAGNOSIS_REQUEST,N/A (requires diagnosis-specific logging),tokens/req

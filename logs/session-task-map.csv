@@ -1,3 +1,3 @@
-session_date,giga_session_id,task_ids,sp_total,total_tokens,commits_in_window
-2026-12-02,a0b89dac-1954-4276-8436-38026c446bcc,,0,25881973,3
-2026-12-04,643200f3-07ee-4116-8b86-ea6bda08a335,,0,1623253,0
+session_date,giga_session_id,task_ids,sp_total,total_tokens,commits_in_window,role_split
+2026-12-02,a0b89dac-1954-4276-8436-38026c446bcc,,0,25881973,3,"Process-Owner:3"
+2026-12-04,643200f3-07ee-4116-8b86-ea6bda08a335,,0,1623253,0,""

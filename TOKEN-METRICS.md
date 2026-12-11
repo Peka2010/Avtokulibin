@@ -48,6 +48,32 @@
 
 ---
 
+## 🎭 Атрибуция ролей (M4/M5) — маппинг по scope коммита (решение PO 2026-12-11)
+
+Роль каждого коммита окна сессии определяется по приоритету: **1) scope коммита → таблица scopes; 2) префикс task-ID → таблица prefixes; 3) Unassigned**. Токены сессии делятся между ролями пропорционально числу коммитов роли; задача закреплена за ролью первого упомянувшего её коммита. `M4[role] = токены роли / SP задач роли`; `M5 = среднее ненулевых M4`. Реализация: `scripts/calculate-token-metrics.ps1` (таблицы `$scopeRole`/`$prefixRole`), аудит — колонка `role_split` в `logs/session-task-map.csv`.
+
+**Scopes → роли (`10-roles.md`):**
+
+| Scope коммита | Роль |
+|---------------|------|
+| checkpoint, repo, metrics, retro, process | Process-Owner (90) |
+| rules, specs, api, data-model | Architect (00) |
+| planning, scope, sprint, backlog | Planner (30) |
+| backend, be, src/backend, mobile, ios, android | Implementer (40) |
+| web, ui, frontend, src/web | Web-Frontend (40) |
+| test, tests, qa, defects | Tester (50) |
+| techdebt, debt | TechDebt-Owner (70) |
+| infra, ci, deploy, scripts, config | SRE-Engineer (45) |
+| release | Release-Manager (45) |
+| perf | Performance-Engineer (50) |
+| data, migration, kb | Data-Engineer (45) |
+
+**Префиксы ID → роли:** `FE-` → Web-Frontend · `BE-/IOS-/AND-/G-` → Implementer · `QA-` → Tester · `DEVOPS-` → SRE-Engineer · `DB-/DATA-` → Data-Engineer · `TD-` → TechDebt-Owner · `B-BUG-` → Defect-Owner · `PLAN-` → Planner.
+
+⚠️ Поддержание: при изменении таблиц править синхронно `$scopeRole/$prefixRole` здесь и в скрипте (RULE-7: определение — этот файл, код — реализация).
+
+---
+
 ## 📈 Метрики (10 штук)
 
 | # | ID | Название | Ед. изм. |
