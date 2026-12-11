@@ -24,6 +24,40 @@
         <Execute>
           <option name="pattern" value="cat *" />
         </Execute>
+        <Execute>
+          <option name="pattern" value="git add *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git commit *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git push *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="git rev-parse *" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="mkdir -p &quot;C:/Users/user/Avtokulibin/backups/2026-12-11T-session-2612111-checkpoint&quot;" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="mkdir -p &quot;C:/Users/user/Avtokulibin/docs/why&quot;" />
+        </Execute>
+      </list>
+    </option>
+    <option name="autoApprovedReads">
+      <list>
+        <Read>
+          <option name="pattern" value="/Users/user/Avtokulibin/PROJECT-CHECKPOINT.md" />
+        </Read>
+        <Read>
+          <option name="pattern" value="$PROJECT_DIR$/../.gigacode/*" />
+        </Read>
+        <Read>
+          <option name="pattern" value="/home/user/springbox.ru/projects/chat/docs/reorg-diff/diff-step3/RULE-3.md" />
+        </Read>
+        <Read>
+          <option name="pattern" value="/home/user/springbox.ru/projects/chat/.gigacode/rules/*" />
+        </Read>
       </list>
     </option>
   </component>
