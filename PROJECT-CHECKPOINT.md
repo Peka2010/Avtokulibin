@@ -32,7 +32,7 @@
 | **Коммит** | `81daf2d chore(repo): .gitignore для .idea, транслитерация имени файла (RULE-2/RULE-10)` |
 | **Спринт** | Sprint 21 COMPLETE (25 SP); Sprint 22 — не открыт |
 | **Gaps** | 14/24 CLOSED (58%), 10 PENDING — сверено по таблице `20-scope.md` (строка «Итого: 17 CLOSED, 7 PENDING» расходится с таблицей — задача `PLAN-TASK-01`, Planner) |
-| **Tech Debt** | Open: TD-05, TD-08, TD-10, TD-11, TD-14 = 14 SP → Sprint 22; закрыто 8/14 (TD-01…TD-12) |
+| **Tech Debt** | Open: TD-05, TD-08, TD-10, TD-11, TD-14, TD-15 = 15 SP → Sprint 22; закрыто 8/15 (TD-01…TD-12) |
 
 **Последние сессии:**
 - **Session 83** (2026-12-11) — (1) v1.6: актуализация чекпоинта: HEAD `2460f60` → `3e3759e`, индексация 20-scope.md (факт: 14 CLOSED / 10 PENDING) и 70-techdebt.md (4 open = 11 SP), артефакты сверены с `.gigacode/rules/` (RULE-7), ROADMAP-18-MONTH.md не найден в main — убран из списка, метрики пересчитаны (RULE-13). (2) v1.7: сверка local ↔ GitVerse: HEAD-ы трек-веток актуализированы, `track/marketing-investor` отсутствует на remote → воссоздана из main по решению PO, созданы локальные отслеживающие ветки, проставлены теги release-состояний.
@@ -161,6 +161,7 @@
 
 | Версия | Дата | Описание |
 |--------|------|----------|
+| **v1.14** | 2026-12-11 | Session 83 — «Сравнение с наймом» (₽/час ролей) отложено решением PO → `TD-15` (1 SP, Sprint 22, ожидает данных PO); TD-остаток: 6 open / 15 SP |
 | **v1.13** | 2026-12-11 | Session 83 — ставка GigaCode принята PO: 65 ₽ за 10 000 токенов = 6,5 ₽/1K (`logs/pricing.csv`, default для source=GigaCode); калькулятор считает полный ₽-контур C1/C1a/C1b: **C1 = 178 783,97 ₽** lifetime (C1a GigaCode = 178 783,97; C1b Backend = 0 — строк source=Backend ещё нет) |
 | **v1.12** | 2026-12-11 | Session 83 — финансовый контур метрик (решение PO «поиск в интернете»): `logs/pricing.csv` — единый источник тарифов (RULE-7, дубли в TOKEN-METRICS/TOKEN-LOGS свёрнуты); сведено с developers.sber.ru (юр. тариф, ₽/1K токенов): Lite 0,065/Pro 0,5/Max 0,65 sync, ×0,5 async, embedding 0,014, мин 600 ₽/мес; ⚠️ GigaChat API остановлен 2026-11-30 → цены last-known, обновление на cloud.ru при TD-14; GigaCode — публичного прайса нет (TBD от PO); калькулятор выдаёт C0/C1 (₽) |
 | **v1.11** | 2026-12-11 | Session 83 — устранение дыр метрик (решения PO по очереди): M3/M6 — авто-извлечение task ID из git (`882e767`); M4/M5 — атрибуция ролей по scope коммитов + конвенция тегирования (`8fd591a`); M8-M10 — триггер `PLAN-TRIGGER-02` + `TD-14` (3 SP, Sprint 22). Очередь: финансовый блок (тарифы RUB/token) |

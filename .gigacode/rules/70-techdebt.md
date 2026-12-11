@@ -18,8 +18,9 @@
 | TD-10 | Mock-to-DB migration: pytest.fixture | conftest.py | 2 | 🟡 Частично | 22 |
 | TD-11 | Rate limiting на follow-up endpoint | diagnosis.py | 2 | 🔴 Не закрыт | 22 |
 | TD-14 | Токен-лог GigaChat middleware для M8-M10 (`source=Backend`, kb_cache/context_bytes; триггер PLAN-TRIGGER-02) | src/backend (трек) | 3 | 🔴 Не начат | 22 |
+| TD-15 | ₽/час ролей для «сравнения с наймом» — внести в `logs/pricing.csv` (role,*,hire_rate); отложено решением PO 2026-12-11, цифры бизнес-допущение — вносит только PO | logs/pricing.csv | 1 | 🔴 Ожидает данных PO | 22 |
 
-> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8/14).
+> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8/15).
 
 ## Гейт: раз-в-спринт остаток
 
