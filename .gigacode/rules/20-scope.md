@@ -1,0 +1,75 @@
+# 20 — Scope: gaps, user stories, приоритеты, критерии готово
+
+**Дата создания:** 2026-12-11 (Session 2612111)
+**Источник:** `GAP-FIX-PLAN-v1.0.md` (24 gaps), `Fazy/0-Analiz/02-User-Stories-Backlog.md` (User Stories). Спринтовый бэклог перенесён в `30-planning.md` (коммитится, ведёт Planner).
+
+---
+
+## Gaps (разрывы аудита)
+
+| ID | Разрыв | Severity | SP | Статус |
+|----|--------|----------|:--:|:------:|
+| G-01 | State machine: spec 4 vs DB 7 states | 🔴 CRITICAL | 3 | ✅ CLOSED |
+| G-02 | Cart API: frontend 4 endpoints без бэкенда | 🔴 CRITICAL | 5 | ✅ CLOSED |
+| G-03 | `is_primary` missing from migration | 🔴 CRITICAL | 5 | ✅ CLOSED |
+| G-05 | Techcard review modal (S-52) missing | �� CRITICAL | 5 | ✅ CLOSED |
+| G-06 | DOCX download button (S-53) not wired | 🔴 CRITICAL | 3 | ✅ CLOSED |
+| G-07 | `service_prices` table missing | 🔴 CRITICAL | 5 | ✅ CLOSED |
+| G-08 | OAuth (Google/Apple) missing | 🔴 CRITICAL | 5 | ✅ CLOSED |
+| G-09 | Diagnosis follow-up/regenerate missing | 🔴 CRITICAL | 5 | ✅ CLOSED |
+| G-10 | Support button [⚙️] on 2/22 screens | 🔴 CRITICAL | 5 | ✅ CLOSED |
+| G-11 | Notification system not implemented | 🟡 HIGH | 8 | ⏳ PENDING |
+| G-12 | Offline mode no backend support | 🟡 HIGH | 8 | ⏳ PENDING |
+| G-13 | Analytics endpoints missing | 🟡 HIGH | 5 | ✅ CLOSED |
+| G-14 | No backend tests for 4 routers | 🟡 HIGH | 8 | ⏳ PENDING |
+| G-15 | Collection PATCH/restore missing | 🟡 HIGH | 3 | ✅ CLOSED |
+| G-16 | Car set-primary not in spec | 🟡 HIGH | 2 | ✅ CLOSED |
+| G-17 | RTM not linked to spec files | 🟡 HIGH | 2 | ✅ CLOSED |
+| G-18 | KB Entry no approval workflow | 🟡 HIGH | 5 | ✅ CLOSED |
+| G-19 | Part field names differ | 🟢 MEDIUM P1 | 2 | ⏳ PENDING |
+| G-20 | Collection spec `auto_name` missing | 🟢 MEDIUM P1 | 2 | ⏳ PENDING |
+| G-21 | Payment method enum differs | 🟢 MEDIUM P1 | 2 | ⏳ PENDING |
+| G-22 | Techcard status: spec 2 vs migration 7 | 🟢 MEDIUM P2 | 2 | ⏳ PENDING |
+| G-23 | Navigation: spec bottom tabs vs code sidebar | 🟢 MEDIUM P0 | 5 | ⏳ PENDING |
+| G-24 | Symptom chips static vs dynamic (B-BUG-47) | 🟢 MEDIUM P0 | 5 | ⏳ PENDING |
+| G-25 | JWT decoding duplicated across routers | 🟢 MEDIUM P2 | 3 | ⏳ PENDING |
+
+**Итого:** 24 gaps (17 CLOSED, 7 PENDING, 108 SP total).
+
+## User Stories (выборка EP-01)
+
+| ID | Epic | Story | Sprint | Priority | Est |
+|----|------|-------|--------|----------|:---:|
+| US-01-01 | EP-01 | Текстовая диагностика | 3 | P0 | 5 sp |
+| US-01-02 | EP-01 | Вероятности причин | 3 | P0 | 3 sp |
+| US-01-03 | EP-01 | Уточняющие вопросы | 3 | P1 | 5 sp |
+
+> **Полный бэклок User Stories:** `Fazy/0-Analiz/02-User-Stories-Backlog.md`
+
+## Приоритеты
+
+| Приоритет | Критерий | Пример |
+|-----------|----------|--------|
+| **P0** | Блокирует MVP, падение системы, потеря данных | B-BUG-47 (экран 3.2 не соответствует spec) |
+| **P1** | Блокирует UX, основная функциональность неработает | B-BUG-41 (missing engine field) |
+| **P2** | Ограничение UX, можно работать с workaround | B-BUG-14 (event listeners accumulate) |
+| **P3** | Cosmetic, minor UX improvements | B-BUG-17 (no image/avatar placeholder) |
+
+## Критерии "готово" (Definition of Done)
+
+1. ✅ Код реализован по API-контракту (00-project.md)
+2. ✅ Unit-тесты ≥ 80% coverage (50-testing.md)
+3. ✅ Integration tests pass (мобильное↔веб↔бэкенд)
+4. ✅ Code review approved (DEVELOPMENT-PROTOCOL.md §1.1)
+5. ✅ Quality Gate grade ≥ `good` (07-Quality-Gate-Definition.md)
+6. ✅ Обновлён 60-defects.md (баги закрыты)
+7. ✅ Обновлён 70-techdebt.md (если были TD)
+
+## Правило изменения скоупа
+
+> **Скоуп меняет только владелец продукта (Human PO) через 80-escalation.md.** Ни Planner, ни Architect, ни Implementer не меняют скоуп без эскалации и утверждения Human PO. Изменение скоупа → обновление 20-scope.md + запись в 80-escalation.md.
+
+---
+
+**Владелец:** Product Owner (Human PO)
+**Связанные файлы:** `00-project.md`, `30-planning.md`, `60-defects.md`, `80-escalation.md`
