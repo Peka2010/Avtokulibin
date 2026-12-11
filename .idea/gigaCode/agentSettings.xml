@@ -54,6 +54,9 @@
         <Execute>
           <option name="pattern" value="Copy-Item -Path &quot;PROJECT-CHECKPOINT.md&quot; -Destination &quot;backups\2026-12-11T-session-81-checkpoint\PROJECT-CHECKPOINT.md&quot; -Force" />
         </Execute>
+        <Execute>
+          <option name="pattern" value="Copy-Item -Path &quot;PROJECT-CHECKPOINT.md&quot; -Destination &quot;backups\2026-12-11T-session-81-final-checkpoint\PROJECT-CHECKPOINT.md&quot; -Force" />
+        </Execute>
       </list>
     </option>
     <option name="autoApprovedReads">
