@@ -69,8 +69,8 @@
 
 5. **Индексация — anchor HEAD**
    - Определить anchor: `git log -1 --oneline` (tip после шага 4)
-   - Обновить `PROJECT-CHECKPOINT.md`: HEAD = anchor (последний контентный коммит), сессия, статус, метрики
-   - Добавить сессию в историю изменений
+   - Обновить `PROJECT-CHECKPOINT.md`: HEAD = anchor (последний контентный коммит), сессия, статус, метрики; буллит сессии ≤2 строк в окне 5 сессий
+   - Строку истории добавить в `docs/archive/checkpoint-history.md`; подробности — в `docs/sessions/session-{N}.md`
 
 6. **Финальный коммит чекпоинта + тег-якорь**
    - `git add PROJECT-CHECKPOINT.md && git commit -m "chore(checkpoint): Session {N} — финализация"`

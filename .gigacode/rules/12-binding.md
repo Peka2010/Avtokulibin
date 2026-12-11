@@ -23,7 +23,7 @@
 |---------|----------|----------------------|------|
 | RULE-1 | Branch scope | `.gigacode/rules/`, `src/`, `backups/` | Architect (чтение), Implementer (запись) |
 | RULE-2 | Filename convention | Все файлы проекта | Все роли |
-| RULE-3 | PROJECT-CHECKPOINT.md | Корень проекта | Process-Owner (90) |
+| RULE-3 | PROJECT-CHECKPOINT.md, checkpoint-history | Корень проекта; `docs/archive/checkpoint-history.md`, `docs/sessions/` | Process-Owner (90) |
 | RULE-4 | Screen specs, UI prototypes | `specs/screens/` | Designer (10) |
 | RULE-5 | Protected files | `src/web/`, `src/backend/`, `specs/` | Implementer (40), Reviewer (40) |
 | RULE-5.2 | 60-defects.md | Корень проекта | Tester (50) |
@@ -32,7 +32,7 @@
 | RULE-8 | Sprint capacity | `30-planning.md`, `70-techdebt.md` | Planner (30), TechDebt-Owner (70) |
 | RULE-9 | Archive search | `backups/`, `.git/` | Все роли |
 | RULE-10 | Naming convention | Все файлы проекта | Все роли |
-| RULE-11 | PROJECT-CHECKPOINT.md | Корень проекта | Process-Owner (90) |
+| RULE-11 | PROJECT-CHECKPOINT.md (состояние+окно v2.0) | Корень проекта; архив истории `docs/archive/checkpoint-history.md` | Process-Owner (90) |
 | RULE-12 | (этот файл) | `.gigacode/rules/` | Process-Owner (90) |
 | RULE-13 | TOKEN-METRICS.md, logs/ | `scripts/`, `logs/` | Process-Owner (90) |
 | RULE-14 | Agent contracts | `docs/agent-profiles/`, `10-roles.md` | Process-Owner (90), Architect (00) |
