@@ -225,7 +225,32 @@ $m8 = "N/A (requires diagnosis-specific logging)"
 $m9 = "N/A (requires KB cache logging)"
 $m10 = "N/A (requires data volume logging)"
 
-# ---------- 5. Запись результатов ----------
+# ---------- 5. Финансовый контур (₽) — logs/pricing.csv ----------
+$pricingFile = Join-Path $OutputDir "pricing.csv"
+$defaultPrice = $null
+$defaultModel = ""
+if (Test-Path $pricingFile) {
+    $pricing = Import-Csv -Path $pricingFile
+    $d = $pricing | Where-Object { $_.note -like "default=1*" } | Select-Object -First 1
+    if ($d -and $d.price_rub_per_1k_tokens -ne "TBD") {
+        $defaultPrice = [double]$d.price_rub_per_1k_tokens
+        $defaultModel = "$($d.model) ($($d.mode))"
+    }
+}
+# GigaChat тариф единый за токен (prompt/completion не различаются).
+$costBackend = 0.0
+$costGigaCodeSkipped = 0.0
+foreach ($row in $data) {
+    if ($row.source -eq "Backend" -and $null -ne $defaultPrice) {
+        $costBackend += ([long]$row.total_tokens / 1000.0) * $defaultPrice
+    } elseif ($row.source -eq "GigaCode") {
+        $costGigaCodeSkipped += [long]$row.total_tokens
+    }
+}
+$c1 = [math]::Round($costBackend, 2)
+$c1note = "Backend-only; GigaCode TBD ($costGigaCodeSkipped tokens)"
+
+# ---------- 6. Запись результатов ----------
 "metric_id,metric_name,value,unit" | Set-Content -Path $OutputFile -Encoding UTF8
 "M1::TOTAL_LIFETIME_TOKENS,$m1,tokens" | Add-Content -Path $OutputFile -Encoding UTF8
 "M2::TOKENS_PER_SESSION,$m2,tokens/session" | Add-Content -Path $OutputFile -Encoding UTF8
@@ -239,8 +264,10 @@ foreach ($role in ($m4.Keys | Sort-Object)) {
 "M8::TOKENS_PER_DIAGNOSIS_REQUEST,$m8,tokens/req" | Add-Content -Path $OutputFile -Encoding UTF8
 "M9::TOKENS_PER_DIAGNOSIS_WITH_KB_CACHE,$m9,tokens/req" | Add-Content -Path $OutputFile -Encoding UTF8
 "M10::DATA_VOLUME_PER_DIAGNOSIS,$m10,bytes/req" | Add-Content -Path $OutputFile -Encoding UTF8
+"C1::LIFETIME_COST_RUB_BACKEND,$c1,₽ ($c1note)" | Add-Content -Path $OutputFile -Encoding UTF8
+"C0::MODEL_PRICE_USED,$defaultPrice,₽/1K tokens ($defaultModel, см. logs/pricing.csv)" | Add-Content -Path $OutputFile -Encoding UTF8
 
-# ---------- 6. Отчёт ----------
+# ---------- 7. Отчёт ----------
 $taggedSessions = @($mapRows | Where-Object { (($_ -split ",")[2] -ne "" ) }).Count
 Write-Host "Metrics calculated: $OutputFile"
 Write-Host "  M1 (Total): $m1 tokens"
@@ -252,3 +279,4 @@ Write-Host "  M5 (avg by role): $m5 tokens/agent/SP"
 Write-Host "  M6 (Per task): $m6 tokens (unique tasks: $($uniqueTasks.Count))"
 Write-Host "  M7 (Per hour): $m7 tokens"
 Write-Host "Audit map: $MapFile  [ID→SP: $($spMap.Count), coverage: $taggedSessions/$sessionCount sessions]"
+Write-Host "  C1 (₽, Backend-часть): $c1  [$c1note]"

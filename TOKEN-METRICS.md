@@ -91,30 +91,38 @@
 
 ---
 
-## 💰 Финансовый расчёт (TODO)
+## 💰 Финансовый расчёт
 
-### Себестоимость токенов
+> **Единый источник тарифов (RULE-7): `logs/pricing.csv`** — туда вносятся/обновляются цены; калькулятор читает его и добавляет строки `C0/C1` в `logs/token-metrics-calculation.csv`. Дублирующая таблица в `TOKEN-LOGS.md` свёрнута в ссылку 2026-12-11.
 
-| Источник | Input (RUB/token) | Output (RUB/token) | Кэш (RUB/token) |
-|----------|------------------:|-------------------:|----------------:|
-| GigaChat | TBD | TBD | TBD |
-| GigaCode | TBD | TBD | TBD |
+**Сведено из официальной документации (developers.sber.ru, юр. тариф, вкл. НДС, ₽ за 1000 токенов; дата получения 2026-12-11):**
 
-### Расчёт себестоимости задачи
+| Модель | Синхронно | Асинхронно |
+|--------|----------:|-----------:|
+| GigaChat-2-Lite | 0,065 | 0,0325 |
+| GigaChat-2-Pro (default для диагностики) | 0,5 | 0,25 |
+| GigaChat-2-Max | 0,65 | 0,325 |
+| /embedding (RAG/KB) | 0,014 | — |
+| /ai-check | 0,5 ₽/запрос | — |
+
+**Минимальный платёж:** 600 ₽/мес (вкл. НДС).
+
+⚠️ **Критично:** GigaChat API остановлен **2026-11-30** («после этой даты запросы к GigaChat API обрабатываться не будут»); модели, каталог и актуальные цены — на **cloud.ru**. Зафиксировано как last-known; обновление — при реализации `TD-14`/`PLAN-TRIGGER-02` (сверка с каталогом cloud.ru и договором).
+
+### Себестоимость задачи
 
 ```
-cost(task) = Σ(prompt_tokens × price_input + completion_tokens × price_output)
-            over all rows where task_id = 'FE-47-01'
+cost(task) = Σ(tokens / 1000 × price_rub_per_1k) — строки, привязанные к задаче
+             через logs/session-task-map.csv
 ```
+
+Автоматизация per-task — после закрытия `TD-14` и появления строк `source=Backend`.
 
 ### Сравнение с наймом
 
-| Роль | Стоимость/час (RUB) | Токенов/час | Эквивалент |
-|------|-------------------:|------------:|-----------:|
-| Frontend Dev | TBD | TBD | TBD RUB/task |
-| Backend Dev | TBD | TBD | TBD RUB/task |
-| Architect | TBD | TBD | TBD RUB/task |
-| QA | TBD | TBD | TBD RUB/task |
+**GigaCode (IDE):** публичного прайс-листа нет (gigacode.ru / workspace.sber.ru / ai.sber.ru проверены 2026-12-11) → `TBD` в `pricing.csv`, вносится PO из условий договора; токены GigaCode в ₽-расчёт не входят (в выводе C1 — пометка skipped).
+
+**₽/час ролей:** строки `role,*,hire_rate` в `pricing.csv` = `TBD` — бизнес-допущение PO, из открытых тарифов не выводится.
 
 ---
 

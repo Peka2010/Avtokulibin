@@ -1,0 +1,15 @@
+source,model,mode,kind,price_rub_per_1k_tokens,vat,source_url,retrieved_at,note
+GigaChat,GigaChat-2-Lite,sync,generation,0.065,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,юр. тариф; API остановлен 2026-11-30; актуально через cloud.ru
+GigaChat,GigaChat-2-Pro,sync,generation,0.5,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,default=1 (продуктовая диагностика); API остановлен 2026-11-30
+GigaChat,GigaChat-2-Max,sync,generation,0.65,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,API остановлен 2026-11-30
+GigaChat,GigaChat-2-Lite,async,generation,0.0325,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,асинхронный режим дешевле вдвое
+GigaChat,GigaChat-2-Pro,async,generation,0.25,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,
+GigaChat,GigaChat-2-Max,async,generation,0.325,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,
+GigaChat,GigaChat-embedding,sync,embedding,0.014,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,/embedding (RAG/KB векторизация)
+GigaChat,GigaChat-ai-check,sync,check,0.5,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,/ai-check за запрос
+GigaChat,min-month,,payment,600,incl,https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs,2026-12-11,₽/месяц минимальный платеж (не за токен)
+GigaCode,TBD,TBD,generation,TBD,TBD,нет публичного прайс-листа (gigacode.ru/workspace.sber.ru проверены 2026-12-11),2026-12-11,внутренняя лицензия Сбера; цифры — от PO/договора
+role,frontend,day,hire_rate,TBD,,рыночные/внутренние допущения — решает PO,,₽/час сравнение с наймом
+role,backend,day,hire_rate,TBD,,рыночные/внутренние допущения — решает PO,,₽/час сравнение с наймом
+role,architect,day,hire_rate,TBD,,рыночные/внутренние допущения — решает PO,,₽/час сравнение с наймом
+role,qa,day,hire_rate,TBD,,рыночные/внутренние допущения — решает PO,,₽/час сравнение с наймом

@@ -26,32 +26,9 @@
 
 ---
 
-## 💰 Целевой расчёт (TODO)
+## 💰 Целевой расчёт
 
-### Себестоимость токенов (GigaChat API)
-
-| Токен | Стоимость (RUB) | Источник |
-|-------|----------------:|----------|
-| Input (prompt) | TBD | GigaChat API pricing |
-| Output (completion) | TBD | GigaChat API pricing |
-| Кэш | TBD | GigaChat API pricing |
-
-### Себестоимость GigaCode (IDE)
-
-| Токен | Стоимость (RUB) | Источник |
-|-------|----------------:|----------|
-| Input | TBD | GigaCode API pricing |
-| Output | TBD | GigaCode API pricing |
-| Кэш | TBD | GigaCode API pricing |
-
-### Сравнение с наймом
-
-| Роль | Стоимость/час (RUB) | Токенов/час | Стоимость/токен (эквивалент) |
-|------|-------------------:|------------:|----------------------------:|
-| Frontend Dev | TBD | TBD | TBD |
-| Backend Dev | TBD | TBD | TBD |
-| Architect | TBD | TBD | TBD |
-| QA | TBD | TBD | TBD |
+> **Единый источник тарифов — `logs/pricing.csv`** (RULE-7, схлопнуто 2026-12-11; значения и источники — в `TOKEN-METRICS.md` §Финансовый расчёт). Себестоимость считается `scripts/calculate-token-metrics.ps1` в строки C0/C1 файла `logs/token-metrics-calculation.csv`.
 
 ---
 

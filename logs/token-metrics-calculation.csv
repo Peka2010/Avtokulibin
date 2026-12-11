@@ -9,3 +9,5 @@ M7::TOKENS_PER_HOUR,611185.74,tokens/hour
 M8::TOKENS_PER_DIAGNOSIS_REQUEST,N/A (requires diagnosis-specific logging),tokens/req
 M9::TOKENS_PER_DIAGNOSIS_WITH_KB_CACHE,N/A (requires KB cache logging),tokens/req
 M10::DATA_VOLUME_PER_DIAGNOSIS,N/A (requires data volume logging),bytes/req
+C1::LIFETIME_COST_RUB_BACKEND,0,₽ (Backend-only; GigaCode TBD (27505226 tokens))
+C0::MODEL_PRICE_USED,0.5,₽/1K tokens (GigaChat-2-Pro (sync), см. logs/pricing.csv)
