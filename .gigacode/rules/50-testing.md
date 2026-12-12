@@ -7,7 +7,7 @@
 
 ## Порог качества
 
-- **Минимальное покрытие:** ≥ 80% (Backend: pytest-cov, iOS: Xcode Coverage, Android: JaCoCo).
+- **Минимальное покрытие:** ≥ 80% (Backend: pytest-cov; Mobile RN (iOS+Android): **Jest + @testing-library/react-native** (coverage-istanbul), порог прежний — ADR-014; Xcode Coverage/JaCoCo — легаси нативного стека, не применяются).
 - **Tester меряет и пишет результат:** после каждого шага 4 (Тестирование) tester запускает coverage-отчёт, фиксирует результат в `BUG-TRACKER.md` (для fail) и в коммите указывает coverage %.
 - **CI не принимает коммит reviewer ниже порога:** если coverage < 80% — CI gate FAIL, reviewer не мержит.
 
@@ -18,9 +18,9 @@
 - Бизнес-логика из 60-defects.md (root cause analysis, acceptance criteria) → тест-кейсы.
 
 ### Интеграционные тесты на стыках
-- **Мобильное ↔ Веб ↔ Бэкенд:** каждый API-контракт (из 00-project.md) → интеграционный тест для iOS, Android и Web.
-- Конгруэнтные изменения (DEVELOPMENT-PROTOCOL.md §1.4.1) → тест на обеих мобильных платформах.
-- Cross-platform bug testing (§1.4.2) → баг на iOS проверяется на Android и наоборот.
+- **Мобильное ↔ Веб ↔ Бэкенд:** каждый API-контракт (из 00-project.md) → интеграционный тест для RN-клиента (сборки iOS/Android) и Web.
+- Конгруэнтные изменения (DEVELOPMENT-PROTOCOL.md §1.4.1, ред. ADR-014) → единая RN-реализация прогоняется на обеих платформах (эмулятор/устройство); E2E — **Maestro** (опция Detox), требует stage-среды (G-32).
+- Cross-platform bug testing (§1.4.2) → баг, найденный в RN на iOS, проверяется на Android и наоборот (платформенные оверрайды).
 
 ## Что tester НЕ пишет
 
@@ -31,4 +31,4 @@
 ---
 
 **Владелец:** QA Agent (Tester)
-**Связанные файлы:** `00-project.md`, `40-workflow.md`, `60-defects.md`, DEVELOPMENT-PROTOCOL.md (§7)
+**Связанные файлы:** `00-project.md`, `40-workflow.md`, `60-defects.md`, DEVELOPMENT-PROTOCOL.md (§7), `ADR-INDEX.md` (ADR-014), `docs/why/react-native-mobile-stack.md`

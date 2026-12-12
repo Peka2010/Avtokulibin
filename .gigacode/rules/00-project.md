@@ -206,6 +206,8 @@
 3. `ios/spec.md` — iOS-спецификация
 4. `android/spec.md` — Android-спецификация
 
+> **Редакция ADR-014 (2026-12-12):** структура инвариантна (4 файла), смысл платформенных файлов меняется: экран в `spec.md` описывается в единой RN-реализации; `ios/spec.md` / `android/spec.md` — **платформенные оверрайды RN-клиента** (safe area, жесты, keyboard, push APNs/FCM, биометрия, deep link, мин. версии ОС, EAS-настройки), а не отдельные нативные реализации. Rationale: `docs/why/spec-platform-files-rn.md`.
+
 **Запрещено:** Создавать новые спецификации вне `specs/`. Существующие в `Fazy/1-Design/` — deprecated.
 
 **Spec Lifecycle:** draft → review → approved → implemented → deprecated.
@@ -216,8 +218,8 @@
 | Architect | `api/*`, `data-model/*` | — |
 | Designer | `screens/{feature}/spec.md` | `api/*` |
 | Frontend Web | `screens/{feature}/web/spec.md` | `screens/{feature}/*` |
-| Frontend iOS | `screens/{feature}/ios/spec.md` | `screens/{feature}/*` |
-| Frontend Android | `screens/{feature}/android/spec.md` | `screens/{feature}/*` |
+| RN-Frontend (iOS-оверрайд) | `screens/{feature}/ios/spec.md` | `screens/{feature}/*` |
+| RN-Frontend (Android-оверрайд) | `screens/{feature}/android/spec.md` | `screens/{feature}/*` |
 | Backend | `api/*` | `api/*`, `data-model/*` |
 | QA | Все | Все |
 
@@ -510,23 +512,24 @@
 
 ## Границы и стыковки мобильное ↔ веб
 
-### Границы
+### Границы (редакция ADR-014, 2026-12-12)
 | Платформа | Стек | Репозиторий |
 |-----------|------|-------------|
 | **Web SPA** | Vanilla JS + HTML5 + CSS3 | `src/web/` |
-| **iOS** | Swift 5.9+, SwiftUI, Combine | `src/mobile/ios/` |
-| **Android** | Kotlin 1.9+, Jetpack Compose | `src/mobile/android/` |
+| **Mobile (iOS + Android)** | React Native 0.7x + TypeScript, Expo SDK (Managed), EAS Build/Submit | `src/mobile-rn/` |
 | **Backend** | Python 3.12+, FastAPI, SQLAlchemy | `src/backend/` |
 
-### Конгруэнтные изменения (DEVELOPMENT-PROTOCOL.md §1.4.1)
-> **Правило:** Любое изменение в коде и бизнес-логике, введённое для одной мобильной платформы, должно влечь конгруэнтное изменение для другой мобильной платформы. Изменение API-контракта бэкенда → обновление обоих мобильных клиентов.
+> Нативные стеки (Swift/SwiftUI, Kotlin/Compose) — **архив**: трек-ветка `src/mobile` (tag `mobile-native-final`), reference-only, не модифицируется.
 
-### Cross-platform bug testing (DEVELOPMENT-PROTOCOL.md §1.4.2)
-> **Правило:** Ошибка, обнаруженная на iOS, должна влечь целенаправленное тестирование на Android, и наоборот. Найден баг в API-контракте → проверить оба клиента.
+### Конгруэнтные изменения (DEVELOPMENT-PROTOCOL.md §1.4.1, редакция ADR-014)
+> **Правило:** Единая RN-кодовая база — конгруэнтность между мобильными платформами обеспечивается одной реализацией автоматически. Изменение API-контракта бэкенда → обновление клиентов (RN + Web SPA) в той же волне. Платформенные различия реализуются через оверрайды `ios/`/`android/` в спеках и платформенные ветки в коде (Platform.select) с фиксацией в PR.
 
-### Исключения конгруэнтности
-- Платформо-специфичные возможности (Push Notifications, Biometrics, Deep Link URI format)
-- Ошибки платформенного фреймворка, не имеющие аналога
+### Cross-platform bug testing (DEVELOPMENT-PROTOCOL.md §1.4.2 — сохранено в силе)
+> **Правило:** Ошибка, обнаруженная в RN на iOS, влечёт целенаправленное тестирование на Android, и наоборот (платформенные оверрайды и отличия рантаймов). Найден баг в API-контракте → проверить оба клиента (RN + Web).
+
+### Платформо-специфичные исключения (живут в оверрайдах)
+- Платформо-специфичные возможности (Push Notifications, Biometrics, Deep Link URI format) — секции `ios/`/`android/` спецификаций и платформенные ветки RN
+- Ошибки платформенного фреймворка (RN/Expo), не имеющие аналога на другой ОС
 - Фичи, явно спроектированные как платформо-специфичные (обоснование в PR)
 
 ---
