@@ -53,7 +53,9 @@ Write-Host ("GET /api/v4/user без токена -> HTTP " + $resp.StatusCode +
 if ($Step -eq "3") { exit 0 }
 
 # --- 4. Токен валиден (ручной ввод, значение не попадает в лог/историю) ---
-Section 4 "Проверка нового токена (интерактив)"
+if ($Step -notin @("all", "4")) {
+    Section 4 "Проверка токена — ПРОПУЩЕН (запустите: pwsh -File scripts/diag-mcp-gitverse.ps1 -Step 4)"
+} else {
 Write-Host "Вставьте НОВЫЙ personal access token (вводится локально, не в чат):"
 $tok = (Read-Host "Token").Trim()
 if (-not $tok) { Write-Host "SKIP: пусто" -ForegroundColor Yellow; exit 0 }
@@ -69,6 +71,7 @@ foreach ($api in @("https://gitverse.ru/api/v4/user", "https://gitverse.ru/api/v
 }
 Write-Host "Если 401 на обоих: токен отозван/неверен или нужен заголовок 'PRIVATE-TOKEN:' — попробуйте: "
 Write-Host "  Invoke-RestMethod https://gitverse.ru/api/v4/user -Headers @{'PRIVATE-TOKEN'='<токен>'}"
+}
 if ($Step -eq "4") { exit 0 }
 
 # --- 5. Credential Manager: старая учётка git:https://gitverse.ru ---
