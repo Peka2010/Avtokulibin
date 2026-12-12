@@ -3,6 +3,10 @@
 # Секреты не выводятся: печатаются только имена полей/статусы.
 param([string]$Step = "all")
 
+# Read-Host работает только на терминале. Агент запускает pwsh с -NonInteractive и перенаправленным
+# stdin -> интерактивные шаги 4 и 8 пропускаются, а не блокируют выполнение до таймаута.
+$canPrompt = -not [Console]::IsInputRedirected
+
 function Section($n, $t) { Write-Host ("`n=== Шаг $n : $t ===") -ForegroundColor Cyan }
 $cfgPath = Join-Path $env:USERPROFILE ".gigacode\settings.json"
 
@@ -57,8 +61,9 @@ Write-Host "NOTE: REST gitverse.ru/api/* для проб НЕ использов
 if ($Step -eq "3") { exit 0 }
 
 # --- 4. Токен валиден (ручной ввод, значение не попадает в лог/историю) ---
-if ($Step -notin @("all", "4")) {
+if (($Step -notin @("all", "4")) -or -not $canPrompt) {
     Section 4 "Проверка токена — ПРОПУЩЕН (запустите: pwsh -File scripts/diag-mcp-gitverse.ps1 -Step 4)"
+    if (-not $canPrompt) { Write-Host "stdin не терминал: ручной ввод токена невозможен — шаг 4 выполняется только в интерактивной консоли." -ForegroundColor Yellow }
 } else {
 Write-Host "Токен MCP = токен Публичного API GitVerse (docs/ai/mcp: 'использует тот же токен авторизации')."
 Write-Host "Вставьте НОВЫЙ personal access token (вводится локально, не в чат):"
@@ -103,6 +108,8 @@ if ($Step -eq "5") { exit 0 }
 # --- 6. Git-доступ к репозиторию (SSH) ---
 Section 6 "Git: remote и ls-remote"
 $repo = "C:\Users\user\Avtokulibin"
+$env:GIT_TERMINAL_PROMPT = '0'
+$env:GIT_SSH_COMMAND = 'ssh -o BatchMode=yes -o ConnectTimeout=10'
 git -C $repo remote -v
 git -C $repo ls-remote --heads origin 2>&1 | Select-Object -First 3 | ForEach-Object { Write-Host $_ }
 if ($Step -eq "6") { exit 0 }
@@ -117,8 +124,9 @@ if (Test-Path $ps) {
 } else { Write-Host "FAIL: каталог не найден" -ForegroundColor Red }
 
 # --- 8. Ручной хендшейк по docs/ai/mcp: initialize -> notifications/initialized -> tools/list -> tools/call ---
-if ($Step -notin @("all", "8")) {
+if (($Step -notin @("all", "8")) -or -not $canPrompt) {
     Section 8 "Хендшейк MCP — ПРОПУЩЕН (запустите: pwsh -File scripts/diag-mcp-gitverse.ps1 -Step 8)"
+    if (-not $canPrompt) { Write-Host "stdin не терминал: ручной ввод токена невозможен — шаг 8 выполняется только в интерактивной консоли." -ForegroundColor Yellow }
 } else {
 Section 8 "Хендшейк MCP (по https://gitverse.ru/docs/ai/mcp/)"
 $tok8 = (Read-Host "Token").Trim()
@@ -178,6 +186,6 @@ Write-Host "Диагностика хендшейка завершена. 401 = 
 
 Write-Host "`nИтог: если шаги 1-3, 7-8 зелёные, а инструмента нет в чате — клиентский флаг, а не конфиг и не токен."
 Write-Host "Проверить IDE-конфиг (именно он определяет регистрацию инструментов):"
-Write-Host "  Get-Content \"$env:APPDATA\GIGAIDE\GIGAIDE-2026.1\options\gigacode.mcp.xml\" | Select-String 'enabled|name'"
+Write-Host ("  Get-Content " + (Join-Path $env:APPDATA 'GIGAIDE\GIGAIDE-2026.1\options\gigacode.mcp.xml') + " | Select-String 'enabled|name'")
 Write-Host "значение enabled=false сохраняется CliMcpSyncService при импорте из settings.json (userEditing=false) -> включать toggle'ом в UI GigaCode."
 Write-Host "Затем: новая сессия чата и вызов get_my_user_info."
