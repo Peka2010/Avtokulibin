@@ -15,7 +15,7 @@
 - Реализация экранов RN-приложения по shared-спекам (`screens/{feature}/spec.md`) и платформенным оверрайдам (`ios/`, `android/`)
 - Единая кодовая база `src/mobile-rn/` (трек-ветка, Expo Managed workflow)
 - REST + SSE-клиент поверх `fetch` по ADR-013 (chunk types, heartbeat, backoff)
-- Платфо��менные оверрайды: safe area, жесты, keyboard, push (APNs/FCM), биометрия (expo-local-authentication), deep link (expo-linking), токены (expo-secure-store)
+- Платформенные оверрайды: safe area, жесты, keyboard, push (APNs/FCM), биометрия (expo-local-authentication), deep link (expo-linking), токены (expo-secure-store)
 - Тесты: Jest + @testing-library/react-native (coverage ≥ 80%), Maestro E2E
 - Подготовка артефактов для EAS Build/Submit (совместно с Release-Manager)
 
