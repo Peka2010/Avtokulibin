@@ -39,7 +39,7 @@
 
 ---
 
-### Phase 1 → Phase 2 (Architect + Security + Designer → Backend + DB + iOS + Android)
+### Phase 1 → Phase 2 (Architect + Security + Designer → Backend + DB + RN-Frontend)
 
 | #   | Agent | Критерий | Pass |
 |-----|-------|----------|------|
@@ -73,12 +73,12 @@
 | QG-2.5 | DB | CREATE TABLE statements exist | ✓ |
 | QG-2.6 | DB | Migrations reversible (up/down) | ✓ |
 | QG-2.7 | DB | pgvector extension configured | ✓ |
-| QG-2.8 | iOS | SwiftUI View exists for all MVP screens | ✓ |
-| QG-2.9 | iOS | Network layer (URLSession) implemented | ✓ |
-| QG-2.10 | iOS | Unit tests exist | ✓ |
-| QG-2.11 | Android | @Composable exists for all MVP screens | ✓ |
-| QG-2.12 | Android | Retrofit networking implemented | ✓ |
-| QG-2.13 | Android | Unit tests exist | ✓ |
+| QG-2.8 | Mobile RN | RN-экраны (expo-router) существуют для всех MVP-экранов | ✓ |
+| QG-2.9 | Mobile RN | api-client + SSE-парсер поверх fetch реализованы (ADR-013) | ✓ |
+| QG-2.10 | Mobile RN (iOS) | Jest + @testing-library/react-native существуют, coverage ≥ 80% | ✓ |
+| QG-2.11 | Mobile RN | Платформенные оверрайды ios/ реализованы (Platform.select) | ✓ |
+| QG-2.12 | Mobile RN | Retry/backoff и обработка ошибок сети реализованы | ✓ |
+| QG-2.13 | Mobile RN (Android) | Jest-тесты существуют; EAS dev-сборка устанавливается | ✓ |
 | QG-2.14 | DevOps | Helm charts exist (deployment, service, ingress) | ✓ |
 | QG-2.15 | DevOps | CI/CD pipeline exists and green | ✓ |
 | QG-2.16 | DevOps | Monitoring (Prometheus) configured | ✓ |
@@ -143,6 +143,8 @@
 | FG-6 | db_quality ∈ {excellent, good} | ✓ |
 | FG-7 | ios_quality ∈ {excellent, good} | ✓ |
 | FG-8 | android_quality ∈ {excellent, good} | ✓ |
+
+> **Ред. v16.0 (ADR-014):** ios_quality / android_quality = качество сборки единого RN-приложения на соответствующей платформе (EAS-сборки), не отдельных нативных клиентов. Имена полей сохранены для совместимости скоринга.
 | FG-9 | devops_quality ∈ {excellent, good} | ✓ |
 | FG-10 | ai_quality ∈ {excellent, good} | ✓ |
 | FG-11 | bustester_quality ∈ {excellent, good} | ✓ |

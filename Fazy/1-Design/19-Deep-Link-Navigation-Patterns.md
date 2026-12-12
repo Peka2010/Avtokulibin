@@ -2,6 +2,8 @@
 
 **Sprint 2.2-19** — iOS + Android deep link implementation
 
+> **Ред. v16.0 (ADR-014):** URI-схемы не меняются; реализация — **expo-linking / Linking API** в едином RN-клиенте `src/mobile-rn` (Sprint 24, G-26/G-28). AASA (iOS) / assetlinks.json (Android) — на стороне домена, без изменений. Секции ниже описывают архивный нативный трек `src/mobile` (reference-only) и остаются валидными как контракт URL/маршрутов.
+
 ---
 
 ## URL Schemes

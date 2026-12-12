@@ -69,8 +69,7 @@
 ### Implementation ready
 
 Все артефакты включают **код-сниппеты** для:
-- ✅ iOS (SwiftUI) — цвета, отступы, типографика
-- ✅ Android (Jetpack Compose) — цвета, отступы, типографика
+- ✅ Mobile RN (Expo) — цвета, отступы, типографика (единая база iOS+Android, ADR-014)
 - ✅ CSS variables — для reference/web
 
 ---

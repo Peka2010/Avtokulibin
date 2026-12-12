@@ -1,8 +1,9 @@
 # System Architecture — АвтоКулибин (DTSNSSUM)
 
 **Дата:** 2026-09-29
-**Версия:** 2.2 (v15.0)  # Web platform (3rd client), CDN static delivery, Web ingress routing, SPA deployment (Sprint 9-10)
+**Версия:** 3.0 (v16.0)  # Mobile client layer: единый RN+Expo клиент (ADR-014); EAS Build/Submit
 **Owner:** Architect Agent (Phase 1.5)
+**Изменения v16.0:** Мобильный трек: iOS Swift/SwiftUI + Android Kotlin/Compose → единая RN-кодовая база (`src/mobile-rn`, Expo Managed, EAS). Ветка `src/mobile` — архив (тег `mobile-native-final`). API-контракт и SSE (ADR-013) не изменены. Основание: ADR-014, L3-6; детали — `07-Architecture-Change-Log-v16.0.md`.
 **Изменения v15.0:** Добавлена Web-платформа как 3-й клиентский канал (iOS/Android/Web). CDN для статических ассетов. SPA deployment через Ingress. CORS, SameSite cookies, Web CSRF protection. Web-specific ingress routing (static vs API). Sprint 9 (Demo) → Sprint 10 (Production).
 
 ---
@@ -58,8 +59,8 @@
 ```mermaid
 graph TB
     subgraph External["Внешние системы"]
-        User1[👤 iOS User]
-        User2[👤 Android User]
+        User1[👤 Mobile User RN — iOS]
+        User2[👤 Mobile User RN — Android]
         User3[👤 Web User / Browser]
         GigaChat[GigaChat API<br/>Sber AI]
         SMSService[SMS Gateway]
@@ -131,6 +132,7 @@ graph TB
 |-----------|------|------|------|
 | **Ingress** | nginx / traefik | HTTPS termination, routing, static file routing | 443 |
 | **Backend API** | FastAPI (Python 3.12) | REST API, business logic | 8000 |
+| **Mobile App (v16.0)** | React Native 0.7x + TS, Expo Managed | Единый клиент iOS+Android, `src/mobile-rn`; сборки EAS | — (клиент) |
 | **Web App** | Vanilla HTML/CSS/JS | SPA web client, 12 screens, static files | 80 (nginx) |
 | **Report Designer** | Python DOCX lib | DOCX generation | 8001 |
 | **PostgreSQL** | PG 15 + pgvector | Primary datastore | 5432 |
@@ -154,7 +156,7 @@ graph TB
 | **Tech Stack** | Vanilla HTML5, CSS3, ES6+ JavaScript (no framework for Sprint 9) |
 | **Architecture** | Single Page Application (SPA) with client-side routing |
 | **Screens** | 12 interactive screens (`index.html`) + 2 standalone (`screens/*.html`) |
-| **Design Tokens** | 1:1 mapping from iOS/Android design system (`css/design-tokens.css`) |
+| **Design Tokens** | 1:1 mapping from mobile design system 12-Design-Tokens.md (`css/design-tokens.css`) |
 | **API Client** | `fetch()` + JWT Bearer tokens (Sprint 9: mock mode, Sprint 10: live API) |
 | **SSE** | EventSource API for diagnosis streaming (Sprint 10) |
 | **Responsive** | Mobile-first, supports 320px–1920px breakpoints |
@@ -339,15 +341,17 @@ nginx.ingress.kubernetes.io/configuration-snippet: |
 
 ### 1.3.8 Web vs Mobile Platform Parity
 
-| Aspect | iOS | Android | Web |
-|--------|-----|---------|-----|
-| **Auth** | SMS → JWT token | SMS → JWT token | SMS → JWT token |
-| **Design** | SwiftUI + tokens | Compose + tokens | HTML/CSS + tokens (1:1) |
-| **Navigation** | NavigationStack | Compose navigation | Client-side `history.pushState` |
-| **SSE** | `URLSession` + `URLStream` | OkHttp streaming | `EventSource` API |
-| **Storage** | Keychain (tokens) | SharedPreferences (tokens) | `localStorage` / `httpOnly` cookie |
-| **Offline** | Core Data | Room DB | Service Worker + IndexedDB (Sprint 10+) |
-| **Deep links** | `autokulibin://` scheme | `autokulibin://` scheme | URL routes (`/diagnosis/result`) |
+> **v16.0 (ADR-014):** iOS и Android — сборки единого RN-приложения; колонка Mobile покрывает обе платформы, платформенные различия — Platform.select/оверрайды.
+
+| Aspect | Mobile (RN + Expo) | Web |
+|--------|--------------------|-----|
+| **Auth** | SMS → JWT token | SMS → JWT token |
+| **Design** | RN StyleSheet/theme + tokens (12-Design-Tokens.md) | HTML/CSS + tokens (1:1) |
+| **Navigation** | expo-router | Client-side `history.pushState` |
+| **SSE** | `fetch` + потоковый парсер (ADR-013) | `EventSource` API |
+| **Storage** | expo-secure-store (токены) | `localStorage` / `httpOnly` cookie |
+| **Offline** | AsyncStorage/MMKV (бэкенд-поддержка — G-12, PENDING) | Service Worker + IndexedDB (Sprint 10+) |
+| **Deep links** | `autokulibin://` + expo-linking (Universal Links / App Links) | URL routes (`/diagnosis/result`) |
 
 ---
 

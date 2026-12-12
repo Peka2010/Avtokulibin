@@ -46,8 +46,8 @@
 | 2.6 | Elevation/shadow (5 tokens) | ✅ PASS | `12-Design-Tokens.md` §5 |
 | 2.7 | Dimensions (15 tokens) | ✅ PASS | `12-Design-Tokens.md` §6 |
 | 2.8 | Animation (4 tokens) | ✅ PASS | `12-Design-Tokens.md` §7 |
-| 2.9 | iOS implementation (SwiftUI) | ✅ PASS | `12-Design-Tokens.md` §8 |
-| 2.10 | Android implementation (Compose) | ✅ PASS | `12-Design-Tokens.md` §9 |
+| 2.9 | iOS implementation (native reference — архивный трек; RN: theme/StyleSheet, ADR-014) | ✅ PASS | `12-Design-Tokens.md` §8 |
+| 2.10 | Android implementation (native reference — архивный трек; RN: theme/StyleSheet, ADR-014) | ✅ PASS | `12-Design-Tokens.md` §9 |
 | 2.11 | CSS variables (reference) | ✅ PASS | `12-Design-Tokens.md` §10 |
 
 **Result:** 11/11 ✅

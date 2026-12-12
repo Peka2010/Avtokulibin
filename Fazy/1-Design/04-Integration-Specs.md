@@ -966,20 +966,20 @@ spec:
 
 ---
 
-## 7.8 Offline Cache Strategy (CF-07, v14)
+## 7.8 Offline Cache Strategy (CF-07, v14; ред. v16.0 ADR-014)
 
-> **Gap identified:** No offline cache strategy defined. Both iOS and Android clients cannot function without network.
+> **Gap identified:** No offline cache strategy defined. Mobile (RN) клиент не может функционировать без сети; бэкенд-поддержка оффлайна — G-12 (PENDING).
 
 ### 7.8.1 Offline Data Tiers
 
-| Entity | Cache | Invalidation | Storage | Sync |
-|--------|-------|-------------|---------|------|
-| Cars | ✅ Full | On change | Core Data (iOS) / Room DB (Android) | Last-write-wins |
-| Diagnosis List | ✅ Read-only | 24h TTL | Core Data / Room DB | Last-write-wins |
-| Diagnosis Detail | ✅ Read-only | 24h TTL | Core Data / Room DB | Last-write-wins |
-| Collections | ✅ Read-only | 1h TTL | Core Data / Room DB | Last-write-wins |
-| TechCard History | ✅ Read-only | 24h TTL | Core Data / Room DB | Last-write-wins |
-| Auth Tokens | ❌ Never | On logout | Keychain (iOS) / EncryptedSharedPreferences (Android) | N/A |
+| Entity | Cache | Invalidation | Storage (Mobile RN, ADR-014) | Sync |
+|--------|-------|-------------|------------------------------|------|
+| Cars | ✅ Full | On change | AsyncStorage / MMKV (RN) | Last-write-wins |
+| Diagnosis List | ✅ Read-only | 24h TTL | AsyncStorage / MMKV | Last-write-wins |
+| Diagnosis Detail | ✅ Read-only | 24h TTL | AsyncStorage / MMKV | Last-write-wins |
+| Collections | ✅ Read-only | 1h TTL | AsyncStorage / MMKV | Last-write-wins |
+| TechCard History | ✅ Read-only | 24h TTL | AsyncStorage / MMKV | Last-write-wins |
+| Auth Tokens | ❌ Never в AsyncStorage | On logout | expo-secure-store (токены) | N/A |
 | Diagnosis Requests | ❌ Never | N/A | Retry queue | WorkManager (Android) / OperationQueue (iOS) |
 | Payment Data | ❌ Never | N/A | N/A | N/A |
 

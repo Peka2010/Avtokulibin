@@ -2,7 +2,7 @@
 
 **Дата:** 2026-09-29
 **Версия:** 1.0.0
-**Платформы:** iOS (SwiftUI) + Android (Jetpack Compose)
+**Платформы:** React Native + Expo (единая кодовая база iOS+Android, ADR-014); ниже — эталонные нативные примеры архивного трека `src/mobile` (reference-only)
 **Статус:** ✅ Completed
 
 ---
@@ -29,7 +29,7 @@
 | Animation | Scale to 0.97 on press (150ms) |
 
 ```swift
-// SwiftUI
+// iOS native reference (архивный трек, reference-only)
 struct AKPrimaryButton: View {
     let title: String
     let isLoading: Bool
@@ -59,7 +59,7 @@ struct AKPrimaryButton: View {
 ```
 
 ```kotlin
-// Jetpack Compose
+// Android native reference (архивный трек, reference-only)
 @Composable
 fun AkPrimaryButton(
     text: String,

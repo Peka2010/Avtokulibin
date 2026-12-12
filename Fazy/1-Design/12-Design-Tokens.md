@@ -2,7 +2,7 @@
 
 **Дата:** 2026-09-29
 **Версия:** 1.0.0
-**Платформы:** iOS (SwiftUI) + Android (Jetpack Compose)
+**Платформы:** React Native + Expo (единая кодовая база iOS+Android, ADR-014); применение в RN — StyleSheet/theme (§8.1)
 **Статус:** ✅ Completed
 
 ---
@@ -188,7 +188,9 @@ Android:
 
 ---
 
-## 8. iOS Implementation (SwiftUI)
+## 8. iOS reference implementation (архивный нативный трек `src/mobile`, reference-only)
+
+> **ADR-014:** в RN токены применяются через StyleSheet/theme (единый источник для iOS/Android-сборок): константы токенов → `theme.ts`, использование — `StyleSheet.create({ ... })`; платформенные отличия — Platform.select + оверрайды спеков. Примеры ниже — исторический эталон значений.
 
 ```swift
 // MARK: - Colors
@@ -265,7 +267,7 @@ enum AKTypography {
 
 ---
 
-## 9. Android Implementation (Jetpack Compose)
+## 9. Android reference implementation (архивный нативный трек `src/mobile`, reference-only)
 
 ```kotlin
 // MARK: - Colors

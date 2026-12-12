@@ -2,7 +2,7 @@
 
 **Дата:** 2026-09-29
 **Версия:** 1.0.0
-**Платформы:** iOS (SwiftUI) + Android (Jetpack Compose)
+**Платформы:** React Native + Expo (единая кодовая база iOS+Android, ADR-014); RN-реализация состояний — shared-спеки экранов + оверрайды
 **Статус:** ✅ Completed
 
 ---
