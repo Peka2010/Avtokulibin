@@ -116,3 +116,9 @@
 | Тема 1 → Тема 2 | MVP released, ≥ 1000 DAU, NPS ≥ 30 | PM + PO |
 | Тема 2 → Post-MVP | ≥ 10K DAU, revenue positive, KB ≥ 2000 cases | PM + PO |
 | Каждый Sprint → Следующий | Quality Gate фазы пройден, Blockers = 0 | PM |
+
+---
+
+## Инфраструктурная зависимость темы 1 (ADR-015, 2026-12-12)
+
+Параллельно MVP-треку: аренда cloud.ru (dev/stage/prod) + Expo EAS + аккаунты сторов — статья ресурсной модели (06-Resource-Allocation) и фаза P10 Procurement; трек спринтов 23–25 (30-planning v1.9, G-30…G-34). Без закрытия гейта 0.8 (L3-9) stage/prod-контур в дорожной карте не активизируется.

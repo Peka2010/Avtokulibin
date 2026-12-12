@@ -105,3 +105,16 @@
 | Mock ≈ Real (quality OK) | Production deploy с mock |
 | Mock ≠ Real, но можно итерировать | Итерация промптов (1-2 спринта) |
 | GigaChat навсегда недоступен | Mock в prod (с уведомлением пользователей) |
+
+---
+
+## Арендуемые ресурсы как статья ресурсной модели (ADR-015, 2026-12-12)
+
+| Ресурс | Роль-владелец | Спринты | Тип затрат | Статус |
+|--------|---------------|---------|-----------|--------|
+| cloud.ru dev/stage/prod (PG+pgvector, Redis, S3, LLM) | SRE-Engineer (45) | 23–25 | OPEX, аренда | ⏳ гейт 0.8 (L3-9) |
+| Expo EAS Build/Submit | Release-Manager (45) | 24+ | OPEX, подписка | ⏳ |
+| Apple Developer (USD 99/год) / Google Play (USD 25 разово) | Release-Manager (45) | 24 | OPEX | ⏳ |
+| GitVerse CI (repo + runners) | SRE (45) | текущие | уже используется | ✅ |
+
+Реестр и стыки: `infrastructure/ENVIRONMENTS.md` / `INTEGRATIONS.md`. Сроки и бюджет — фаза P10 Procurement; превышение — L3 (бюджет/сроки).
