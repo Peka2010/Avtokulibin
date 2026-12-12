@@ -33,8 +33,17 @@
 | G-23 | Navigation: spec bottom tabs vs code sidebar | 🟢 MEDIUM P0 | 5 | ⏳ PENDING |
 | G-24 | Symptom chips static vs dynamic (B-BUG-47) | 🟢 MEDIUM P0 | 5 | ⏳ PENDING |
 | G-25 | JWT decoding duplicated across routers | 🟢 MEDIUM P2 | 3 | ⏳ PENDING |
+| G-26 | RN scaffold в `src/mobile-rn` (Expo init, EAS project, auth+nav skeleton) | 🟡 HIGH | 5 | ⏳ PENDING (Sprint 24) |
+| G-27 | RN api-client + SSE-клиент (ADR-013) | 🟡 HIGH | 5 | ⏳ PENDING (Sprint 24) |
+| G-28 | Перенос экранов auth/garage/diagnosis на RN | 🟡 HIGH | 8 | ⏳ PENDING (Sprint 24) |
+| G-29 | EAS Build/Submit конвейер + store-listing под RN | 🟢 MEDIUM | 3 | ⏳ PENDING (Sprint 24) |
+| G-30 | Dev-среда cloud.ru (PG16+pgvector, Redis, S3) — разблокирует TD-14/интегри | 🟡 HIGH | 8 | ⏳ PENDING (Sprint 23) |
+| G-31 | EAS organization + build profiles + аккаунты сторов (блокирует G-26) | 🟡 HIGH | 3 | ⏳ PENDING (Sprint 24) |
+| G-32 | Stage-среда: деплой из CI, анонимизированные данные, контур e2e | 🟡 HIGH | 5 | ⏳ PENDING (Sprint 24–25) |
+| G-33 | Prod-среда: HA, TLS, мониторинг, бэкапы/DR | 🟡 HIGH | 8 | ⏳ PENDING (Sprint 25+) |
+| G-34 | Интеграция разнородных ресурсов: реестр секретов/доступов, маршрутизация | 🟡 HIGH | 3 | ⏳ PENDING (Sprint 23–24) |
 
-**Итого:** 24 gaps (17 CLOSED, 7 PENDING, 108 SP total).
+**Итого:** 33 gaps (14 CLOSED, 19 PENDING, 151 SP total). Основание строк: ADR-014/ADR-015 (L3-6…L3-9); трек — `30-planning.md` §Sprint 23–25. *Строка «Итого» пересчитана по факту таблицы 2026-12-12 (PLAN-TASK-01 фактически закрыт; закрытие фиксируется на финализации сессии в 90-retrospective).*
 
 ## User Stories (выборка EP-01)
 
