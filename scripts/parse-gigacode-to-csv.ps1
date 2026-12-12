@@ -28,7 +28,27 @@ New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
 
 $sessions = @()
 Get-Content $InputFile | ForEach-Object {
-    $sessions += $_ | ConvertFrom-Json
+    if ($_.Trim()) { $sessions += $_ | ConvertFrom-Json }
+}
+
+# Deduplicate: one record per sessionId — the latest timestamp (cumulative counters)
+$lineCount0 = $sessions.Count
+$latest = @{}
+foreach ($s in $sessions) {
+    $sid = $s.sessionId
+    if (-not $latest.ContainsKey($sid) -or $s.timestamp -gt $latest[$sid].timestamp) { $latest[$sid] = $s }
+}
+$sessions = @($latest.Values | Sort-Object timestamp)
+if ($sessions.Count -lt $lineCount0) { Write-Host "Dedup: $($lineCount0) records -> $($sessions.Count) unique sessions" }
+
+# Freeze detection: source older than 3 days -> warning (B-BUG-55)
+if ($sessions.Count -gt 0) {
+    $newestMs = ($sessions | Measure-Object -Property timestamp -Maximum).Maximum
+    $newest = [DateTimeOffset]::FromUnixTimeMilliseconds($newestMs).UtcDateTime
+    $staleDays = ((Get-Date).ToUniversalTime() - $newest).TotalDays
+    if ($staleDays -gt 3) {
+        Write-Warning "SOURCE FROZEN: newest usage record is $([math]::Round($staleDays,1)) days old ($($newest.ToString('yyyy-MM-dd'))). Token logging is NOT active (client switched storage / settings broken) — see docs/why/metrics-pipeline-2026-12.md (B-BUG-55)."
+    }
 }
 
 $lineCount = 0

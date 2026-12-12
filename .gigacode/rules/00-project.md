@@ -473,10 +473,11 @@
 1. Проверить наличие `scripts/parse-gigacode-to-csv.ps1` (или `.sh` для bash)
 2. Проверить наличие `scripts/calculate-token-metrics.ps1` (или `.sh` для bash)
 3. Запустить парсер токенов: `pwsh -File scripts/parse-gigacode-to-csv.ps1`
-4. Запустить расчёт метрик: `pwsh -File scripts/calculate-token-metrics.ps1`
-5. Зафиксировать результат инициализации в логе сессии
-6. Обновить `TOKEN-METRICS.md` при изменении структуры метрик
-7. **Зафиксировать с чекпоинтом:** добавить строку в `PROJECT-CHECKPOINT.md` в раздел «Последние сессии» с метриками M1-M10 текущей сессии
+4. **Контроль живости источника (B-BUG-55):** если парсер выдал `SOURCE FROZEN` — метрики за период считаются **N/A (data loss)**, не предыдущими значениями; зарегистрировать/апдейтить дефект, проверить `~/.gigacode/usage_record.jsonl` и источник клиента (CLI vs GIGAIDE — см. `docs/why/metrics-pipeline-2026-12.md`)
+5. Запустить расчёт метрик: `pwsh -File scripts/calculate-token-metrics.ps1` (привязка SP: commit-ID или `logs/session-task-registry.csv`)
+6. Зафиксировать результат инициализации в логе сессии
+7. Обновить `TOKEN-METRICS.md` при изменении структуры метрик
+8. **Зафиксировать с чекпоинтом:** добавить строку в `PROJECT-CHECKPOINT.md` в раздел «Последние сессии» с метриками M1-M10 текущей сессии
 
 **Метрики (M1-M10 из TOKEN-METRICS.md):**
 

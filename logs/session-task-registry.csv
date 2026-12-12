@@ -1,0 +1,3 @@
+session_date,task_ids,note
+2026-12-11,B-BUG-54,S83 — фикс A+B+C применён (RULE-3 §3.1/§3.2, гейт 90.4, why/checkpoint-head-anchor.md); SP=2 из 60-defects.md
+2026-12-12,B-BUG-55,S85 — диагностика заморозки метрик (этот фикс); SP=3 из 60-defects.md

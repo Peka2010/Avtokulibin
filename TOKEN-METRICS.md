@@ -46,6 +46,12 @@
 
 **Метрика покрытия** (контроль Process-Owner): доля сессий с хотя бы одним найденным ID — `Session→task coverage` в выводе калькулятора; целевое значение 100% с Sprint 22.
 
+**Второй источник привязки — реестр (B-BUG-55, 2026-12-12):** `logs/session-task-registry.csv` (`session_date,task_ids,note`) — заполняется Process-Owner на финализации, когда ID задачи не попали в сообщения коммитов (документ-сессии, planning-волны без рабочих коммитов задач). Роль — по префиксу ID; SP — из тех же реестров.
+
+## ⚠️ Инцидент заморозки источника (2026-12-04 → 2026-12-12, B-BUG-55)
+
+M1/M2/C1 не менялись три сессии: `usage_record.jsonl` пишется **только CLI** GigaCode; с 04.12 работа велась в **GIGAIDE** (токены потребления не логирует), плюс `~/.gigacode/settings.json` был повреждён 04.12. Токены S80–S85 невосстановимы — для периода значения считаются **N/A (data loss)**, не «старыми». Парсер теперь выдаёт `SOURCE FROZEN` при возрасте записей >3 суток. Rationale/фиксы: `docs/why/metrics-pipeline-2026-12.md`.
+
 ---
 
 ## 🎭 Атрибуция ролей (M4/M5) — маппинг по scope коммита (решение PO 2026-12-11)
@@ -143,9 +149,10 @@ echo "GIGACHAT_LOG_TOKENS=true" >> src/backend/.env
 
 ```bash
 # Парсить usage_record.jsonl в CSV
+# ⚠️ usage_record пишется ТОЛЬКО CLI-версией; GIGAIDE-сессии в нём отсутствуют (B-BUG-55)
 bash scripts/parse-gigacode-to-csv.sh
 
-# IDE сама пишет в ~/.gigacode/usage_record.jsonl
+# GIGAIDE НЕ пишет usage_record — источник только CLI (~/.gigacode/usage_record.jsonl)
 # Скрипт преобразует в logs/token-consumption.csv
 ```
 

@@ -132,6 +132,22 @@ function Get-CommitRole([string]$msg) {
 }
 
 # ---------- 3. Проход по сессиям ----------
+# Реестр сессия→задачи (B-BUG-55): второй источник привязки, когда ID нет в сообщениях коммитов
+$registry = @{}
+$regFile = Join-Path $OutputDir "session-task-registry.csv"
+if (Test-Path $regFile) {
+    foreach ($rr in (Import-Csv -Path $regFile)) {
+        $d = ($rr.session_date -as [string]).Substring(0, 10)
+        foreach ($tid in ($rr.task_ids -split ";")) {
+            $t = $tid.Trim()
+            if ($t -and $t -match $taskRegex) {
+                if (-not $registry.ContainsKey($d)) { $registry[$d] = @() }
+                $registry[$d] += $t
+            }
+        }
+    }
+}
+
 $allTasks = New-Object System.Collections.Generic.HashSet[string]
 $taskSP = @{}
 $roleTokens = @{}
@@ -168,6 +184,22 @@ foreach ($row in $data) {
         foreach ($role in $roleCount.Keys) {
             if (-not $roleTokens.ContainsKey($role)) { $roleTokens[$role] = 0 }
             $roleTokens[$role] += [math]::Round($tokens * $roleCount[$role] / $commits.Count, 2)
+        }
+    }
+
+    # Registry: add task IDs for this date (role by prefix mapping, SP into roleTaskSP)
+    if ($registry.ContainsKey($day)) {
+        foreach ($rid in $registry[$day]) {
+            if ($ids -notcontains $rid) { $ids += $rid }
+            if (-not $taskSP.ContainsKey($rid)) {
+                $p = ($rid -split "-")[0]; if ($p -eq "B") { $p = "B-BUG" }
+                $rRole = if ($prefixRole.ContainsKey($p)) { $prefixRole[$p] } else { "Unassigned" }
+                $taskSP[$rid] = $rRole
+                if ($spMap.ContainsKey($rid)) {
+                    if (-not $roleTaskSP.ContainsKey($rRole)) { $roleTaskSP[$rRole] = 0 }
+                    $roleTaskSP[$rRole] += $spMap[$rid]
+                }
+            }
         }
     }
 

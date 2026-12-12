@@ -76,5 +76,35 @@
 
 ---
 
+### B-BUG-55 — Метрики M1/M2/C1 заморожены с 2026-12-04: источник usage_record.jsonl не пополняется
+
+| Поле | Значение |
+|------|----------|
+| ID | B-BUG-55 |
+| Severity | 🟡 P1 High (метрики RULE-13 не считаются 3+ сессии; S80–S85 токены потеряны безвозвратно) |
+| Компонент | Метрики: `scripts/parse-gigacode-to-csv.ps1` ← `~/.gigacode/usage_record.jsonl` |
+| Зависимые задачи | RULE-13; `logs/session-task-registry.csv` (новый) |
+| Статус | RESOLVED (в ожидании VERIFIED: строка появится при первом закрытом окне CLI-сессии) |
+| Owner | Process-Owner (90) |
+| Спринт | 22 |
+| Дата обнаружения | 2026-12-12 (замечание Human PO) |
+
+**Симптом:** M1=27 505 226 / C1=178 783,97 ₽ не меняются S83→S85; CSV — 2 строки от 2026-12-02/04.
+
+**Root Cause:** (1) `usage_record.jsonl` пишется только **CLI-версией** GigaCode; с 04.12 работа ведётся в клиенте **GIGAIDE** (`%LOCALAPPDATA%\GIGAIDE\...\agent-chats\*.json`), который токены потребления не логирует вообще (проверено: chats, ai-change-events, telemetry — consumption-полей нет). (2) 04.12 15:50 `~/.gigacode/settings.json` был испорчен некорректной записью (`echo >>` → невалидный JSON), рядом — `settings.json.corrupted`; у CLI-пути это дополнительный кандидат на останов логирования. (3) Ложная гипотеза S84/S85 «строки появятся по закрытии окон» не проверена — закрепление непроверенной гипотезы в чекпоинте.
+
+**Fix Plan (применён 2026-12-12, решение PO «весь план 1–5»):**
+1. `~/.gigacode/settings.json` восстановлен (валидный JSON; бэкап `.bak-20261212`).
+2. Парсер: дедупликация по `sessionId` (max timestamp) + WARNING «SOURCE FROZEN» при возрасте записи >3 дней.
+3. Калькулятор: второй источник привязки `logs/session-task-registry.csv` (дата→task IDs) — SP без зависимости от сообщений коммитов.
+4. Конвенция (40-workflow): ID задачи (G-, TD-, B-BUG-) в header коммита рабочей волны.
+5. Rationale: `docs/why/metrics-pipeline-2026-12.md` (Гейт 90.2).
+
+**Потери:** токены сессий 04.12–12.12 (S80–S85) невосстановимы; M3/M4/M6 за период — N/A честно, не 0.
+
+**SP Estimate:** 3 SP.
+
+---
+
 **Владелец:** QA Agent (Defect-Owner)
 **Связанные файлы:** `00-project.md`, `10-roles.md`, `40-workflow.md`, `50-testing.md`, `80-escalation.md`
