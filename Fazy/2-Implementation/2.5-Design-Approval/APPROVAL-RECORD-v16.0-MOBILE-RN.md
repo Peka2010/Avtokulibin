@@ -8,11 +8,11 @@
 
 ---
 
-## ⏳ Решение Human PO
+## ✅ Решение Human PO
 
-> _«ARCHITECTURE v16.0 MOBILE: APPROVED / REJECTED»_
+> **"ARCHITECTURE v16.0 MOBILE: APPROVED"**
 >
-> Дата: ______ · Гейт 0.7 плана Session 84
+> Дата: 2026-12-12 · Гейт 0.7 плана Session 84 закрыт (команда «утверждаю»)
 
 ---
 
@@ -27,7 +27,7 @@
 | 5 | Сборочно-релизный контур (EAS/GitVerse/cloud.ru) и бюджет аренды | 🟡 PENDING гейт 0.8 (V5 SRE / L3-9) |
 | 6 | Нагрузочный контур (k6/Locust) независим от смены клиента | ✅ PASS (V6 Performance) |
 
-**GATE RESULT: ⏳ CONDITIONAL PASS — ожидает утверждения Human PO (гейт 0.7; критерий 5 — гейт 0.8)**
+**GATE RESULT: ✅ APPROVED 2026-12-12 (критерий 5 — отдельный гейт 0.8: ADR-015/L3-9, не блокирует зоны 2–4)**
 
 ---
 
@@ -49,7 +49,7 @@
 
 ---
 
-**Document version:** 0.1 (Draft — до подписи PO)
+**Document version:** 1.0
 **Created:** 2026-12-12
-**Approved by:** ⏳ Human PO (ожидается)
-**Status:** ⏳ AWAITING APPROVAL (гейт 0.7)
+**Approved by:** ✅ Human PO, 2026-12-12
+**Status:** ✅ APPROVED (гейт 0.7 закрыт)
