@@ -56,6 +56,8 @@
 
 Инструменты: `scripts/diag-mcp-gitverse.ps1` (слои 1-3, 5-7, без вывода секретов), `scripts/diag-mcp-endpoint.ps1` (initialize с токеном, Bearer/raw).
 
+> Запуск из агента: `pwsh -NoProfile -File scripts/diag-mcp-gitverse.ps1 -Step all`. Шаги 4 и 8 требуют ручного ввода токена (`Read-Host`) — при неинтерактивном stdin они печатают SKIP и выполнение продолжается (гард `$canPrompt`, 2026-12-12). В терминале человека эти шаги работают: `-Step 4` (валидация токена), `-Step 8` (хендшейк + `tools/call get_my_user_info`).
+
 | Слой | Проверка | Результат |
 |------|----------|-----------|
 | `settings.json` | JSON-валидность, LastWrite | ✅ валиден (битый конфиг 04.12 восстановлен) |
@@ -63,7 +65,7 @@
 | Сеть | TCP 443; `gitverse.ru/api/v4/v6` | ✅ TCP; ⚠️ REST-пути `gitverse.ru/api/*` — ловушка: v4 → 429 (WAF), v3/v6 → 404 (эндпоинтов нет). **API GitVerse для проверок токена не использовать — верный контур только `mcp.gitverse.ru`** |
 | Эндпоинт MCP | `POST https://mcp.gitverse.ru/` initialize без токена | ✅ **401** (сервер жив, транспорт верный) |
 | Токен | initialize c `Bearer <токен>` / raw | ✅ **Bearer → 200** (`serverInfo: GitVerse MCP Server`); raw → **401** — в поле Authorization префикс `Bearer ` обязателен |
-| WinCred | `cmdkey /list` | ❌ запись `git:https://gitverse.ru` всё ещё есть → шаг 2 ротации не выполнен |
+| WinCred | `cmdkey /list` | ✅ запись `git:https://gitverse.ru` **удалена 2026-12-12** — шаг 2 ротации выполнен (проверка: `pwsh -File scripts/diag-mcp-gitverse.ps1 -Step 5` → «записей gitverse нет») |
 | Git SSH | `ls-remote origin` | ✅ main = `86283f3` |
 | Protected storage | `mcp-secrets-v2.bin` | ✅ присутствует, обновлён 2026-12-12 22:21 |
 

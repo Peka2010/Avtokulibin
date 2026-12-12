@@ -114,7 +114,7 @@
 | Severity | 🟡 P2 Medium (токен personal, scope ограничен репозиторием/задачами; репозиторий и CI-конфиг не скомпрометированы) |
 | Компонент | Инфраструктура агента: MCP `gitverse` (`~/.gigacode/settings.json`, `.protected-storage`) |
 | Зависимые задачи | RULE-5 (бэкап перед правкой), RULE-7 (единственный источник — `docs/why/mcp-gitverse.md`), L3 (секреты вносит только Human PO) |
-| Статус | **OPEN** (ожидает действий PO: отзыв + перевыпуск токена на gitverse.ru) |
+| Статус | **OPEN** (ожидает действий PO: отзыв старого токена на gitverse.ru + toggle `Enabled` в IDE; шаг 2 — учётка Windows — выполнен 2026-12-12) |
 | Owner | Process-Owner (90) |
 | Спринт | 23 |
 | Дата обнаружения | 2026-12-12 |
@@ -128,7 +128,7 @@
 - `~/.gigacode/.protected-storage/mcp-secrets-v2.bin` — шифрованное значение (ключ `.key` лежит рядом — защита от случайного раскрытия, не от локального доступа);
 - лог чата GIGAIDE `agent-chats/c68520df-….json` — историческая копия (обесценивается ротацией, не правится — аудит-трейл);
 - рабочее дерево репозитория и логи `~/.gigacode` (47 файлов) — **чисто** (проверено поиском); CI-секреты в репозитории отсутствуют.
-- **Windows Credential Manager** — запись `git:https://gitverse.ru` (`credential.https://gitverse.ru.helper=wincred`): HTTPS-учётка Git, обновить/удалить при ротации.
+- **Windows Credential Manager** — запись `git:https://gitverse.ru` (`credential.https://gitverse.ru.helper=wincred`): HTTPS-учётка Git, обновить/удалить при ротации — **удалена 2026-12-12, шаг 2 выполнен**.
 
 **Fix Plan (выполняет Human PO, шаги — в `docs/why/mcp-gitverse.md` §Процедура ротации):**
 1. gitverse.ru → Settings → Access tokens: отозвать старый, выпустить новый с минимальными scope.
@@ -137,7 +137,7 @@
 4. Reload MCP / перезапуск клиента.
 5. Проверить: `mcp__gitverse__get_my_user_info` → `Peka2010`; старый токен → `401`.
 
-**Прогресс (Session 86, 2026-12-12, диагностика pwsh):** новый токен внесён в storage (`mcp-secrets-v2.bin`, 22:21) и валиден — `initialize` на `mcp.gitverse.ru` с `Bearer` → 200; без токена → 401; конфиг/сеть/SSH — зелёные. Инструмент недоступен в текущей сессии — **гипотеза S86 «порядок загрузки MCP клиентом (конфиг читается на старте сессии)» не подтверждена**: рестарт IDE (23:07) дал тот же runSync с `enabled=false`, истинный корень ниже. **Не закрыто PO:** отзыв старого токена на gitverse.ru, удаление `cmdkey /delete:git:https://gitverse.ru` (запись найдена, жива). Ladder диагностики и ловушка `gitverse.ru/api/*` (404/429 — не использовать) — в `docs/why/mcp-gitverse.md` §Диагностика Session 86; скрипты: `scripts/diag-mcp-gitverse.ps1`, `scripts/diag-mcp-endpoint.ps1`.
+**Прогресс (Session 86, 2026-12-12, диагностика pwsh):** новый токен внесён в storage (`mcp-secrets-v2.bin`, 22:21) и валиден — `initialize` на `mcp.gitverse.ru` с `Bearer` → 200; без токена → 401; конфиг/сеть/SSH — зелёные. Инструмент недоступен в текущей сессии — **гипотеза S86 «порядок загрузки MCP клиентом (конфиг читается на старте сессии)» не подтверждена**: рестарт IDE (23:07) дал тот же runSync с `enabled=false`, истинный корень ниже. **Не закрыто PO:** отзыв старого токена на gitverse.ru. **Выполнено 2026-12-12:** учётка Windows `git:https://gitverse.ru` удалена (шаг 2 ротации, проверка `-Step 5` → «записей gitverse нет»); `scripts/diag-mcp-gitverse.ps1` — неинтерактивный пропуск шагов 4/8 (гард `$canPrompt`), прогон `-Step all` в агентской консоли не виснет. Ladder диагностики и ловушка `gitverse.ru/api/*` (404/429 — не использовать) — в `docs/why/mcp-gitverse.md` §Диагностика Session 86; скрипты: `scripts/diag-mcp-gitverse.ps1`, `scripts/diag-mcp-endpoint.ps1`.
 
 **SP Estimate:** 1 SP.
 
@@ -147,7 +147,7 @@
 
 **Риск по шагу 1:** MCP и Публичный API используют **один и тот же** токен; если удалённый на gitverse.ru токен совпадает со значением в `mcp-secrets-v2.bin` (запись 22:21), включение IDE даст 401 → нужен перевыпуск с отмеченными сущностями (Репозитории + Задачи, Чтение/Запись). Различение 401/403 — `scripts/diag-mcp-gitverse.ps1 -Step 8` (ручной хендшейк).
 
-**Не закрыто PO:** toggle `Enabled` в UI (Settings → Tools → GigaCode → MCP Servers → gitverse), вызов `get_my_user_info` в новой сессии, удаление `cmdkey /delete:git:https://gitverse.ru` (запись найдена, жива).
+**Не закрыто PO:** toggle `Enabled` в UI (Settings → Tools → GigaCode → MCP Servers → gitverse), вызов `get_my_user_info` в новой сессии, отзыв старого токена на gitverse.ru (выполнено 2026-12-12: удаление учётки Windows — шаг 2).
 
 **Проверка закрытия (по 50-testing):** все три условия одновременно: (1) новый токен даёт успешный вызов `get_my_user_info` → `Peka2010`; (2) ≥2 read-only вызова к разным сущностям (`list_repositories`, задачи/CI) без 403 — подтверждение скоупов; (3) отозванный токен → `401` (факт отзыва). Статус → VERIFIED на финализации сессии.
 
