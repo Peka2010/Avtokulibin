@@ -24,13 +24,12 @@
 
 | ID | Тип | Что | Где | Владелец | Триггер исполнения |
 |----|-----|-----|-----|----------|--------------------|
-| PLAN-TASK-01 | Задача | Исправить строку «Итого» в `20-scope.md`: таблица даёт **14 CLOSED / 10 PENDING**, строка заявляет 17/7 (аудит 2026-12-11) | `.gigacode/rules/20-scope.md` | Planner (30) | Перед следующим sprint planning (шаг 1 цикла 40-workflow) |
 | PLAN-TRIGGER-01 | Триггер | При входе в бэкэнд-трек: сверить фактический состав `src/backend` в коммите `8658f1a` (сообщение: «171 files, 4.2M»; дерево: **118 файлов**); расхождение зафиксировать в разделе `src/backend` файла `PROJECT-CHECKPOINT.md` и закрыть запись здесь | `origin/src/backend` | Implementer (40) + Reviewer (40) | Первый checkout / рабочий коммит на ветке `src/backend` |
 | PLAN-TRIGGER-02 | Триггер | При входе в бэкэнд-трек (решение PO 2026-12-11, M8-M10): внедрить токен-лог middleware GigaChat (`GIGACHAT_LOG_TOKENS=true`; строки `source=Backend` в `logs/token-consumption.csv`) с полями kb_cache/context_bytes для диагностики; включить M8-M10 в расчёт `calculate-token-metrics.ps1`. Отслеживается как `TD-14` | `src/backend` (трек) | Data-Engineer (45) + Implementer (40) | Первый рабочий коммит на ветке `src/backend` (совместно с PLAN-TRIGGER-01) |
 
 **Правило закрытия:** выполненные строки переносятся в `90-retrospective.md` (findings), из таблицы удаляются; незакрытые к концу спринта — эскалация L2 (Planner + Architect).
 
-> **Примечание 2026-12-12 (Session 84):** строка «Итого» в `20-scope.md` пересчитана по факту при внесении G-26…G-34 — **PLAN-TASK-01 фактически закрыт**; перенос строки в `90-retrospective.md` выполняется на финализации сессии (Гейт 90.4).
+> **Примечание 2026-12-12 (Session 85):** PLAN-TASK-01 закрыт и перенесён в `90-retrospective.md` (Гейт 90.4, правило закрытия 30-planning).
 
 ## Спринт-трек 23–25: RN-миграция + инфраструктура (Session 84, v1.9)
 
