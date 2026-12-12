@@ -13,7 +13,7 @@
 |----------|----------|
 | **Всего сессий** | 84 |
 | **Статус** | ✅ Session 85 FINAL (тег `session-85-final`) · план RN: зоны −1…5I, 7 исполнены; остаток: зона 6 (BLOCKED, команда 0.3), полный grep-аудит зоны 9 → S86 (очередь в `docs/sessions/session-85.md`) |
-| **Git HEAD (anchor)** | `5720bce` chore(backup) + финальный коммит чекпоинта = тег `session-85-final` (RULE-3 §3.1) |
+| **Git HEAD (anchor)** | `9957178` fix(metrics) B-BUG-55 (пост-финализационная волна S85); тег `session-85-final` = `6cb0daf`; далее только chore(checkpoint) — синхронность §3.2 соблюдена (RULE-3) |
 | **Remote** | `git@gitverse.ru:Peka2010/Avtokulibin.git` · main синхронен с origin/main |
 | **Спринт** | Sprint 21 COMPLETE (25 SP); Sprint 22 — не открыт (TD 15 SP, 20-24% — в норме RULE-8) · трек Sprint 23–25 утверждён: RN-миграция + инфраструктура (`30-planning.md` v1.9) |
 | **Метрики** | M1=27 505 226 · M7=611 185.74/h · **C1=178 783,97 ₽** (без изменений; окна S84–S85 ещё не в jsonl — прецедент S83→S84, пересчёт M3/M4 на старте S86) |
@@ -33,7 +33,7 @@
 | **Дефекты** | B-BUG-54 **VERIFIED** (S85, `e674387`: два прогона синхронности S84→S85) — единственный активный трекера закрыт |
 
 **Окно сессий (последние 5; полные описания — `docs/sessions/` и архив):**
-- **Session 85** (2026-12-12, FINAL) — план RN зоны 3–5I+7: протокол v1.1, README/GLOSSARY, V3 аддендумы BT/ST + RTM v2.1, архитектура v16.0 + changelog, `infrastructure/ENVIRONMENTS|INTEGRATIONS`, ENV-GUIDE/EAS. B-BUG-54 VERIFIED, PLAN-TASK-01 закрыт. Детали: `docs/sessions/session-85.md`
+- **Session 85** (2026-12-12, FINAL) — план RN зоны 3–5I+7: протокол v1.1, README/GLOSSARY, V3 аддендумы + RTM v2.1, архитектура v16.0, `infrastructure/*`, ENV-GUIDE/EAS. B-BUG-54 VERIFIED; **B-BUG-55**: заморозка метрик 04.12–12.12 (токены S80–S85 потеряны), конвейер починен (`9957178`). Детали: `docs/sessions/session-85.md`
 - **Session 84** (2026-12-12, FINAL) — RN+Expo (ADR-014 Accepted, ADR-015 Proposed): L3-6…9, валидация v16.0 (гейт 0.7 APPROVED), правила 00/10 v2.1/12/20/30/50, AGENT-RN-018, G-26…G-34, трек S23–25
 - **Session 83** (2026-12-11, FINAL) — B-BUG-54 (RCA+фикс A+B+C), сверка GitVerse, дыры метрик M3–M10 закрыты решениями PO, финансовый контур (C1=178,8k ₽), чекпоинт v2.0 «состояние+окно». Детали: `docs/sessions/session-83.md`
 - **Session 82** (2026-12-11) — финализация сессии-цикла: RULE-3 triggers, RULE-13 metrics, RULE-15 diff, 12-binding. ✅ 7/7 задач Session 81
