@@ -2,6 +2,7 @@
 
 **Дата создания:** 2026-12-11 (Session 2612111)
 **Дата обновления:** 2026-12-11 (Session 82 — v2.0, расширение с 8 до 13 ролей)
+**Дата обновления:** 2026-12-12 (Session 84 — v2.1, роль RN-Frontend / AGENT-RN-018, ADR-014; AGENT-IOs-006 / AGENT-ANDROID-007 → Retired)
 **Источник:** `Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` (17 профилей разработки), `Multiagentnaya-komanda/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` (5 продуктовых агентов), `MKTG/AGENT-ROLES.md` (5 маркетинговых агентов). Полные профили → `docs/agent-profiles/`.
 
 ---
@@ -10,15 +11,15 @@
 
 | Категория | Количество | Описание |
 |-----------|------------|----------|
-| **Функциональные роли (GigaCode)** | **13** | Роли для AI-агентов в рабочем процессе |
-| **Агенты разработки** | **17** | Реальные агенты, реализующие функциональные роли |
+| **Функциональные роли (GigaCode)** | **14** | v2.1: добавлена RN-Frontend (ADR-014) |
+| **Агенты разработки** | **18** | Активные; AGENT-IOs-006 / AGENT-ANDROID-007 → Retired (ADR-014) |
 | **Продуктовые агенты** | **5** | Встроенные в продукт AI-агенты |
 | **Маркетинговые агенты** | **5** | Маркетинг-трек |
-| **Всего агентов** | **27** | |
+| **Всего агентов** | **28** | |
 
 ---
 
-## Контракт thirteen функциональных ролей
+## Контракт fourteen функциональных ролей (v2.1)
 
 ### P0-роли (критические, всегда активны)
 
@@ -30,23 +31,24 @@
 | 4 | **Implementer** | 40 | Agent-Backend | API-контракт, security requirements | Код + unit-тесты ≥ 80% + linting pass | `40-workflow.md`, `50-testing.md` |
 | 5 | **Tester** | 50 | Agent-QA | Код, API-контракт | Coverage-отчёт, интеграционные тесты, баг-репорт | `50-testing.md`, `60-defects.md` |
 | 6 | **Data-Engineer** | 45 | Agent-Data-Engineer | Data model, RAG spec | Vector DB schema, RAG pipeline, migrations | `40-workflow.md`, `70-techdebt.md` |
+| 7 | **RN-Frontend** | 40 | Agent-RN-Frontend (AGENT-RN-018) | API-контракт, design specs, ios/android RN-оверрайды | RN-приложение (Expo), Jest-тесты ≥ 80%, Maestro E2E | `40-workflow.md`, `50-testing.md`, ADR-014 |
 
 ### P1-роли (высокий приоритет)
 
 | # | Роль | Зона | Агент | Вход | Выход | Связанные файлы |
 |---|------|------|-------|------|-------|-----------------|
-| 7 | **Reviewer** | 40 | Agent-QA (cross) | PR от Implementer/Web-FE | Approval/Reject, CI gate pass | `DEVELOPMENT-PROTOCOL.md` (§1.1–1.3) |
-| 8 | **Defect-Owner** | 60 | Agent-QA → Implementer | B-BUG-XXX от Tester | Fix PR, обновлённый 60-defects.md | `60-defects.md` |
-| 9 | **TechDebt-Owner** | 70 | Agent-Backend | TD-XXX из бэклога | Fix PR, обновлённый 70-techdebt.md | `70-techdebt.md` |
-| 10 | **SRE-Engineer** | 45 | Agent-SRE-Engineer | Architecture, security reqs | Helm charts, CI/CD, monitoring | `40-workflow.md`, `80-escalation.md` |
-| 11 | **Release-Manager** | 45 | Agent-Release-Manager | Build artifacts, test results | Release notes, store submissions | `40-workflow.md`, `50-testing.md` |
+| 8 | **Reviewer** | 40 | Agent-QA (cross) | PR от Implementer/Web-FE | Approval/Reject, CI gate pass | `DEVELOPMENT-PROTOCOL.md` (§1.1–1.3) |
+| 9 | **Defect-Owner** | 60 | Agent-QA → Implementer | B-BUG-XXX от Tester | Fix PR, обновлённый 60-defects.md | `60-defects.md` |
+| 10 | **TechDebt-Owner** | 70 | Agent-Backend | TD-XXX из бэклога | Fix PR, обновлённый 70-techdebt.md | `70-techdebt.md` |
+| 11 | **SRE-Engineer** | 45 | Agent-SRE-Engineer | Architecture, security reqs | Helm charts, CI/CD, monitoring | `40-workflow.md`, `80-escalation.md` |
+| 12 | **Release-Manager** | 45 | Agent-Release-Manager | Build artifacts, test results | Release notes, store submissions | `40-workflow.md`, `50-testing.md` |
 
 ### P2-роли (средний приоритет)
 
 | # | Роль | Зона | Агент | Вход | Выход | Связанные файлы |
 |---|------|------|-------|------|-------|-----------------|
-| 12 | **Process-Owner** | 90 | Agent-PM | Sprint metrics, findings | Retro-задачи, обновление правил | `90-retrospective.md` |
-| 13 | **Performance-Engineer** | 50 | Agent-Perf-Engineer | Perf requirements, staging env | Load test reports, optimization recs | `50-testing.md`, `40-workflow.md` |
+| 13 | **Process-Owner** | 90 | Agent-PM | Sprint metrics, findings | Retro-задачи, обновление правил | `90-retrospective.md` |
+| 14 | **Performance-Engineer** | 50 | Agent-Perf-Engineer | Perf requirements, staging env | Load test reports, optimization recs | `50-testing.md`, `40-workflow.md` |
 
 ---
 
@@ -57,6 +59,7 @@
 | Planner | Agent-PM | LangGraph orchestration | Sprint planning, backlog, coordination |
 | Architect | Agent-Architect | OpenAPI, ERD, state machines | API contracts, data models, integration specs |
 | **Web-Frontend** | **Agent-Web-Frontend** | **Vanilla JS, HTML5, CSS3, PWA** | **Web SPA, 12-screen prototype → production** |
+| **RN-Frontend** | **Agent-RN-Frontend (AGENT-RN-018)** | **React Native, Expo (Managed), TypeScript, EAS, Jest/RNTL, Maestro** | **Единая мобильная кодовая база iOS+Android (ADR-014)** |
 | Implementer | Agent-Backend | FastAPI, SQLAlchemy, Pydantic | API implementation, business logic |
 | Tester | Agent-QA | pytest, Playwright | Unit/integration/UI tests |
 | Reviewer | Agent-QA (cross) | DEVELOPMENT-PROTOCOL.md | Code review, CI gate |
@@ -106,14 +109,14 @@
 
 ## 📎 Ссылки на полные профили
 
-> **Полные профили всех 17 агентов разработки:** `docs/agent-profiles/`
+> **Полные профили агентов разработки (18 активных; 006/007 — Retired):** `docs/agent-profiles/`
 > - `AGENT-PM-001.md` — Agent-PM (Planner)
 > - `AGENT-ARCHITECT-002.md` — Agent-Architect (Architect)
 > - `AGENT-SECURITY-003.md` — Agent-Security
 > - `AGENT-DESIGNER-004.md` — Agent-Designer
 > - `AGENT-BACKEND-005.md` — Agent-Backend (Implementer)
-> - `AGENT-IOs-006.md` — Agent-Frontend-iOS
-> - `AGENT-ANDROID-007.md` — Agent-Frontend-Android
+> - `AGENT-IOs-006.md` — Agent-Frontend-iOS — **Retired** (ADR-014, 2026-12-12; профиль сохранён как история)
+> - `AGENT-ANDROID-007.md` — Agent-Frontend-Android — **Retired** (ADR-014, 2026-12-12; профиль сохранён как история)
 > - `AGENT-WEB-FE-013.md` — **Agent-Web-Frontend (Web-Frontend)** 🆕
 > - `AGENT-DB-008.md` — Agent-DB
 > - `AGENT-QA-009.md` — Agent-QA (Tester, Reviewer)
@@ -127,7 +130,9 @@
 
 > **Полные профили 5 продуктовых агентов:** `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md`
 > **Полные профили 5 маркетинговых агентов:** `MKTG/AGENT-ROLES.md`
-> **Анализ gaps и mapping:** `docs/agent-profiles/ROLE-ANALYSIS-v2.0.md`
+> - `AGENT-RN-018.md` — **Agent-RN-Frontend (RN-Frontend)** 🆕 (ADR-014, активация Sprint 24)
+
+> **Анализ gaps и mapping:** `docs/agent-profiles/ROLE-ANALYSIS-v2.1.md` (v2.0 — история)
 
 ---
 

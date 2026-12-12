@@ -1,7 +1,7 @@
 # 12 — Binding: Rule-to-Artifact Mapping
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Версия:** 1.0.0
+**Версия:** 1.1.0 (Session 84, 2026-12-12 — ADR-014: RN-оверрайды RULE-6, роль RN-Frontend)
 **Статус:** ✅ ACTIVE
 
 ---
@@ -27,7 +27,7 @@
 | RULE-4 | Screen specs, UI prototypes | `specs/screens/` | Designer (10) |
 | RULE-5 | Protected files | `src/web/`, `src/backend/`, `specs/` | Implementer (40), Reviewer (40) |
 | RULE-5.2 | 60-defects.md | Корень проекта | Tester (50) |
-| RULE-6 | specs/ directory | `specs/api/`, `specs/data-model/`, `specs/screens/` | Architect (00), Designer (10) |
+| RULE-6 | specs/ directory | `specs/api/`, `specs/data-model/`, `specs/screens/` (ios/android = RN-оверрайды, ADR-014) | Architect (00), Designer (10), RN-Frontend (40) |
 | RULE-7 | Single source of truth | `.gigacode/rules/`, `PROJECT-CHECKPOINT.md` | Все роли |
 | RULE-8 | Sprint capacity | `30-planning.md`, `70-techdebt.md` | Planner (30), TechDebt-Owner (70) |
 | RULE-9 | Archive search | `backups/`, `.git/` | Все роли |
@@ -35,7 +35,7 @@
 | RULE-11 | PROJECT-CHECKPOINT.md (состояние+окно v2.0) | Корень проекта; архив истории `docs/archive/checkpoint-history.md` | Process-Owner (90) |
 | RULE-12 | (этот файл) | `.gigacode/rules/` | Process-Owner (90) |
 | RULE-13 | TOKEN-METRICS.md, logs/ | `scripts/`, `logs/` | Process-Owner (90) |
-| RULE-14 | Agent contracts | `docs/agent-profiles/`, `10-roles.md` | Process-Owner (90), Architect (00) |
+| RULE-14 | Agent contracts | `docs/agent-profiles/` (вкл. AGENT-RN-018), `10-roles.md` | Process-Owner (90), Architect (00) |
 
 ### Role Contracts (10-roles.md)
 
@@ -44,6 +44,7 @@
 | Planner (30) | RULE-1, RULE-8, RULE-30 | `20-scope.md`, `30-planning.md` |
 | Architect (00) | RULE-1, RULE-6, RULE-14 | `00-project.md`, `specs/` |
 | Web-Frontend (40) | RULE-2, RULE-5, RULE-10 | `src/web/` |
+| RN-Frontend (40) | RULE-2, RULE-5, RULE-6, RULE-10 | `src/mobile-rn/` (создаётся, Sprint 24) |
 | Implementer (40) | RULE-1, RULE-2, RULE-5, RULE-10 | `src/backend/` |
 | Tester (50) | RULE-5.2, RULE-50 | `60-defects.md`, `50-testing.md` |
 | Reviewer (40) | RULE-1, RULE-5 | `DEVELOPMENT-PROTOCOL.md` |
