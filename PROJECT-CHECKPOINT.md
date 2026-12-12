@@ -30,7 +30,8 @@
 | **HEAD** | см. Executive Summary (anchor) |
 | **Gaps** | 14/33 CLOSED, 19 PENDING — G-26…G-34 (RN/Infra, ADR-014/015); «Итого» пересчитана → **PLAN-TASK-01 закрыт окончательно** (перенос в 90-retro `e674387`, S85) |
 | **Tech Debt** | 7 open = 18 SP: TD-05/08/10/11/14/15 (15 SP, S22) + **TD-16 (3 SP, ADR-016, S23)**; закрыто 8/16 |
-| **Дефекты** | B-BUG-54 **VERIFIED**. **B-BUG-55** (P1): заморозка метрик 04.12–12.12, RESOLVED (`9957178`), VERIFIED — по первой CLI-сессии с живым jsonl |
+| **Дефекты** | B-BUG-54 **VERIFIED**. **B-BUG-55** (P1): заморозка метрик 04.12–12.12, RESOLVED (`9957178`), VERIFIED — по первой CLI-сессии с живым jsonl. **B-BUG-56** (P2, OPEN): токен GitVerse передан в чате → ротация, см. `docs/why/mcp-gitverse.md` |
+| **MCP** | ✅ `gitverse` (hosted, Streamable HTTP, 68 tools) — конфиг `~/.gigacode/settings.json` (вне git), секрет в `.protected-storage`; rationale `docs/why/mcp-gitverse.md` (S86, 2026-12-12) |
 
 **Окно сессий (последние 5; полные описания — `docs/sessions/` и архив):**
 - **Session 85** (2026-12-12, FINAL) — план RN зоны 3–5I+7; B-BUG-54 VERIFIED; **B-BUG-55**: токены S80–S85 = N/A (GIGAIDE не логирует, кабинет недоступен); фикс конвейера + **ADR-016 Accepted** (адаптеры exact/approx/billing) → **TD-16 (3 SP, S23)**. Детали: `docs/sessions/session-85.md`
@@ -48,7 +49,7 @@
 - `.gigacode/rules/` — 11 файлов правил (единственный источник, RULE-7)
 - `Sprints.md` — Sprint 0-21, 205 SP · `TOKEN-METRICS.md` + `logs/pricing.csv` — метрики и тарифы
 - `docs/archive/checkpoint-history.md` — история чекпоинта (append-only)
-- `docs/why/` — rationale изменений правил (Гейт 90.2): `checkpoint-head-anchor.md`, `checkpoint-tiered-reading.md`
+- `docs/why/` — rationale изменений правил (Гейт 90.2): `checkpoint-head-anchor.md`, `checkpoint-tiered-reading.md`, `mcp-gitverse.md`
 - `PROJECT-MASTER-PLAN-v1.0.md` — APPROVED
 
 ### Трековые ветки (HEAD на 2026-12-12, все есть на remote)
