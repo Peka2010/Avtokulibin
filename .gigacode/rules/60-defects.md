@@ -137,11 +137,19 @@
 4. Reload MCP / перезапуск клиента.
 5. Проверить: `mcp__gitverse__get_my_user_info` → `Peka2010`; старый токен → `401`.
 
-**Прогресс (Session 86, 2026-12-12, диагностика pwsh):** новый токен внесён в storage (`mcp-secrets-v2.bin`, 22:21) и валиден — `initialize` на `mcp.gitverse.ru` с `Bearer` → 200; без токена → 401; конфиг/сеть/SSH — зелёные. Инструмент недоступен в текущей сессии из-за порядка загрузки MCP клиентом (конфиг читается на старте сессии) → перезапуск GIGAIDE + проверка в новой сессии. **Не закрыто PO:** отзыв старого токена на gitverse.ru, удаление `cmdkey /delete:git:https://gitverse.ru` (запись найдена, жива). Ladder диагностики и ловушка `gitverse.ru/api/*` (404/429 — не использовать) — в `docs/why/mcp-gitverse.md` §Диагностика Session 86; скрипты: `scripts/diag-mcp-gitverse.ps1`, `scripts/diag-mcp-endpoint.ps1`.
+**Прогресс (Session 86, 2026-12-12, диагностика pwsh):** новый токен внесён в storage (`mcp-secrets-v2.bin`, 22:21) и валиден — `initialize` на `mcp.gitverse.ru` с `Bearer` → 200; без токена → 401; конфиг/сеть/SSH — зелёные. Инструмент недоступен в текущей сессии — **гипотеза S86 «порядок загрузки MCP клиентом (конфиг читается на старте сессии)» не подтверждена**: рестарт IDE (23:07) дал тот же runSync с `enabled=false`, истинный корень ниже. **Не закрыто PO:** отзыв старого токена на gitverse.ru, удаление `cmdkey /delete:git:https://gitverse.ru` (запись найдена, жива). Ladder диагностики и ловушка `gitverse.ru/api/*` (404/429 — не использовать) — в `docs/why/mcp-gitverse.md` §Диагностика Session 86; скрипты: `scripts/diag-mcp-gitverse.ps1`, `scripts/diag-mcp-endpoint.ps1`.
 
 **SP Estimate:** 1 SP.
 
-**Проверка закрытия (по 50-testing):** оба условия одновременно: новый токен даёт успешный вызов инструмента, отозванный — `401`. Статус → VERIFIED на финализации сессии.
+**Корень (уточнён 2026-12-12, диагностика GIGAIDE):** не токен и не конфиг CLI, а **`enabled=false`** в IDE-конфиге `%APPDATA%\GIGAIDE\GIGAIDE-2026.1\options\gigacode.mcp.xml` (`HttpMcpConfiguration gitverse`, `fromCli=true`). `CliMcpSyncService` работает (каждые 60 с: `runSync: existing=[gitverse] serverNames=[gitverse] userEditing=false`) и при импорте из `settings.json` **сохраняет IDE-флаг** → рестарты и новая сессия инструментов не дают. В `idea.log` (`%LOCALAPPDATA%\GIGAIDE\GIGAIDE-2026.1\log\`) нет ни одной записи об успешном подключении gitverse — сервер в этом клиенте, вероятно, не был активен ни разу. Детали: `docs/why/mcp-gitverse.md` §Корень.
+
+**По официальной инструкции (gitverse.ru/docs/ai/mcp):** generic-шаблон (`servers`, `type: http`, `url`, `${input:...}`, env-подстановка) схеме GigaCode не соответствует — рабочий конфиг **не менялся**; применимы: требование `Authorization: Bearer`, хендшейк `initialize → notifications/initialized → tools/list → tools/call` (с `Mcp-Session-Id`), данные в `result.content[0].text` → `Result.login`, равенство токена MCP и токена Публичного API, требование отмечать сущности (скоупы) при выпуске. Разбор: `docs/why/mcp-gitverse.md` §Официальный рецепт. Расхождение доков: заявлено 61 инструмент, `tools/list` вернул 68.
+
+**Риск по шагу 1:** MCP и Публичный API используют **один и тот же** токен; если удалённый на gitverse.ru токен совпадает со значением в `mcp-secrets-v2.bin` (запись 22:21), включение IDE даст 401 → нужен перевыпуск с отмеченными сущностями (Репозитории + Задачи, Чтение/Запись). Различение 401/403 — `scripts/diag-mcp-gitverse.ps1 -Step 8` (ручной хендшейк).
+
+**Не закрыто PO:** toggle `Enabled` в UI (Settings → Tools → GigaCode → MCP Servers → gitverse), вызов `get_my_user_info` в новой сессии, удаление `cmdkey /delete:git:https://gitverse.ru` (запись найдена, жива).
+
+**Проверка закрытия (по 50-testing):** все три условия одновременно: (1) новый токен даёт успешный вызов `get_my_user_info` → `Peka2010`; (2) ≥2 read-only вызова к разным сущностям (`list_repositories`, задачи/CI) без 403 — подтверждение скоупов; (3) отозванный токен → `401` (факт отзыва). Статус → VERIFIED на финализации сессии.
 
 ---
 
