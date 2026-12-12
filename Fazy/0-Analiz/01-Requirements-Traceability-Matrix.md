@@ -1,8 +1,9 @@
 # Requirements Traceability Matrix — АвтоКулибин (DTSNSSUM)
 
-**Дата:** 2026-11-13 (обновлено для G-17)
-**Версия:** 2.0 (spec file links added)
+**Дата:** 2026-12-12 (ред. V3: RN-миграция ADR-014)
+**Версия:** 2.1 (RN overlay semantics; v2.0 — spec file links, G-17)
 **Статус:** Active — все BRD → spec файлы связаны
+**Аддендум V3 (изменения стека клиентов):** `Izmeneniya-v3-k-BT-…` / `Izmeneniya-v3-k-ST-…` (шифры требований не изменены)
 
 ---
 
@@ -26,7 +27,7 @@
 | BRD-07 | Монетизация для пользователей без ЛК | EP-07: Monetization | Тема 2 | P1 | ⬜ | `specs/screens/billing/spec.md` |
 | BRD-08 | Оплата через сторонние платёжные сервисы | EP-07: Monetization | Тема 2 | P1 | ⬜ | `specs/screens/billing/spec.md` |
 | BRD-09 | Централ. сервер в ЦОД для прав доступа, БД, биллинга | EP-08: Infrastructure | Тема 1 | P0 | ⬜ | `specs/data-model/04-Integration-Specs.md` |
-| BRD-10 | Поддержка iOS и Android (смартфоны, планшеты) | EP-09: Mobile Apps | Тема 1 | P0 | ⬜ | `specs/screens/*/ios/spec.md`, `specs/screens/*/android/spec.md` |
+| BRD-10 | Поддержка iOS и Android (смартфоны, планшеты) | EP-09: Mobile Apps | Тема 1 | P0 | ⬜ | `specs/screens/*/spec.md` (shared, RN-реализация) + `specs/screens/*/ios/spec.md`, `…/android/spec.md` — **платформенные оверрайды RN** (ADR-014) |
 | BRD-11 | Сохранение подборок деталей для заказа в онлайн-магазинах | EP-10: Shop Integration | Тема 2 | P2 | ⬜ | `specs/screens/collections/spec.md` (Tech Debt) |
 | BRD-12 | Админ-панель: управление правами, контентом | EP-11: Admin Panel | Тема 1-2 | P2 | ⬜ | `specs/data-model/02-Data-Model.md` |
 
@@ -113,6 +114,8 @@
 | US-08-05 | Как AI-агент, яwant использовать pgvector для семантического поиска | EP-08 | BRD-06 | Sprint 4 | P0 |
 
 ### EP-09: Mobile Apps
+
+> **Ред. V3 (ADR-014):** US-09-xx реализуются в единой RN-кодовой базе `src/mobile-rn` (Expo); ios/android-спеки = платформенные оверрайды RN-клиента. Шифры и формулировки stories не изменены. Подробности — `Izmeneniya-v3-k-BT-AI-agent-AvtoKulibin-DTSNSSUM.md`.
 
 | US | Story | Epic | BRD | Sprint | Приоритет |
 |----|-------|------|-----|--------|-----------|
