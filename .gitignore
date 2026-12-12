@@ -1,2 +1,4 @@
 # IDE settings (JetBrains)
 .idea/
+# IDE runtime state (GIGAIDE): перезаписывается индексацией, шум в git status/diff
+.gigaide/

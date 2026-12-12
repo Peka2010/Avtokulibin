@@ -35,11 +35,11 @@
 
 > Основание: ADR-014 (RN+Expo, Accepted), ADR-015 (инфраструктура, Proposed — до гейта 0.8), gaps G-26…G-34 (`20-scope.md`), L3-6…L3-9. Sprint 22 без изменений (TD 15 SP). Ёмкость 25–30 SP, доля TD/Infra 20–40% (RULE-8). План-график: `.gigacode/plans/1797073988139-tidy-moon.plan.md`.
 
-### Sprint 23 — Backend TD (без изменений, 19 SP) + инфраструктурный хвост (11 SP)
+### Sprint 23 — Backend TD (19 SP, без изменений) + инфраструктурный хвост (11 SP) + TD-17/TD-18 (3 SP, Session 86)
 
 | Задача | Owner | SP | Зависимости / AC |
 |--------|-------|:--:|------------------|
-| TD-05, TD-08, TD-10, TD-11, TD-14, TD-15, TD-16 + Backend Tests (12 SP) | Implementer / Tester / Data-Engineer / SRE (TD-16) | 22 | TD-14 выполняется на dev-среде (после G-30); TD-16 — ADR-016 (учёт токенов) |
+| TD-05, TD-08, TD-10, TD-11, TD-14, TD-15, TD-16 + TD-17 (хук RULE-5), TD-18 (ревизия индекса) + Backend Tests (12 SP) | Implementer / Tester / Data-Engineer / SRE (TD-16, TD-17) | 25 | TD-14 выполняется на dev-среде (после G-30); TD-16 — ADR-016 (учёт токенов); TD-17 — `00-project.md` RULE-5 Level-1 |
 | G-30 dev-среда cloud.ru (PG+pgvector, Redis, S3) | SRE-Engineer (45) | 8 | до TD-14; доступ из Windows-машины |
 | G-34 реестр секретов/доступов, маршрутизация ресурсов | SRE-Engineer + Security | 3 | при превышении ёмкости → перенос в Sprint 24 (фиксация carry-over) |
 

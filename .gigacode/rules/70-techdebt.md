@@ -20,8 +20,10 @@
 | TD-14 | Токен-лог GigaChat middleware для M8-M10 (`source=Backend`, kb_cache/context_bytes; триггер PLAN-TRIGGER-02) | src/backend (трек) | 3 | 🔴 Не начат | 22 |
 | TD-15 | ₽/час ролей для «сравнения с наймом» — внести в `logs/pricing.csv` (role,*,hire_rate); отложено решением PO 2026-12-11, цифры бизнес-допущение — вносит только PO | logs/pricing.csv | 1 | 🔴 Ожидает данных PO | 22 |
 | TD-16 | IDE-независимый учёт токенов: `scripts/collect-usage.ps1` + `logs/sources/` + адаптеры CLI(exact)/GIGAIDE(approx)/manual(billing), раздельные M1-exact/M1-approx, SOURCE FROZEN на каждый источник (ADR-016, B-BUG-55) | scripts/, logs/ | 3 | 🔴 Не начат | 23 |
+| TD-17 | Хук RULE-5 Level-1 не установлен: `core.hooksPath` пуст, `.git/hooks/pre-commit` отсутствует → защита protected-файлов (`src/web/index.html`, `src/backend/src/routers/*`, `specs/*`) держится только на git-истории и ручных `backups/` (обнаружено 2026-12-12 при коммитах B-BUG-56). Нужно: скрипт снапшота + регистрация хука + проверка на клоне (DevOps/SRE) | `.git/hooks/`, `scripts/` | 2 | 🔴 Не начат | 23 |
+| TD-18 | Файлы IDE попадают в рабочее дерево: `.gigaide/gigaide.properties` переписывался индексацией при каждой паузе и коммитил timestamp-шум (6dcd2c1). Принято: `.gigaide/` в `.gitignore` + `git rm --cached` (Session 86); не закрыто — аналогичная ревизия прочих не-проектных файлов в индексе | `.gitignore`, индекс | 1 | 🟡 Частично | 23 |
 
-> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8/15).
+> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8/17; TD-17/TD-18 добавлены Session 86, 2026-12-12).
 
 ## Гейт: раз-в-спринт остаток
 
