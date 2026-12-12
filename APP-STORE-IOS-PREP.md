@@ -55,7 +55,7 @@
 | Team ID | 🔴 НЕ ПОЛУЧЕН | После enrollment |
 | Bundle ID | 🔴 НЕ СОЗДАН | com.[team-id].autokulibin |
 | App ID | 🔴 НЕ СОЗДАН | С entitlements (push, background modes) |
-| Provisioning Profile | 🔴 НЕ СОЗДАН | Automatic signing (Xcode) |
+| Provisioning Profile | 🔴 НЕ СОЗДАН | EAS credentials (Managed workflow, ADR-014) |
 | Keychain sharing | ⚠️ N/A | Если нужен — включить в entitlements |
 
 ### Timeline для настройки Apple Developer Account
@@ -84,7 +84,7 @@
   - [ ] `Privacy - Traffic Description` (для App Store review)
 - [ ] App Icon (1024x1024)
 - [ ] Launch screen (не обязателен для SwiftUI)
-- [ ] Xcode project file (.xcodeproj/.xcworkspace)
+- [ ] Expo-проект: `app.json`/`app.config.ts`, `eas.json` (profiles: development/preview/production) — ADR-014
 - [ ] Version bump: 1.0.0 (1)
 
 ### 3.2 Store Listing
@@ -128,8 +128,8 @@
 
 ### 3.4 Submission
 
-- [ ] Archive в Xcode (Product → Archive)
-- [ ] Upload через Xcode / Transporter / altool
+- [ ] Сборка: `eas build -p ios --profile production` (cloud macOS — Mac не требуется)
+- [ ] Отправка: `eas submit -p ios` (App Store Connect API key в EAS credentials)
 - [ ] Заполнить App Store Connect:
   - [ ] App Information
   - [ ] App Privacy
@@ -184,11 +184,11 @@
 - [ ] Создать TestFlight группу (internal / external)
 - [ ] Internal: все члены Team → immediate access
 - [ ] External: до 10 000 пользователей → требует App Review
-- [ ] Создать build → upload → загрузить в TestFlight
+- [ ] Build → submit: `eas build` + `eas submit` → TestFlight internal (конвейер — G-29)
 - [ ] Internal testing: ~5 testers для pre-release validation
 
 ---
 
 > **Готовность:** ✅ Код готов к публикации  
 > **Блокер:** 🔴 Apple Developer Account (1 week setup)  
-> **Оценка после блокера:** 2-3 days для настройки Xcode + создания скриншотов + submission
+> **Оценка после блокера:** 2-3 days для настройки EAS credentials + скриншотов + submission (ADR-014)

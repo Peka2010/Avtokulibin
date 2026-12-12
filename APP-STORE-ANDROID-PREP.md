@@ -27,7 +27,7 @@
 | Зависимость | Статус | Требуется |
 |-------------|--------|-----------|
 | Google Play Developer Account | 🔴 НЕ СОЗДАН | play.google.com/console — $25 (once) |
-| Keystore (app signing) | 🔴 НЕ СОЗДАН | keytool или Android Studio |
+| Keystore (app signing) | 🔴 НЕ СОЗДАН | выпуск/хранение — EAS credentials (`eas credentials -p android`), G-31 |
 | App signing by Google Play | 🔴 НЕ НАСТРОЕН | После первой публикации |
 | Play Store listing | 🔴 НЕ СОЗДАН | В Google Play Console |
 
@@ -55,17 +55,8 @@
     -keyalg RSA -keysize 2048 -validity 10000 \
     -alias autokulibin
   ```
-- [ ] `signingConfigs` в `build.gradle`:
-  ```gradle
-  signingConfigs {
-      release {
-          storeFile file(keystoreFile)
-          storePassword keystorePassword
-          keyAlias keyAlias
-          keyPassword keyPassword
-      }
-  }
-  ```
+- [ ] Подпись: keystore в **EAS credentials** (`eas credentials -p android`); gradle-конфиг Managed — не редактируется:
+  Managed workflow (Expo): подписью и EAS-сборкой AAB управляет EAS; локальный keystore — fallback для self-managed.
 - [ ] `android.bundle.enableUncompressedNativeLibs = false`
 - [ ] ProGuard/R8 rules (опционально):
   ```proguard
@@ -124,10 +115,10 @@
 - [ ] Создать Release → Production track
 - [ ] Upload AAB (Android App Bundle):
   ```bash
-  ./gradlew bundleRelease
+eas build -p android --profile production   # готовый AAB из EAS
   # AAB в: app/build/outputs/bundle/release/app-release.aab
   ```
-- [ ] Загрузить AAB в Google Play Console
+- [ ] `eas submit -p android` → Play Console (service account key в EAS credentials)
 - [ ] Заполнить Data Safety section
 - [ ] Заполнить Content rating
 - [ ] Заполнить Store listing
@@ -178,7 +169,7 @@
 
 - [ ] Создать Internal testing track в Google Play Console
 - [ ] Добавить testers (email) — unlimited
-- [ ] Upload AAB → Internal testing
+- [ ] `eas submit` → closed track (Internal testing)
 - [ ] Accept invitation → install from Play Store
 - [ ] Collect feedback (crash reports, usage metrics)
 - [ ] После validation → promote to Production

@@ -1,7 +1,7 @@
 # Environment Setup Guide — АвтоКулибин
 
-**Дата:** 2026-09-29  
-**Версия:** 1.0  
+**Дата:** 2026-09-29 · **Ревизия:** 2026-12-12 (ADR-014/015: RN+Expo, гибрид-среды)  
+**Версия:** 2.0  
 **Статус:** Active — requires updates as infrastructure evolves  
 
 ---
@@ -12,16 +12,19 @@
 
 | Tool | Minimum Version | Purpose | Install |
 |------|----------------|---------|---------|
-| **Python** | 3.12 | Backend development | pyenv, brew |
-| **PostgreSQL** | 15 | Local database | brew, docker |
+| **Python** | 3.12 | Backend development | pyenv, winget |
+| **Node.js** | LTS ≥ 20 | Mobile RN (Expo), JS tooling | winget / nvm-windows |
+| **Expo CLI / EAS CLI** | latest | RN-проект, облачные сборки (ADR-014) | `npm i -g eas-cli` |
+| **JDK 17 + Android Studio/emulator** | Hedgehog+ | RN Android на Windows | android.com |
+| **PostgreSQL** | 15 | Local database | winget, docker |
 | **pgvector extension** | 0.5+ | Vector search | PG extension |
-| **Redis** | 7 | Cache + rate limiting | brew, docker |
+| **Redis** | 7 | Cache + rate limiting | docker (WSL2) |
 | **Docker** | 24+ | Containerization | docker.com |
 | **Docker Compose** | 2.20+ | Local stack | docker.com |
-| **minikube** | 1.30+ | Local K8s | brew |
-| **kubectl** | 1.28+ | K8s management | brew |
-| **Helm** | 3.13+ | K8s package manager | brew |
-| **Git** | 2.40+ | Version control | brew |
+| **minikube** | 1.30+ | Local K8s | winget |
+| **kubectl** | 1.28+ | K8s management | winget |
+| **Helm** | 3.13+ | K8s package manager | winget |
+| **Git** | 2.40+ | Version control | winget |
 
 ### Optional Tools
 
@@ -30,8 +33,9 @@
 | **pgAdmin** / **DBeaver** | Database GUI |
 | **Postman** / **Insomnia** | API testing |
 | **Visual Studio Code** | Code editor |
-| **SwiftLint** | iOS code quality |
-| **Ktlint** | Android code quality |
+| **ESLint + Prettier** | Mobile RN / web code quality (ADR-014) |
+| **Maestro CLI** | RN E2E (50-testing.md) |
+| **Стенды/доступы** | реестр: `infrastructure/ENVIRONMENTS.md` |
 
 ---
 
@@ -149,117 +153,52 @@ mypy src/
 
 ---
 
-## 4. iOS Development
+## 4. Mobile Development (React Native + Expo, ADR-014)
+
+> Единая кодовая база `src/mobile-rn` (создаётся Sprint 24, G-26). iOS-сборки — EAS cloud (macOS не требуется); Android — локальный эмулятор на Windows или EAS. Архивный нативный трек `src/mobile` — reference-only (тег `mobile-native-final`).
 
 ### 4.1 Prerequisites
 
 | Tool | Version | Install |
 |------|---------|---------|
-| **Xcode** | 15+ | App Store |
-| **Swift** | 5.9+ | Xcode CLI tools |
-| **Swift Package Manager** | Built-in | Xcode |
-| **CocoaPods** (if needed) | Latest | `sudo gem install cocoapods` |
+| **Node.js** | LTS >= 20 | winget / nvm-windows |
+| **Expo CLI** | latest | `npx expo` (внутри проекта) |
+| **EAS CLI** | latest | `npm i -g eas-cli && eas login` |
+| **JDK** | 17 | winget (Temurin) |
+| **Android Studio + emulator** | Hedgehog+ | SDK: C:\Users\<user>\AppData\Local\Android\Sdk |
 
-### 4.2 Project Setup
+### 4.2 Project Setup (после G-26)
 
-```bash
-# Open in Xcode
-open ios/Autokulibin.xcodeproj
-
-# Or use Swift Package Manager
-swift package update
+```powershell
+cd src/mobile-rn
+npm install            # или yarn
+npx expo start         # Metro + dev-client / Expo Go
 ```
 
 ### 4.3 API Configuration
 
-```swift
-// Configuration for local dev
-struct APIConfig {
-    static let baseURL = "http://localhost:8000/api/v1"  // Local
-    // static let baseURL = "https://api.autokulibin.ru/api/v1"  // Production
-}
-
-// For simulator (localhost doesn't work on simulator)
-#if targetEnvironment(simulator)
-    static let baseURL = "http://host.docker.internal:8000/api/v1"
-#endif
+```typescript
+// src/mobile-rn/config/api.ts - единый клиент для iOS/Android
+export const API_BASE_URL =
+  Platform.OS === 'android'
+    ? 'http://10.0.2.2:8000/api/v1'    // Android emulator -> localhost хоста
+    : 'http://<host-ip>:8000/api/v1';  // iOS: устройство по LAN / EAS dev-сборка
+// production: https://api.autokulibin.ru/api/v1 (APP_ENV / expo-constants)
 ```
 
-### 4.4 Running iOS App
+### 4.4 Running Mobile App
 
-1. Open Xcode project
-2. Select target device (iPhone 15, iPhone 15 Pro)
-3. Click Run (▶)
-4. App launches on simulator
+1. `npx expo start` в `src/mobile-rn`
+2. Android: эмулятор (API 34), запуск клавишей `a`
+3. iOS: Expo Go / dev-client на физическом устройстве (QR) или `eas build --profile development -p ios`
 
-### 4.5 iOS Testing
+### 4.5 Mobile Testing
 
-```bash
-# Run unit tests
-xcodebuild test -project Autokulibin.xcodeproj \
-  -scheme Autokulibin \
-  -destination 'platform=iOS Simulator,name=iPhone 15,OS=17.0'
-
-# Run UI tests
-xcodebuild test -project Autokulibin.xcodeproj \
-  -scheme AutokulibinUITests \
-  -destination 'platform=iOS Simulator,name=iPhone 15,OS=17.0'
-```
-
----
-
-## 5. Android Development
-
-### 5.1 Prerequisites
-
-| Tool | Version | Install |
-|------|---------|---------|
-| **Android Studio** | Hedgehog+ | android.com |
-| **JDK** | 17 | Android Studio bundled |
-| **Gradle** | 8.4+ | Android Studio bundled |
-| **Emulator** | API 34 (Android 14) | Android Studio AVD Manager |
-
-### 5.2 Project Setup
-
-```bash
-# Open in Android Studio
-open android/AutokulibinAndroid
-
-# Or sync via Gradle
-./gradlew sync
-```
-
-### 5.3 API Configuration
-
-```kotlin
-// Configuration for local dev
-object APIConfig {
-    const val BASE_URL = "http://10.0.2.2:8000/api/v1"  // Android emulator
-    // const val BASE_URL = "https://api.autokulibin.ru/api/v1"  // Production
-}
-
-// For physical device (use computer's IP)
-// const val BASE_URL = "http://192.168.1.100:8000/api/v1"
-```
-
-### 5.4 Running Android App
-
-1. Open Android Studio
-2. Create/emulator (API 34 recommended)
-3. Click Run (▶)
-4. App deploys to emulator
-
-### 5.5 Android Testing
-
-```bash
-# Run unit tests
-./gradlew test
-
-# Run instrumentation tests
-./gradlew connectedAndroidTest
-
-# Generate coverage report
-./gradlew jacocoTestReport
+```powershell
+npm run test -- --coverage   # Jest + RNTL, gate >= 80% (50-testing.md)
+npx eslint .; npx tsc --noEmit
+maestro test .maestro/auth_diagnosis.yaml          # E2E, после G-32
+eas build --profile development --platform android # сборки - EAS/локально, не xcodebuild/gradle
 ```
 
 ---
@@ -381,15 +320,15 @@ psql autokulibin_dev -c "SELECT extname FROM pg_extension WHERE extname = 'pgcry
 # Should return: pgcrypto
 ```
 
-### Issue 4: iOS Simulator can't reach localhost
+### Issue 4: iOS-устройство (RN) не видит локальный бэкенд
 
 ```bash
 # Use host.docker.internal instead of localhost
-# In iOS app Configuration.swift:
+# В src/mobile-rn/config/api.ts (Platform.select):
 static let baseURL = "http://host.docker.internal:8000/api/v1"
 
 # If host.docker.internal doesn't work, use computer IP
-ipconfig getifaddr en0  # Mac
+ipconfig   # Windows: IPv4 машины в LAN (wifi/ethernet)
 # Use returned IP: http://<IP>:8000/api/v1
 ```
 
@@ -397,11 +336,11 @@ ipconfig getifaddr en0  # Mac
 
 ```bash
 # Use 10.0.2.2 for Android emulator
-# In Android app APIConfig.kt:
+# В src/mobile-rn/config/api.ts (ветка android):
 const val BASE_URL = "http://10.0.2.2:8000/api/v1"
 
 # For physical device, use computer's IP
-adb shell netcfg  # Find emulator network config
+adb shell ip addr show wlan0   # сеть эмулятора
 ```
 
 ### Issue 6: Alembic migration errors
@@ -521,8 +460,8 @@ helm install autokulibin infrastructure/helm/autokulibin/ \
 | Backend won't start | `uvicorn src.main:app --reload` | Check .env, dependencies, DB connection |
 | Frontend can't connect | `curl localhost:8000/health` | Check CORS, BASE_URL, network |
 | Database migrations fail | `alembic current` | Check schema, extensions, permissions |
-| iOS build fails | Xcode build logs | Clean build folder, update SPM packages |
-| Android build fails | `./gradlew clean build` | Update Gradle, sync project |
+| iOS build fails | `eas build` logs (EAS cloud) | Проверить credentials/profile; повтор `eas build --profile development -p ios` |
+| Android build fails | `npx expo run:android` / EAS logs | JDK/SDK env; повтор `eas build --profile development -p android` |
 | SSE streaming stops | Server logs, browser console | Check heartbeat, proxy timeouts |
 | Rate limiting blocks | Redis logs, rate limit headers | Check Redis connection, fallback |
 
@@ -550,7 +489,7 @@ pg_dump autokulibin_dev > backup_$(date +%Y%m%d).sql
 psql autokulibin_dev < backup_YYYYMMDD.sql
 
 # Run all tests
-pytest && xcodebuild test -project ios/Autokulibin.xcodeproj && ./gradlew test
+pytest; cd src/mobile-rn; npm run test -- --coverage   # Backend + RN (Jest/RNTL, ADR-014)
 
 # Generate API docs
 # Swagger UI: http://localhost:8000/docs
