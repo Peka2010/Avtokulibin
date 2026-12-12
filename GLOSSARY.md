@@ -1,7 +1,7 @@
 # Glossary & Terminology — АвтоКулибин
 
-**Дата:** 2026-09-29  
-**Версия:** 1.0  
+**Дата:** 2026-09-29 · **Ревизия:** 2026-12-12 (ADR-014: RN+Expo)  
+**Версия:** 1.1  
 **Статус:** Active — пополняется по мере появления новых терминов  
 
 ---
@@ -54,26 +54,44 @@
 
 ## 3. Technical Terms (Mobile)
 
+### 3.1 Current — React Native + Expo (ADR-014)
+
 | Term | Definition | Platform |
 |------|-----------|----------|
-| **SwiftUI** | UI framework для iOS | iOS |
-| **NavigationStack** | Навигация iOS 16+ | iOS |
-| **TabView** | Табы в SwiftUI | iOS |
-| **Core Data** | Оффлайн кэш iOS | iOS |
-| **Keychain** | Хранение токенов iOS | iOS |
-| **Jetpack Compose** | UI framework для Android | Android |
-| **MVVM** | Архитектурный паттерн | Android |
-| **ViewModel** | Управление состоянием | Android |
-| **StateFlow** | Реактивный поток данных | Android |
-| **Room DB** | Оффлайн кэш Android | Android |
-| **Hilt** | Dependency injection | Android |
-| **Coroutines** | Асинхронное программирование | Android |
-| **WorkManager** | Фоновые задачи | Android |
-| **BiometricPrompt** | Биометрическая аутентификация | Android |
-| **EncryptedSharedPreferences** | Зашифрованное хранение | Android |
-| **FaceID/TouchID** | Биометрия iOS | iOS |
-| **Deep Linking** | Прямые ссылки на экраны | iOS/Android |
-| **Pull-to-Refresh** | Обновление списка свайпом | iOS/Android |
+| **React Native (RN core)** | Единая мобильная кодовая база iOS+Android (0.7x + TypeScript) | RN |
+| **Expo SDK** | Managed-платформа поверх RN: рантайм, API, dev-client | RN |
+| **EAS (Expo Application Services)** | Облачные сборки Build/Submit, credentials, Update | RN (cloud) |
+| **expo-router** | Файловая навигация (tabs/stack/deep link) | RN |
+| **Managed workflow** | Сборки без локального Xcode/Gradle — в облаке EAS | RN |
+| **Platform.select** | Ветвление платформенного кода в единой базе | RN |
+| **expo-secure-store** | Хранение токенов (вместо Keychain/EncryptedSharedPreferences) | RN |
+| **expo-local-authentication** | Биометрия (FaceID/TouchID/BiometricPrompt) | RN |
+| **expo-linking** | Deep link: Universal Links / App Links / URI schemes | RN |
+| **Dev Client** | Локальная сборка с нативными модулями вне Expo-реестра (эскалация L2) | RN |
+| **MVVM / ViewModel** | Паттерн управления состоянием из спеков (хуки + ViewModel) | RN |
+| **Deep Linking** | Прямые ссылки на экраны (AASA/assetlinks — на стороне домена) | RN iOS/Android |
+| **Pull-to-Refresh** | Обновление списка свайпом (RefreshControl) | RN iOS/Android |
+
+### 3.2 Legacy (native, archived — ветка `src/mobile`, тег `mobile-native-final`)
+
+| Term | Definition | Platform |
+|------|-----------|----------|
+| **SwiftUI** | UI framework для iOS | iOS (archived) |
+| **NavigationStack** | Навигация iOS 16+ | iOS (archived) |
+| **TabView** | Табы в SwiftUI | iOS (archived) |
+| **Core Data** | Оффлайн кэш iOS | iOS (archived) |
+| **Keychain** | Хранение токенов iOS | iOS (archived) |
+| **FaceID/TouchID** | Биометрия iOS (API) | iOS (archived) |
+| **Jetpack Compose** | UI framework для Android | Android (archived) |
+| **StateFlow** | Реактивный поток данных | Android (archived) |
+| **Room DB** | Оффлайн кэш Android | Android (archived) |
+| **Hilt** | Dependency injection | Android (archived) |
+| **Coroutines** | Асинхронное программирование | Android (archived) |
+| **WorkManager** | Фоновые задачи | Android (archived) |
+| **BiometricPrompt** | Биометрическая аутентификация (API) | Android (archived) |
+| **EncryptedSharedPreferences** | Зашифрованное хранение | Android (archived) |
+| **UIKit / CoreData / Combine / Intents (iOS)** | Прочие нативные iOS-механизмы | iOS (archived) |
+| **XML layouts / Retrofit / Coil (Android)** | Прочие нативные Android-механизмы | Android (archived) |
 
 ---
 
@@ -135,13 +153,13 @@
 
 | Term | Definition | Tool |
 |------|-----------|------|
-| **Unit Test** | Тест отдельных функций | pytest, XCTest, JUnit |
+| **Unit Test** | Тест отдельных функций | pytest, Jest + @testing-library/react-native |
 | **Integration Test** | Тест взаимодействия компонентов | pytest, UI tests |
-| **E2E Test** | End-to-end тест всего потока | Cypress, Appium |
+| **E2E Test** | End-to-end тест всего потока | Playwright (web), Maestro (RN) |
 | **Smoke Test** | Быстрая проверка основных функций | CI/CD |
 | **Regression Test** | Проверка на повторение багов | Test suite |
 | **Load Test** | Нагрузочное тестирование | k6, JMeter |
-| **Coverage** | Процент покрытого кода тестами | pytest-cov, JaCoCo |
+| **Coverage** | Процент покрытого кода тестами | pytest-cov, Jest (coverage-istanbul) |
 | **SAST** | Static Application Security Testing | bandit, trivy |
 | **Quality Gate** | Критерий приёмки фазы | QG-0 to QG-5 |
 | **RICE** | Prioritization framework (Reach, Impact, Confidence, Effort) | Backlog |
@@ -261,7 +279,7 @@
 
 ---
 
-**Document version:** 1.0  
-**Last updated:** 2026-09-29  
+**Document version:** 1.1 (ревизия ADR-014)  
+**Last updated:** 2026-12-12  
 **Total terms:** 150+  
 **Next review:** When new technology/domain term appears

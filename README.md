@@ -11,8 +11,7 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 ## Architecture
 
 - **Backend:** Python 3.12 + FastAPI + PostgreSQL 15 + pgvector + Redis
-- **iOS:** SwiftUI + Core Data + Keychain
-- **Android:** Jetpack Compose + Room DB + Hilt
+- **Mobile (iOS + Android):** React Native 0.7x + TypeScript, Expo Managed + EAS (`src/mobile-rn`, ADR-014; нативный трек `src/mobile` — ARCHIVED)
 - **Web:** Vanilla JS + HTML5 + CSS3 SPA
 - **Infrastructure:** Kubernetes + Helm + CI/CD (GitVerse)
 
@@ -76,7 +75,8 @@ autokulibin/
 ├── specs/                     # Open-Spec directory (API, Data, Screens)
 ├── src/                       # Source code
 │   ├── backend/               # FastAPI backend
-│   ├── mobile/                # iOS + Android
+│   ├── mobile/                # native iOS + Android — ARCHIVED (ADR-014)
+│   ├── mobile-rn/             # React Native + Expo (Sprint 24)
 │   └── web/                   # Web SPA
 ├── backups/                   # Backup snapshots
 └── docs/                      # Project documentation
@@ -87,5 +87,5 @@ autokulibin/
 - **Project Lead:** PM Agent
 - **Architecture:** Architect Agent
 - **Security:** Security Agent
-- **Implementation:** Backend, iOS, Android, DevOps Agents
+- **Implementation:** Backend, RN-Frontend, Web-Frontend, DevOps Agents
 - **Product Owner:** Human PO
