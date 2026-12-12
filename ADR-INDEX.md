@@ -376,6 +376,65 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 
 ---
 
+### ADR-014: React Native + Expo (Managed + EAS) вместо нативных стеков
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-014 |
+| **Дата** | 2026-12-12 |
+| **Статус** | ✅ Accepted |
+| **Автор** | Architect Agent + Human PO |
+| **Фаза** | Phase 2 (Implementation) / Sprint 24 |
+
+**Контекст:** команда работает на Windows; релизный контур iOS требует macOS/Xcode — блокеры сборки и публикации. Две нативные кодовые базы (Swift/SwiftUI + Kotlin/Compose) удваивают стоимость поддержки: налог конгруэнтности DEVELOPMENT-PROTOCOL §1.4.1 и двойной кросс-платформенный баг-тестинг §1.4.2, рост токенов на согласование изменений между платформами.
+
+**Решение (PO 2026-12-12, L3-6/L3-7 в `80-escalation.md`):**
+- Единая мобильная кодовая база: **React Native 0.7x + TypeScript**, **Expo Managed workflow**, навигация `expo-router`.
+- **EAS Build** (облачные iOS-сборки — Mac не требуется), **EAS Submit** в App Store/Google Play; Android-сборка локально на Windows (эмулятор/устройство).
+- Состояние/логика: хуки + ViewModel-паттерн из спецификаций; транспорт: существующий REST + SSE-парсер поверх `fetch` (**протокол ADR-013 не меняется**); API-контракт бэкенда не меняется.
+- Секьюрити: токены в expo-secure-store; deep link — те же URI-schemes, реализация expo-linking.
+- `src/mobile` (be0e0b7) → архив с тегом `mobile-native-final`; RN — трек-ветка `src/mobile-rn` (Sprint 24).
+- Спецификации экранов: структура RULE-6 (4 файла) сохраняется; `ios/`, `android/` — **платформенные оверрайды RN** (safe area, жесты, push APNs/FCM, биометрия, keyboard, мин. версии ОС, EAS-настройки) — L3-8.
+- Тестирование: Jest + @testing-library/react-native (coverage ≥80%, порог прежний), E2E Maestro (опция Detox).
+- Роли (RULE-14): AGENT-IOs-006 / AGENT-ANDROID-007 → Retired; новая P0-роль RN-Frontend / **AGENT-RN-018**.
+
+**Последствия:**
+- (+) ёмкость мобильного трека −30–40%; конгруэнтность §1.4.1 автоматизирована (одна реализация); релизный контур iOS без Mac.
+- (−) переписывание существующего нативного кода (`src/mobile` архив); vendor-lock Expo/EAS (детерминируется ADR-015); риск нативных модулей вне реестра Expo → политика: только expo-modules/реестр, кастом — через dev-client.
+- (−) Rules/design артефакты синхронизируются волной плана Session 84 (зоны 2–8).
+
+**Файлы:** `docs/why/react-native-mobile-stack.md`, `docs/why/spec-platform-files-rn.md`, `.gigacode/rules/00-project.md §Границы`, `.gigacode/rules/50-testing.md`, `DEVELOPMENT-PROTOCOL.md §1.4`
+
+---
+
+### ADR-015: Гибридная инфраструктура — cloud.ru (dev/stage/prod) + EAS (mobile CI) + GitVerse CI
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-015 |
+| **Дата** | 2026-12-12 |
+| **Статус** | 🟡 Proposed (ожидает утверждения PO — гейт 0.8, бюджет L3-9) |
+| **Автор** | Architect Agent + SRE-Engineer (45) |
+| **Фаза** | Phase 2 (Procurement P10) / Sprint 23–25 |
+
+**Контекст:** GigaChat API остановлен 2026-11-30 (риск чекпоинта) — LLM нужен на cloud.ru; 152-ФЗ требует локализации ПДн в РФ; локальная Windows-машина не содержит тулчейнов и не может быть носителем стендов; мобильные сборки iOS требуют macOS (резолв ADR-014 → EAS). Ресурсы разнородны по целям: разработка, тестирование, прод.
+
+**Решение (проектное, до утверждения PO):**
+- **cloud.ru**: три среды backend/web — dev (PG16+pgvector, Redis, S3), stage/test (зеркало prod, анонимизированные данные, e2e-контур Playwright/Maestro/k6), prod (HA ADR-006/008, TLS ADR-009, мониторинг, бэкапы/DR); LLM-сервисы cloud.ru вместо GigaChat (ADR-005 factory позволяет подмену провайдера).
+- **Expo EAS cloud**: единственная сборочно-публикационная среда мобильных артефактов (iOS/Android), секретов ПДн не содержит.
+- **GitVerse**: git-hosting + CI backend/web (сборка → registry → deploy на cloud.ru).
+- **Локальная Windows**: только dev-инструменты (Node, RN, Android emulator) + доступ к стендам по защищённому каналу.
+- Единые реестры: `infrastructure/ENVIRONMENTS.md` (ресурсы × среды × владельцы × доступы), `infrastructure/INTEGRATIONS.md` (матрица стыков и секретов).
+
+**Последствия:**
+- Финансовые обязательства (аренда cloud.ru, EAS-тариф, аккаунты сторов) — только через L3-9/P10 Procurement.
+- Vendor lock (cloud.ru, EAS) — риск в `05-Risk-Register.md`; сетевые стыки разнородных ресурсов — задачи G-30…G-34 (`20-scope.md`), трек в `30-planning.md`.
+- CI backend/web не покрывает мобильные артефакты — канал мобильных артефактов замыкается на EAS.
+
+**Файлы:** `ADR-014`, `docs/why/react-native-mobile-stack.md`, `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `ENVIRONMENT-GUIDE.md`, `05-Risk-Register.md`
+
+---
+
 ## Как добавить новый ADR
 
 1. Создать файл `ADR-NNN-short-title.md` в этом каталоге
@@ -391,7 +450,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 
 ---
 
-**Document version:** 1.0  
-**Last updated:** 2026-09-29  
-**Total ADRs:** 13  
+**Document version:** 1.1  
+**Last updated:** 2026-12-12  
+**Total ADRs:** 15  
 **Next review:** After Sprint 1 completion
