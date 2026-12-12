@@ -1,7 +1,7 @@
 # Development Protocols — АвтоКулибин
 
-**Дата:** 2026-09-29  
-**Версия:** 1.0  
+**Дата:** 2026-09-29 · **Ревизия:** 2026-12-12 (ADR-014: мобильный трек → React Native + Expo)  
+**Версия:** 1.1  
 **Статус:** Active — enforced by CI/CD gates  
 
 ---
@@ -30,26 +30,16 @@
 - [ ] Logging at appropriate levels
 - [ ] Comments only for complex logic
 
-**iOS (Swift/SwiftUI):**
-- [ ] SwiftUI preferred over UIKit
-- [ ] NavigationStack for iOS 16+
-- [ ] State management: @StateObject/@ObservedObject
-- [ ] No force unwrapping (!)
-- [ ] Error handling with Result/throw
-- [ ] Unit tests for view models
-- [ ] UI tests for critical flows
-- [ ] Design tokens used (no hardcoded colors)
-
-**Android (Kotlin/Compose):**
-- [ ] Kotlin preferred over Java
-- [ ] Jetpack Compose for UI
-- [ ] MVVM architecture (ViewModel + StateFlow)
-- [ ] Hilt for DI
-- [ ] Coroutines + Flow for async
-- [ ] No lateinit without init check
-- [ ] Error handling with Result/throw
-- [ ] Unit tests for view models
-- [ ] M3 design tokens used
+**Mobile (React Native + Expo, TypeScript):**
+- [ ] TypeScript strict mode, no `any` in domain/api-client
+- [ ] expo-router for navigation (no detached navigators)
+- [ ] State: hooks + ViewModel-паттерн из спеков; бизнес-правила не дублировать
+- [ ] Error handling with typed Result/throw; SSE retry/backoff per ADR-013
+- [ ] Токены только в expo-secure-store (никогда AsyncStorage)
+- [ ] Платформенные различия через Platform.select + оверрайды ios/android из спеков
+- [ ] Новые нативные модули только из реестра Expo (иначе dev-client + эскалация L2)
+- [ ] Unit tests (Jest + @testing-library/react-native) для view models; coverage ≥ 80% (50-testing.md)
+- [ ] Design tokens из 12-Design-Tokens.md (StyleSheet/theme, no hardcoded colors)
 
 **DevOps (Helm/K8s):**
 - [ ] SecurityContext on all deployments
@@ -73,36 +63,35 @@
 
 ## 1.4 Cross-Platform Parity Rules
 
-Проект АвтоКулибин имеет два мобильных клиента (iOS SwiftUI + Android Jetpack Compose), работающих с общим бэкендом. Для обеспечения консистентности поведения, качества и покрытия всех платформ действуют следующие правила.
+Проект АвтоКулибин имеет единую мобильную кодовую базу (React Native + Expo, ADR-014) и Web-клиент, работающих с общим бэкендом. Платформы iOS и Android — сборки одного RN-приложения. Действуют следующие правила.
 
 ### 1.4.1 Congruent Changes
 
-> **Правило:** Любое изменение в коде и бизнес-логике системы, вводимое для работы на macOS/iOS, должно влечь за собой конгруэнтное (соответствующее) изменение в Android-коде, и наоборот.
+> **Правило:** Единая RN-кодовая база — конгруэнтность между мобильными платформами обеспечивается одной реализацией автоматически. Изменение API-контракта бэкенда → обновление клиентов (RN + Web SPA) в той же волне. Платформенные различия — через оверрайды `ios/`/`android/` в спеках и Platform.select в коде с фиксацией в PR.
 
 | Сценарий | Требование |
 |----------|-----------|
-| Добавлена новая фича на iOS | Конгруэнтная фича должна быть реализована на Android |
-| Добавлена новая фича на Android | Конгруэнтная фича должна быть реализована на iOS |
-| Изменён API-контракт бэкенда | Оба клиента должны быть обновлены для работы с новой схемой |
-| Изменена бизнес-логика (бэкенд, iOS или Android) | Влияние на все платформы должно быть проанализировано и применено конгруэнтно |
-| Изменён data model / схема БД | Миграция + обновления моделей на обеих мобильных платформах |
+| Добавлена новая фича в RN | Реализация одна для iOS+Android; платформенные отличия — Platform.select + оверрайд-секции спеков |
+| Изменён API-контракт бэкенда | Оба клиента (RN + Web SPA) обновлены для работы с новой схемой в той же волне |
+| Изменена бизнес-логика (бэкенд) | Влияние на RN- и Web-клиентов проанализировано и применено |
+| Изменён data model / схема БД | Миграция + обновления DTO/моделей в RN api-client |
 
-**Исключения** (когда конгруэнтность не требуется):
-- Платформо-специфичные возможности (Push Notifications, Biometrics, Deep Link URI format)
-- Ошибки платформенного фреймворка, не имеющие аналога на другой платформе
+**Исключения** (платформо-специфичные, живут в оверрайдах `ios/`/`android/`):
+- Платформо-специфичные возможности (Push Notifications APNs/FCM, Biometrics, Deep Link URI format — Universal Links vs Intent Filters)
+- Ошибки платформенного фреймворка (RN/Expo), не имеющие аналога на другой ОС
 - Фичи, явно спроектированные как платформо-специфичные (обоснование в PR)
 
 > Исключения должны быть задокументированы в описании PR.
 
 ### 1.4.2 Cross-Platform Bug Testing
 
-> **Правило:** Ошибка, обнаруженная при тестировании на macOS/iOS, должна влечь за собой целенаправленное тестирование на Android на предмет повторения аналогичной ошибки в коде и логике, и наоборот.
+> **Правило:** Ошибка, обнаруженная в RN на iOS, влечёт целенаправленное тестирование на Android на предмет повторения аналогичной ошибки (платформенные оверрайды и отличия рантаймов), и наоборот.
 
 | Сценарий | Требование |
 |----------|-----------|
-| Найден баг на iOS | Перед закрытием задачи проверить аналогичный сценарий на Android |
-| Найден баг на Android | Перед закрытием задачи проверить аналогичный сценарий на iOS |
-| Найден баг в API-контракте бэкенда | Проверить, что оба клиента корректно обрабатывают исправленный контракт |
+| Найден баг в RN на iOS | Перед закрытием задачи проверить аналогичный сценарий на RN Android |
+| Найден баг в RN на Android | Перед закрытием задачи проверить аналогичный сценарий на RN iOS |
+| Найден баг в API-контракте бэкенда | Проверить, что оба клиента (RN + Web) корректно обрабатывают исправленный контракт |
 | Найден баг в модели данных | Проверить десериализацию на обеих платформах (mapping, nullability, defaults) |
 | Найден баг в UI/UX | Проверить визуальное отображение и поведение на обеих платформах |
 
@@ -110,17 +99,17 @@
 
 1. Описать баг в трекере с указанием платформы
 2. Добавить тег `cross-platform-check` к задаче
-3. При review PR с фиксом — проверить конгруэнтный код на другой платформе
+3. При review PR с фиксом — проверить оверрайд и рантайм другой платформы
 4. Если конгруэнтный баг найден — создать связанную задачу и не закрывать оригинал
 
 ### 1.4.3 PR Checklist — Cross-Platform
 
-При создании PR, затрагивающего общий код, логику или API-контракт, автор обязан:
+При создании PR, затрагивающий общий код, логику или API-контракт, автор обязан:
 
-- [ ] Подтвердить, что конгруэнтное изменение применено к другой мобильной платформе
+- [ ] Подтвердить, что RN-реализация работает на обеих платформах (эмулятор/устройство)
 - [ ] Проверить, что исправление бага на одной платформе протестировано на другой
-- [ ] Если изменение платформо-специфично — объяснить почему в описании PR
-- [ ] Убедиться, что бэкенд-изменения протестированы с обоими клиентами
+- [ ] Если изменение платформо-специфично — оформить как оверрайд и объяснить в описании PR
+- [ ] Убедиться, что бэкенд-изменения протестированы с обоими клиентами (RN + Web)
 
 ---
 
@@ -195,10 +184,16 @@ examples:
 
 ## Affected Components
 - [ ] Backend
-- [ ] iOS
-- [ ] Android
+- [ ] Mobile RN — iOS build
+- [ ] Mobile RN — Android build
+- [ ] Web SPA
 - [ ] Infrastructure
 - [ ] Documentation
+
+## Platform Overrides (если затронуты)
+- [ ] ios/spec.md оверрайд изменён
+- [ ] android/spec.md оверрайд изменён
+- [ ] Platform.select в коде (указать модуль)
 
 ## Checklist
 - [ ] Code follows style guidelines
@@ -231,9 +226,9 @@ examples:
 openapi-python-path --spec 01-API-Contract.yaml --output mocks/
 
 # Step 3: Implement backend
-# Step 4: Generate SDKs for iOS/Android
-openapi-generator generate -g swift5 -i 01-API-Contract.yaml -o ios/
-openapi-generator generate -g java -i 01-API-Contract.yaml -o android/
+# Step 4: Generate types for clients (ADR-014)
+openapi-typescript 01-API-Contract.yaml -o src/types/api.ts   # RN + Web
+# api-client слой — ручной (единый для RN/Web, поверх fetch; SSE по ADR-013)
 
 # Step 5: Validate implementation against contract
 openapi-validator validate --spec 01-API-Contract.yaml --target src/
@@ -391,60 +386,46 @@ async def create_payment(payment: PaymentRequest):
 
 ## 6. Mobile Development Protocol
 
-### 6.1 iOS Conventions
+### 6.1 RN Conventions (единая кодовая база iOS+Android, ADR-014)
 
 | Rule | Description |
 |------|-------------|
-| **SwiftUI first** | Use SwiftUI over UIKit for new screens |
-| **NavigationStack** | iOS 16+ preferred, TabView + NavigationStack |
-| **State management** | @StateObject for owned state, @ObservedObject for shared |
-| **Network layer** | URLSession + async/await, no callbacks |
-| **Offline** | Core Data for persistent cache |
-| **Design tokens** | Use colors/typography from 12-Design-Tokens.md |
-| **Accessibility** | Dynamic Type, VoiceOver labels, 44pt touch targets |
+| **Expo Managed** | expo-router для навигации; сборки — EAS, не локальный xcodebuild/gradle |
+| **TypeScript strict** | Домен/DTO из openapi-typescript; api-client переиспользуемый (src/shared при переходе) |
+| **State management** | Хуки + ViewModel-паттерн из спеков; бизнес-правила не дублировать |
+| **Network layer** | REST + SSE-парсер поверх fetch по ADR-013; retry exponential backoff 1-30s |
+| **Secrets** | expo-secure-store (токены); никогда AsyncStorage |
+| **Offline** | AsyncStorage/MMKV для кэша (бэкенд-поддержка — G-12, PENDING) |
+| **Design tokens** | StyleSheet/theme из 12-Design-Tokens.md; состояния 16-Empty-Error-Loading-States.md |
+| **Accessibility** | accessibilityLabel/hint, touch targets ≥ 44pt (iOS) / 48dp (Android) |
 
-### 6.2 Android Conventions
+### 6.2 Platform Overrides (ios/android)
 
-| Rule | Description |
-|------|-------------|
-| **Jetpack Compose** | Compose over XML layouts |
-| **MVVM** | ViewModel + StateFlow for state |
-| **DI** | Hilt for dependency injection |
-| **Async** | Coroutines + Flow, no callbacks |
-| **Offline** | Room DB for persistent cache |
-| **Design tokens** | Material 3 theme, colors from 12-Design-Tokens.md |
-| **Accessibility** | 48dp touch targets, contentDescription, TalkBack |
+| Area | iOS | Android |
+|------|-----|---------|
+| Push | APNs через EAS | FCM через EAS |
+| Deep link | Universal Links (AASA на домене) | Intent Filters (assetlinks.json) |
+| Биометрия | expo-local-authentication (FaceID/TouchID) | expo-local-authentication (BiometricPrompt) |
+| Safe area / жесты | notch, swipe-back | edge-to-edge, predictive back |
+| Мин. версии ОС | по Expo SDK (ADR-014) | по Expo SDK (ADR-014) |
+
+> Реализация — Platform.select в коде + секции `ios/`/`android/` в спеках экранов (RULE-6, ред. ADR-014).
 
 ### 6.3 Mobile API Client
 
-```swift
-// iOS example
-protocol APIClientProtocol {
-    func getDiagnosis(id: UUID, completion: @escaping (Result<Diagnosis, APIError>) -> Void)
-    func streamDiagnosis(carId: UUID, query: String) -> AsyncThrowingStream<SSEChunk, Error>
+```typescript
+// RN example — единый клиент для iOS/Android (src/mobile-rn)
+export interface APIClientProtocol {
+  getDiagnosis(id: string): Promise<Result<Diagnosis, APIError>>;
+  streamDiagnosis(carId: string, query: string): AsyncIterable<SSEChunk>;
 }
 
-class APIClient: APIClientProtocol {
-    private let baseURL = APIConfig.baseURL
-    private let session = URLSession.shared
-    
-    func streamDiagnosis(carId: UUID, query: String) -> AsyncThrowingStream<SSEChunk, Error> {
-        // SSE streaming implementation
-    }
-}
-```
+export class APIClient implements APIClientProtocol {
+  constructor(private readonly baseUrl: string) {}
 
-```kotlin
-// Android example
-interface APIClient {
-    suspend fun getDiagnosis(@Path("id") id: UUID): Diagnosis
-    fun streamDiagnosis(@Query("carId") carId: UUID, @Query("query") query: String): Flow<SSEChunk>
-}
-
-class APIClientImpl(
-    @Named("apiBase") private val baseUrl: String
-) : APIClient {
-    // SSE streaming implementation
+  async *streamDiagnosis(carId: string, query: string): AsyncIterable<SSEChunk> {
+    // SSE поверх fetch: chunk types / heartbeat по ADR-013; retry backoff 1-30s
+  }
 }
 ```
 
@@ -469,8 +450,9 @@ class APIClientImpl(
 | Component | Minimum Coverage | Tool |
 |-----------|-----------------|------|
 | **Backend** | ≥ 80% | pytest-cov |
-| **iOS** | ≥ 70% | Xcode Coverage |
-| **Android** | ≥ 70% | JaCoCo |
+| **Mobile RN (iOS+Android)** | ≥ 80% (50-testing.md) | Jest + @testing-library/react-native (coverage-istanbul) |
+| **Web SPA** | ≥ 80% | Jest |
+| **E2E mobile** | Maestro flows (опция Detox) | G-32 stage-среда |
 | **Infra** | N/A (integration tests) | Helm test |
 
 ### 7.3 Test Naming Convention
@@ -480,16 +462,11 @@ class APIClientImpl(
 def test_auth_sends_sms_on_valid_phone():
     """Feature: SMS auth -> Scenario: valid phone -> Should: send SMS"""
 
-# iOS
-func test_whenUserEntersValidPhone_thenSMSButtonEnabled() {
-    // Given-When-Then format
-}
-
-# Android
-@Test
-fun `when user enters valid phone then SMS button should be enabled`() {
-    // Given-When-Then format
-}
+# Mobile RN (Jest + RNTL)
+// Given-When-Then format
+it('when user enters valid phone then SMS button should be enabled', async () => {
+  // render + userEvent
+});
 ```
 
 ### 7.4 CI/CD Gates
@@ -500,14 +477,16 @@ jobs:
   lint:
     steps:
       - ruff check src/          # Backend lint
-      - swiftlint lint           # iOS lint
-      - ktlint                   # Android lint
+      - eslint . && tsc --noEmit # Mobile RN lint (src/mobile-rn)
 
   test:
     steps:
       - pytest --cov=src --cov-fail-under=80  # Coverage gate
-      - xcodebuild test                              # iOS tests
-      - ./gradlew test                               # Android tests
+      - jest --coverage --ci                   # RN tests (Jest+RNTL, gate ≥80%)
+
+  build-mobile:
+    steps:
+      - eas build --profile development --platform all  # EAS cloud (ADR-014)
 
   security:
     steps:
@@ -643,7 +622,7 @@ S3/S4 Incident:
 
 ---
 
-**Document version:** 1.0  
-**Last updated:** 2026-09-29  
+**Document version:** 1.1 (ревизия ADR-014)  
+**Last updated:** 2026-12-12  
 **Owner:** Architect Agent + DevOps Agent  
 **Next review:** When new technology adopted or team grows
