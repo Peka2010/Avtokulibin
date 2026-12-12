@@ -1,6 +1,6 @@
 # PROJECT-CHECKPOINT — АвтоКулибин
 
-**Версия чекпоинта:** v2.0 (структура «состояние + окно», 2026-12-11, Session 83)
+**Версия чекпоинта:** v2.1 (RULE-13 инициализация Session 84, 2026-12-12; структура v2.0 — Session 83)
 **Полная история:** `docs/archive/checkpoint-history.md` · **Детали сессий:** `docs/sessions/`
 **Чтение по ярусам (RULE-3 §3.4):** сначала этот файл до конца раздела «Ветки» (~60 строк) — глубже только при отсутствии данных
 **Проект:** DTSNSSUM — AI-агент «Автоконсультант АвтоКулибин» | **Архитектура:** v15.2 | **План:** v8.0 (iOS + Android + Web)
@@ -11,8 +11,8 @@
 
 | Параметр | Значение |
 |----------|----------|
-| **Всего сессий** | 83 |
-| **Статус** | ✅ Session 83 FINAL (тег `session-83-final`) |
+| **Всего сессий** | 84 |
+| **Статус** | ▶ Session 84 открыта (RULE-13 init выполнен) · ✅ Session 83 FINAL (тег `session-83-final`) |
 | **Git HEAD (anchor)** | `d1e5ac6` chore(backup) + финальный коммит чекпоинта = тег `session-83-final` (RULE-3 §3.1) |
 | **Remote** | `git@gitverse.ru:Peka2010/Avtokulibin.git` · main синхронен с origin/main |
 | **Спринт** | Sprint 21 COMPLETE (25 SP); Sprint 22 — не открыт (TD 15 SP, 20-24% — в норме RULE-8) |
@@ -33,11 +33,11 @@
 | **Дефекты** | B-BUG-54 IN REVIEW (VERIFIED на старте Session 84) — источник `60-defects.md` |
 
 **Окно сессий (последние 5; полные описания — `docs/sessions/` и архив):**
+- **Session 84** (2026-12-12, в работе) — RULE-13 init: M1=27 505 226 · M2=13 752 613 · M3=0 · M4=0 · M5=0 · M6=13 752 613 · M7=611 185.74/ч · M8–M10=N/A (TD-14) · C1=178 783.97 ₽. Детали: `docs/sessions/session-84.md`
 - **Session 83** (2026-12-11, FINAL) — B-BUG-54 (RCA+фикс A+B+C), сверка GitVerse, дыры метрик M3–M10 закрыты решениями PO, финансовый контур (C1=178,8k ₽), чекпоинт v2.0 «состояние+окно». Детали: `docs/sessions/session-83.md`
 - **Session 82** (2026-12-11) — финализация сессии-цикла: RULE-3 triggers, RULE-13 metrics, RULE-15 diff, 12-binding. ✅ 7/7 задач Session 81
 - **Session 81** (2026-12-11) — сессия-цикл: триггеры завершения, индексация, RULE-12, метрики M1-M10. ⚠️ 6 задач перенесены
 - **Session 80** (2026-12-09) — RULE-11 checkpoint maintenance, актуализация веток GitVerse, 11 Rules
-- **Session 79** (2026-12-02) — единый `PROJECT-CHECKPOINT.md`, удалены дублирующие чекпоинты
 
 **Приоритеты:** ⏳ P10: Phase 2 (Procurement) PENDING · ⏳ P11: Phase 3 (MVP) PLANNED · ✅ P0–P9 закрыты (см. архив)
 
