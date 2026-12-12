@@ -39,7 +39,7 @@
 
 | Задача | Owner | SP | Зависимости / AC |
 |--------|-------|:--:|------------------|
-| TD-05, TD-08, TD-10, TD-11, TD-14, TD-15 + Backend Tests (12 SP) | Implementer / Tester / Data-Engineer | 19 | TD-14 выполняется на dev-среде (после G-30) |
+| TD-05, TD-08, TD-10, TD-11, TD-14, TD-15, TD-16 + Backend Tests (12 SP) | Implementer / Tester / Data-Engineer / SRE (TD-16) | 22 | TD-14 выполняется на dev-среде (после G-30); TD-16 — ADR-016 (учёт токенов) |
 | G-30 dev-среда cloud.ru (PG+pgvector, Redis, S3) | SRE-Engineer (45) | 8 | до TD-14; доступ из Windows-машины |
 | G-34 реестр секретов/доступов, маршрутизация ресурсов | SRE-Engineer + Security | 3 | при превышении ёмкости → перенос в Sprint 24 (фиксация carry-over) |
 
