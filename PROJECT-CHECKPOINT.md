@@ -1,6 +1,6 @@
 # PROJECT-CHECKPOINT — АвтоКулибин
 
-**Версия чекпоинта:** v2.2 (Session 84 FINAL — RN-миграция ADR-014; структура v2.0 — Session 83)
+**Версия чекпоинта:** v2.3 (Session 85 FINAL — зоны 3–7 плана RN-миграции; структура v2.0 — Session 83)
 **Полная история:** `docs/archive/checkpoint-history.md` · **Детали сессий:** `docs/sessions/`
 **Чтение по ярусам (RULE-3 §3.4):** сначала этот файл до конца раздела «Ветки» (~60 строк) — глубже только при отсутствии данных
 **Проект:** DTSNSSUM — AI-агент «Автоконсультант АвтоКулибин» | **Архитектура:** v16.0 (ADR-014 RN+Expo; design-артефакты — зона 5 плана, Session 85) | **План:** v9.0 (Mobile RN + Web; план-график `.gigacode/plans/1797073988139-tidy-moon.plan.md`)
@@ -12,12 +12,12 @@
 | Параметр | Значение |
 |----------|----------|
 | **Всего сессий** | 84 |
-| **Статус** | ✅ Session 84 FINAL (тег `session-84-final`) · RN-миграция: зоны −1…2 плана исполнены, зоны 3–9 → Session 85 (очередь в `docs/sessions/session-84.md`) |
-| **Git HEAD (anchor)** | `be00c16` chore(backup) + финальный коммит чекпоинта = тег `session-84-final` (RULE-3 §3.1) |
+| **Статус** | ✅ Session 85 FINAL (тег `session-85-final`) · план RN: зоны −1…5I, 7 исполнены; остаток: зона 6 (BLOCKED, команда 0.3), полный grep-аудит зоны 9 → S86 (очередь в `docs/sessions/session-85.md`) |
+| **Git HEAD (anchor)** | `5720bce` chore(backup) + финальный коммит чекпоинта = тег `session-85-final` (RULE-3 §3.1) |
 | **Remote** | `git@gitverse.ru:Peka2010/Avtokulibin.git` · main синхронен с origin/main |
 | **Спринт** | Sprint 21 COMPLETE (25 SP); Sprint 22 — не открыт (TD 15 SP, 20-24% — в норме RULE-8) · трек Sprint 23–25 утверждён: RN-миграция + инфраструктура (`30-planning.md` v1.9) |
-| **Метрики** | M1=27 505 226 · M7=611 185.74/h · **C1=178 783,97 ₽** (GigaCode 6,5 ₽/1K — PO; RULE-13). Строки S83–S84 появятся в jsonl по закрытии окон → верификация M3/M4-тегирования на старте Session 85 |
-| **Открытый риск** | ⚠️ GigaChat API остановлен 2026-11-30 — миграция на cloud.ru решена архитектурно (ADR-015, Proposed), бюджет — гейт 0.8 / L3-9 · ⏳ план RN-миграции незавершён (зоны 3–9) |
+| **Метрики** | M1=27 505 226 · M7=611 185.74/h · **C1=178 783,97 ₽** (без изменений; окна S84–S85 ещё не в jsonl — прецедент S83→S84, пересчёт M3/M4 на старте S86) |
+| **Открытый риск** | ⚠️ GigaChat API остановлен 2026-11-30 — миграция на cloud.ru решена архитектурно (ADR-015, Proposed), бюджет — гейт 0.8 / L3-9 · ⏳ план RN: зона 6 (specs-ветка) заблокирована командой 0.3 |
 
 ---
 
@@ -28,21 +28,22 @@
 | Параметр | Значение |
 |----------|----------|
 | **HEAD** | см. Executive Summary (anchor) |
-| **Gaps** | 14/33 CLOSED, 19 PENDING — G-26…G-34 добавлены (RN/Infra, ADR-014/015); «Итого» пересчитана 2026-12-12 → **PLAN-TASK-01 закрыт** (перенос строки в 90-retro — S85) |
+| **Gaps** | 14/33 CLOSED, 19 PENDING — G-26…G-34 (RN/Infra, ADR-014/015); «Итого» пересчитана → **PLAN-TASK-01 закрыт окончательно** (перенос в 90-retro `e674387`, S85) |
 | **Tech Debt** | 6 open = 15 SP → Sprint 22 (TD-05, 08, 10, 11, 14, 15); закрыто 8/15 |
-| **Дефекты** | B-BUG-54 **VERIFIED** (S84: синхронность без пере-актуализации) — статус в `60-defects.md` обновить в S85 |
+| **Дефекты** | B-BUG-54 **VERIFIED** (S85, `e674387`: два прогона синхронности S84→S85) — единственный активный трекера закрыт |
 
 **Окно сессий (последние 5; полные описания — `docs/sessions/` и архив):**
-- **Session 84** (2026-12-12, FINAL) — RN+Expo (ADR-014 Accepted, ADR-015 Proposed): L3-6…9, валидация v16.0 (гейт 0.7 APPROVED), правила 00/10 v2.1/12/20/30/50, AGENT-RN-018, G-26…G-34, трек S23–25. Метрики M1–M10 — в `docs/sessions/session-84.md`
+- **Session 85** (2026-12-12, FINAL) — план RN зоны 3–5I+7: протокол v1.1, README/GLOSSARY, V3 аддендумы BT/ST + RTM v2.1, архитектура v16.0 + changelog, `infrastructure/ENVIRONMENTS|INTEGRATIONS`, ENV-GUIDE/EAS. B-BUG-54 VERIFIED, PLAN-TASK-01 закрыт. Детали: `docs/sessions/session-85.md`
+- **Session 84** (2026-12-12, FINAL) — RN+Expo (ADR-014 Accepted, ADR-015 Proposed): L3-6…9, валидация v16.0 (гейт 0.7 APPROVED), правила 00/10 v2.1/12/20/30/50, AGENT-RN-018, G-26…G-34, трек S23–25
 - **Session 83** (2026-12-11, FINAL) — B-BUG-54 (RCA+фикс A+B+C), сверка GitVerse, дыры метрик M3–M10 закрыты решениями PO, финансовый контур (C1=178,8k ₽), чекпоинт v2.0 «состояние+окно». Детали: `docs/sessions/session-83.md`
 - **Session 82** (2026-12-11) — финализация сессии-цикла: RULE-3 triggers, RULE-13 metrics, RULE-15 diff, 12-binding. ✅ 7/7 задач Session 81
 - **Session 81** (2026-12-11) — сессия-цикл: триггеры завершения, индексация, RULE-12, метрики M1-M10. ⚠️ 6 задач перенесены
-- **Session 80** (2026-12-09) — RULE-11 checkpoint maintenance, актуализация веток GitVerse, 11 Rules
 
 **Приоритеты:** ⏳ P10: Phase 2 (Procurement) PENDING · ⏳ P11: Phase 3 (MVP) PLANNED · ✅ P0–P9 закрыты (см. архив)
 
 **Ключевые артефакты:**
-- `.gigacode/plans/1797073988139-tidy-moon.plan.md` — план-график RN-миграции (зоны 3–9 → S85) · `ADR-INDEX.md` — ADR-014/015
+- `.gigacode/plans/1797073988139-tidy-moon.plan.md` — план-график RN-миграции (зоны 3–7 ✅ S85; остаток: 6, 9) · `ADR-INDEX.md` — ADR-014/015
+- `infrastructure/ENVIRONMENTS.md` + `INTEGRATIONS.md` — реестр сред и стыков (ADR-015) · `Fazy/1-Design/07-Architecture-Change-Log-v16.0.md` — ACR-16.x
 - `Fazy/2-Implementation/2.5-Design-Approval/APPROVAL-RECORD-v16.0-MOBILE-RN.md` — APPROVED 2026-12-12
 - `.gigacode/rules/` — 11 файлов правил (единственный источник, RULE-7)
 - `Sprints.md` — Sprint 0-21, 205 SP · `TOKEN-METRICS.md` + `logs/pricing.csv` — метрики и тарифы
