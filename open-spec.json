@@ -1,20 +1,21 @@
 {
   "framework": "autokulibin-sdd",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "АвтоКулибин Spec-Driven Development",
   "description": "Spec-Driven Development framework configuration for AutoKulibin DTSNSSUM project. All implementation must reference and validate against specs in the specs/ directory.",
-  "last_updated": "2026-11-13",
+  "last_updated": "2026-12-13",
   "specs_directory": "specs",
   "changes_directory": "changes",
   "spec_structure": {
     "per_feature_isolation": true,
     "frontmatter_required": true,
     "platforms": ["web", "ios", "android"],
+    "platform_semantics": "ADR-014: ios/android = платформенные оверрайды единого RN-клиента (src/mobile-rn), не нативные реализации",
     "screen_spec_structure": {
-      "shared": "spec.md — Common: wireframes, fields, validation, states, transitions, API, support button",
+      "shared": "spec.md — Base экрана: единая RN-реализация (wireframes, fields, validation, states, transitions, API, RN-реализация, support button)",
       "web": "web/spec.md — Platform: HTML structure, CSS classes, JS API, router, ARIA",
-      "ios": "ios/spec.md — Platform: SwiftUI Views, NavigationStack, SF Symbols, Accessibility",
-      "android": "android/spec.md — Platform: @Composables, NavController, Material3, Accessibility"
+      "ios": "ios/spec.md — RN overlay iOS: safe area, жесты, keyboard, deep link (Universal Links/AASA), push (APNs), биометрия, файлы, мин. версия ОС, EAS profile — только различия (ADR-014)",
+      "android": "android/spec.md — RN overlay Android: edge-to-edge, predictive back, keyboard (adjustResize), deep link (Intent Filters/assetlinks), push (FCM), BiometricPrompt, SAF, EAS profile — только различия (ADR-014)"
     },
     "frontmatter_schema": {
       "spec": "string (feature identifier)",
@@ -135,6 +136,14 @@
         "Implement screens matching wireframes, fields, states exactly",
         "Update spec frontmatter related_tasks after implementation",
         "Run Playwright tests to verify spec compliance"
+      ]
+    },
+    "rn_frontend_agent": {
+      "responsibilities": [
+        "Read specs/screens/{feature}/spec.md + ios|android overlays before implementation (ADR-014)",
+        "Implement each screen once in src/mobile-rn; platform differences via Platform.select + overlay sections",
+        "Cover with Jest + @testing-library/react-native (>=80%) and Maestro flows",
+        "Update spec frontmatter related_tasks after implementation"
       ]
     },
     "qa_agent": {
