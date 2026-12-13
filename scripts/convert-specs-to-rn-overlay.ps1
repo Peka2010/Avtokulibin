@@ -330,7 +330,7 @@ if (-not (Test-Path $SpecsRoot)) {
     throw ('нет каталога ' + $SpecsRoot + ' — нужен git worktree add .worktrees/specs-rn specs')
 }
 
-$screens = if ($Screens.Count -gt 0) { $Screens } else {
+$screens = if ($Screens.Count -gt 0) { @($Screens -join ',' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) } else {
     @(Get-ChildItem -Directory (Join-Path $SpecsRoot 'screens') | Where-Object { Test-Path (Join-Path $_.FullName 'spec.md') } | ForEach-Object { $_.Name })
 }
 $plats = if ($Platform -eq 'all') { @('ios', 'android') } else { @($Platform) }
