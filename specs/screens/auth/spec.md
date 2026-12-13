@@ -1,11 +1,11 @@
 ---
 spec: auth
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: implemented
@@ -32,6 +32,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # Auth Screens Specification — АвтоКулибин
@@ -307,6 +310,34 @@ change_log:
 | Auth | `/api/v1/auth/refresh` | POST | 1.3 |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `PhoneInput` | 1.1 | маска + `keyboardType="phone-pad"`, код страны отдельным полем |
+| `ConsentCheckbox` | 1.1 | согласие на обработку ПДн (152-ФЗ), блокирует Primary до отметки |
+| `OtpBoxes` | 1.2 | 6 ячеек, `autoComplete="sms-otp"`, paste-обработка, авторит при заполнении |
+| `ResendTimer` | 1.2 | обратный отсчёт с `AppState`-устойчивостью, lock по rate-limit (429) |
+| `SessionRestorer` | 1.3 | чтение токена из `expo-secure-store`, редирект на Dashboard (0.1) |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Отправить код | `api.auth.requestSms(phone)` | `POST /api/v1/auth/sms/request` |
+| Подтвердить код | `api.auth.verifySms(phone, code)` | `POST /api/v1/auth/sms/verify` |
+| Обновить сессию | `api.auth.refresh(refreshToken)` | `POST /api/v1/auth/refresh` |
+
+> Токены — только в `expo-secure-store`; 429 от `/auth/sms/request` показывает cooldown на `ResendTimer`.
 
 ## Support Button — Every Screen
 
