@@ -1,7 +1,7 @@
 # 12 — Binding: Rule-to-Artifact Mapping
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Версия:** 1.2.0 (Session 87, 2026-12-13 — RULE-15/15.1 пакетный режим подтверждений) · 1.1.0 (Session 84, 2026-12-12 — ADR-014)
+**Версия:** 1.3.0 (Session 87, 2026-12-13 — RULE-15.1/15.2: автономия агента + остановочные точки) · 1.2.0 · 1.1.0 (Session 84, ADR-014)
 **Статус:** ✅ ACTIVE
 
 ---
@@ -36,7 +36,8 @@
 | RULE-12 | (этот файл) | `.gigacode/rules/` | Process-Owner (90) |
 | RULE-13 | TOKEN-METRICS.md, logs/ | `scripts/`, `logs/` | Process-Owner (90) |
 | RULE-14 | Agent contracts | `docs/agent-profiles/` (вкл. AGENT-RN-018), `10-roles.md` | Process-Owner (90), Architect (00) |
-| RULE-15 (+15.1 пакетный режим) | Diff-сводки и коммиты по зонам плана | `git diff --stat` в чате, `docs/why/commit-autonomy-l1.md` | Все роли; Reviewer (40) |
+| RULE-15.1 (автономия) | правки файлов, команды, коммиты по зонам плана | `docs/why/commit-autonomy-l1.md`, `40-workflow.md` | Все роли |
+| RULE-15.2 (остановка) | L3, push/удаление, финализация | `80-escalation.md`, RULE-3 §3.1 | Process-Owner (90), Human PO |
 
 ### Role Contracts (10-roles.md)
 
