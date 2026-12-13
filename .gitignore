@@ -2,3 +2,5 @@
 .idea/
 # IDE runtime state (GIGAIDE): перезаписывается индексацией, шум в git status/diff
 .gigaide/
+# git worktree для трек-веток (specs/src-*) — временное рабочее дерево, не часть main
+.worktrees/
