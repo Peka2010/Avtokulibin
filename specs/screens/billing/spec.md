@@ -1,11 +1,11 @@
 ---
 spec: billing
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: pending
@@ -30,6 +30,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # Billing Screens Specification — АвтоКулибин
@@ -390,6 +393,36 @@ change_log:
 | History | `/api/v1/billing/history` | GET | 7.3 |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `PaymentMethodList` | 7.1 | способы оплаты, выбор + лимиты |
+| `PaymentResultCard` | 7.2 | успех/ошибка/declined, кнопка повтора |
+| `HistoryList` | 7.3 | `@shopify/flash-list`, фильтр по периоду |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Операция | Метод | Endpoint |
+|----------|-------|----------|
+| Способы оплаты | GET | `/api/v1/billing/methods` |
+| Оплата | POST | `/api/v1/billing/pay` |
+| История | GET | `/api/v1/billing/history` |
+| Чек | GET | `/api/v1/billing/receipt/{payment_id}` |
+| Повтор | POST | `/api/v1/billing/retry/{payment_id}` |
 
 ## Support Button — Every Screen
 

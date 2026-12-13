@@ -1,11 +1,11 @@
 ---
 spec: profile
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: pending
@@ -30,6 +30,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # Profile Screens Specification — АвтоКулибин
@@ -324,6 +327,34 @@ change_log:
 | Auth | `/api/v1/auth/logout` | POST | 9.3 |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `AvatarPicker` | 9.1 | `expo-image-picker` + `expo-image-manipulator` |
+| `ProfileForm` | 9.2 | поля + валидация |
+| `BiometricToggle` | 9.4 | `expo-local-authentication` |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Операция | Метод | Endpoint |
+|----------|-------|----------|
+| Профиль | GET | `/api/v1/auth/me` |
+| Изменить профиль | PATCH | `/api/v1/auth/me` |
+| Выход | POST | `/api/v1/auth/logout` |
 
 ## Support Button — Every Screen
 

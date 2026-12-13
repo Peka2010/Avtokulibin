@@ -1,11 +1,11 @@
 ---
 spec: global
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: implemented
@@ -32,6 +32,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # Global Screens Specification — АвтоКулибин
@@ -293,6 +296,31 @@ When the [⚙️] button is tapped, the Support Menu opens with:
 | "Other question" | Free text input → open chat |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `AppTabs` | глобально | `expo-router` Tabs, поддержка бейджа |
+| `DashboardView` | 0.1 | карточки и быстрый доступ |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Операция | Метод | Endpoint |
+|----------|-------|----------|
+| Dashboard | GET | `/api/v1/dashboard` |
 
 ## Support Button — Every Screen
 
