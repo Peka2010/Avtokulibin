@@ -38,6 +38,7 @@
 | RULE-14 | Agent contracts | `docs/agent-profiles/` (вкл. AGENT-RN-018), `10-roles.md` | Process-Owner (90), Architect (00) |
 | RULE-15.1 (автономия) | правки файлов, команды, коммиты по зонам плана | `docs/why/commit-autonomy-l1.md`, `40-workflow.md` | Все роли |
 | RULE-15.2 (остановка) | L3, push/удаление, финализация | `80-escalation.md`, RULE-3 §3.1 | Process-Owner (90), Human PO |
+| RULE-15.3 (уровень клиента) | диалоги сохранения/команд в GigaCode-клиенте | `docs/why/commit-autonomy-l1.md` | Human PO (настройки IDE) |
 
 ### Role Contracts (10-roles.md)
 
