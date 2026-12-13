@@ -5,6 +5,7 @@ param(
     [ValidateSet('all', 'ios', 'android')][string]$Platform = 'all',
     [string]$Date = (Get-Date -Format 'yyyy-MM-dd'),
     [switch]$IncludeShared,
+    [string]$NotesFile = '',
     [switch]$Apply
 )
 
@@ -324,6 +325,58 @@ function Convert-SharedSpec {
     $new = '---' + "`n" + ($fm.Lines -join "`n") + "`n---`n" + ($out -join "`n")
     if ($Apply) { Write-Utf8Lf -Path $Path -Text $new }
     return [pscustomobject]@{ Path = $Path; Status = 'shared: +RN section'; Version = $fm.Version }
+}
+
+function Insert-Notes {
+    param([string]$Path, [string[]]$Lines, [string]$AfterRegex, [string]$Marker)
+    if (-not (Test-Path $Path)) { return 'skip: no file' }
+    $t = ((Get-Content -Raw -Encoding UTF8 $Path) -replace "`r`n", "`n")
+    if ($t.Contains($Marker)) { return 'skip: notes present' }
+    $idx = $t.IndexOf($AfterRegex)
+    if ($idx -lt 0) { return ('skip: anchor not found in ' + (Split-Path -Leaf $Path)) }
+    $cut = $t.IndexOf("`n", $idx) + 1
+    $block = "`n" + ($Lines -join "`n") + "`n"
+    $new = $t.Substring(0, $cut) + $block + $t.Substring($cut)
+    if ($Apply) { Write-Utf8Lf -Path $Path -Text $new }
+    return 'notes: ' + $Path.Replace((Split-Path -Parent $Path), '')
+}
+
+if ($NotesFile) {
+    $notes = Get-Content $NotesFile -Raw -Encoding UTF8
+    $blocks = @{}
+    $cur = $null
+    foreach ($ln in ($notes -replace "`r`n", "`n" -split "`n")) {
+        if ($ln -match '^###\s*(\S+)\s*$') { $cur = $Matches[1]; $blocks[$cur] = @(); continue }
+        if ($cur) { $blocks[$cur] += $ln }
+    }
+    $rootN = (Resolve-Path $SpecsRoot).Path.TrimEnd('\')
+    $res = @()
+    foreach ($key in ($blocks.Keys | Sort-Object)) {
+        $body = $blocks[$key] | Where-Object { $_ -ne '' } | ForEach-Object { $_ }
+        if (-not $body) { continue }
+        if ($key -match '^([a-z]+)/shared:(components|api)$') {
+            $sh = Join-Path $rootN ('screens\' + $Matches[1] + '\spec.md')
+            $anchor = if ($Matches[2] -eq 'components') { '### Компоненты' } else { '### API mapping' }
+            $t = ((Get-Content -Raw -Encoding UTF8 $sh) -replace "`r`n", "`n")
+            $marker = '<!-- TODO(rn): список RN-компонентов экрана -->'
+            if ($Matches[2] -eq 'api') { $marker = '<!-- TODO(rn): сопоставить с api-client; streaming — SSE по ADR-013 -->' }
+            if ($t.Contains($marker)) {
+                $t2 = $t.Replace($marker, ($body -join "`n"))
+                if ($Apply) { Write-Utf8Lf -Path $sh -Text $t2 }
+                $res += ('shared/' + $Matches[2] + ' filled: ' + $Matches[1])
+            } else { $res += ('shared/' + $Matches[2] + ' skip (no marker): ' + $Matches[1]) }
+            continue
+        }
+        if ($key -notmatch '^([a-z]+)/(ios|android)$') { continue }
+        $f = Join-Path $rootN ('screens\' + $Matches[1] + '\' + $Matches[2] + '\spec.md')
+        $head = '## Feature Notes (' + $Matches[1] + ' — ' + $(if ($Matches[2] -eq 'ios') { 'iOS' } else { 'Android' }) + ')'
+        $lines = @($head, '') + $body + @('')
+        $res += Insert-Notes -Path $f -Lines $lines -AfterRegex '> Только различия платформы RN-клиента' -Marker $head
+    }
+    Write-Host ('=' * 70)
+    foreach ($r in $res) { Write-Host ('  ' + $r) }
+    Write-Host ('итого записей: ' + $res.Count + ' | режим: ' + $(if ($Apply) { 'APPLY' } else { 'DRY-RUN' }))
+    return
 }
 
 if (-not (Test-Path $SpecsRoot)) {
