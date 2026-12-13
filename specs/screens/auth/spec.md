@@ -47,7 +47,7 @@ change_log:
 
 ## Global Design Tokens (Common to All Screens)
 
-| Token | Web (CSS) | iOS (SwiftUI) | Android (Compose) |
+| Token | Web (CSS) | iOS (RN) | Android (RN) |
 |-------|-----------|---------------|-------------------|
 | **Primary** | `#1E40AF` | `Color.primary` | `MaterialTheme.colorScheme.primary` |
 | **Success** | `#22C55E` | `Color(#22C55E)` | `MaterialTheme.colorScheme.success` |

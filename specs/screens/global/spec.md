@@ -45,7 +45,7 @@ change_log:
 
 ## Global Design Tokens (Common to All Screens)
 
-| Token | Web (CSS) | iOS (SwiftUI) | Android (Compose) |
+| Token | Web (CSS) | iOS (RN) | Android (RN) |
 |-------|-----------|---------------|-------------------|
 | **Primary** | `#1E40AF` | `Color.primary` | `MaterialTheme.colorScheme.primary` |
 | **Success** | `#22C55E` | `Color(#22C55E)` | `MaterialTheme.colorScheme.success` |
@@ -182,7 +182,7 @@ Per [Support-Feature-Design.md](../../Support-Feature-Design.md), ALL 22 screens
 
 ### Component Spec
 
-| Parameter | iOS (SwiftUI) | Android (Compose) | Web (CSS) |
+| Parameter | iOS (RN) | Android (RN) | Web (CSS) |
 |-----------|---------------|-------------------|-----------|
 | **Icon** | `Image(systemName: "gearshape")` | `R.drawable.ic_settings` | SVG gear path |
 | **Size** | 24x24pt (icon) | 24x24dp | 24x24px |
