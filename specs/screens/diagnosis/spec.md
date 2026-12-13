@@ -1,11 +1,11 @@
 ---
 spec: diagnosis
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: implemented
@@ -35,6 +35,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # Diagnosis Screens Specification — АвтоКулибин
@@ -591,6 +594,34 @@ change_log:
 | Diagnosis | `/api/v1/diagnose/history` | GET | 8.1 |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `CarPicker` | 3.1 | выбор авто для диагностики (empty-state → garage) |
+| `SymptomChips` | 3.2 | динамические чипы симптомов (G-24 / B-BUG-47) + free-text |
+| `StreamChat` | 3.3 | поток SSE: уточняющие вопросы → ответ; chunk types по ADR-013 |
+| `CauseList` | 3.4 | вероятности причин с color coding |
+| `HistoryFilters` | 8.1 / 8.3 | панель фильтров + сортировка |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Запустить диагностику | `api.diagnosis.create(payload)` | `POST /api/v1/diagnose` |
+| Поток результатов | `api.diagnosis.stream(id)` (SSE-клиент G-27) | `GET /api/v1/diagnose/stream/{id}` |
+| Уточняющие ответы | `api.diagnosis.clarify(id, answers)` | `POST /api/v1/diagnose/{id}/clarify` |
+| Подтвердить вывод | `api.diagnosis.confirm(id)` | `POST /api/v1/diagnose/{id}/confirm` |
+| История | `api.diagnosis.history(query)` | `GET /api/v1/diagnose/history` |
 
 ## Support Button — Every Screen
 

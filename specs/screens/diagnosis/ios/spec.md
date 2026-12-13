@@ -1,504 +1,123 @@
 ---
 spec: diagnosis-ios
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: iOS Agent
+owner: "RN-Frontend Agent (AGENT-RN-018)"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platform: ios
+rn_overlay: true
+client_repo: "src/mobile-rn"
+stack: "React Native 0.7x + TypeScript, Expo SDK (Managed), expo-router, EAS"
+min_os_version: "iOS 15.1"
 base_spec: "../spec.md"
-implementation_status: pending
-file_location: "src/mobile/ios/AutoKulibin/Views/"
-swiftui_version: "iOS 16+"
-navigation_pattern: "NavigationStack"
-icon_system: "SF Symbols"
 change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "iOS platform spec created (pending implementation)"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
-# Diagnosis Screens — iOS Platform Extension
+# Diagnosis Screens — iOS RN Overlay
 
 > **Extends:** `spec.md` (shared base spec)
-> **Platform:** iOS (SwiftUI)
+> **Платформа:** iOS — RN-оверрайд (ADR-014): только различия, не отдельная реализация.
 
 ---
 
-## Screen Implementation
+## Screen Overlays (iOS)
 
-### Select Car for Diagnosis (3.1) — iOS Platform
+> Только различия платформы RN-клиента. Общее — в `../spec.md` (ADR-014).
 
-```swift
-struct DiagnosisSelectCarView: View {
-    @StateObject private var viewModel: DiagnosisSelectCarViewModel
-    @Environment(\.dismiss) private var dismiss
+## Feature Notes (diagnosis — iOS)
 
-    var body: some View {
-        NavigationStack {
-            List(viewModel.cars) { car in
-                CarSelectionRow(car: car, isSelected: viewModel.selectedCarId == car.id) {
-                    viewModel.selectCar(car)
-                }
-            }
-            .listStyle(.plain)
-            .navigationTitle("Выберите автомобиль")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: { viewModel.showAddCar = true }) {
-                        Text("Добавить")
-                            .foregroundColor(.blue)
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    SupportButton {
-                        viewModel.openSupport()
-                    }
-                }
-            }
-            .sheet(isPresented: $viewModel.showAddCar) {
-                AddCarView()
-            }
-        }
-    }
-}
+| Экран | Особенность платформы |
+|-------|----------------------|
+| 3.1 Select Car | empty-state ведёт на garage; список короткий — `FlatList` достаточно |
+| 3.2 Symptom Input | чипы динамические (G-24 / B-BUG-47); `KeyboardAvoidingView behavior padding`, multiline с авторостом |
+| 3.3 Diagnosis Process | SSE по ADR-013: `EventSource` в RN нет — клиент из G-27 (`fetch` + streaming), heartbeat 15 с, retry backoff 1–30 с; при уходе в фон (`AppState`) — закрытие потока и возобновление по возврату |
+| 3.4 Diagnosis Result | копирование — `expo-clipboard`; переход в техкарту 6.1 |
+| 8.1 / 8.3 History | `@shopify/flash-list` + pull-to-refresh; фильтр-панель как modal (swipe-down закрывает) |
+| Неприменимо | push на экранах диагностики |
 
-struct CarSelectionRow: View {
-    let car: Car
-    let isSelected: Bool
-    let onSelect: () -> Void
 
-    var body: some View {
-        Button(action: onSelect) {
-            HStack {
-                Image(systemName: "car.fill")
-                    .font(.title2)
-                    .foregroundColor(isSelected ? .blue : .gray)
+### Select Car for Diagnosis (3.1)
 
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("\(car.make) \(car.model)")
-                        .font(.headline)
-                    Text("\(car.year) · \(car.engine ?? "")")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                    if car.isPrimary {
-                        Text("Основная")
-                            .font(.caption)
-                            .foregroundColor(.blue)
-                    }
-                }
+| Аспект | RN base (../spec.md) | iOS overlay |
+|--------|--------------------|-------------|
+| Safe area / status bar | SafeAreaView, expo-status-bar | style light; отступ под вырез/остров |
+| Жесты назад | expo-router stack | swipe-back активен; на модалках gestureEnabled false |
+| Клавиатура | KeyboardAvoidingView | behavior padding |
+| Deep link | expo-linking, URI-схема прежняя | Universal Links + AASA на домене |
+| Push | expo-notifications | APNs через EAS |
+| Биометрия / токены | expo-local-authentication, expo-secure-store | Face ID / Touch ID |
+| Файлы (DOCX, фото) | expo-file-system, expo-sharing | Share Sheet |
+| Иконки | @expo/vector-icons | Ionicons |
+| Accessibility | accessibilityLabel / accessibilityRole | VoiceOver (hint, rotor) |
 
-                Spacer()
+<!-- TODO(rn): убрать неприменимые строки и уточнить значения по экрану -->
 
-                if isSelected {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundColor(.blue)
-                }
-            }
-            .padding(.vertical, 4)
-        }
-    }
-}
-```
 
-### Symptom Input (3.2) — iOS Platform
 
-```swift
-struct SymptomInputView: View {
-    @StateObject private var viewModel: SymptomInputViewModel
-    @Environment(\.dismiss) private var dismiss
+### Symptom Input (3.2)
 
-    var body: some View {
-        NavigationStack {
-            Form {
-                // Car context
-                Section {
-                    HStack {
-                        Image(systemName: "car.fill")
-                        Text("\(viewModel.car.make) \(viewModel.car.model) \(viewModel.car.year)")
-                            .font(.subheadline)
-                    }
-                }
+| Аспект | RN base (../spec.md) | iOS overlay |
+|--------|--------------------|-------------|
+| Safe area / status bar | SafeAreaView, expo-status-bar | style light; отступ под вырез/остров |
+| Жесты назад | expo-router stack | swipe-back активен; на модалках gestureEnabled false |
+| Клавиатура | KeyboardAvoidingView | behavior padding |
+| Deep link | expo-linking, URI-схема прежняя | Universal Links + AASA на домене |
+| Push | expo-notifications | APNs через EAS |
+| Биометрия / токены | expo-local-authentication, expo-secure-store | Face ID / Touch ID |
+| Файлы (DOCX, фото) | expo-file-system, expo-sharing | Share Sheet |
+| Иконки | @expo/vector-icons | Ionicons |
+| Accessibility | accessibilityLabel / accessibilityRole | VoiceOver (hint, rotor) |
 
-                // Problem description
-                Section {
-                    TextEditor(text: $viewModel.queryText)
-                        .frame(minHeight: 120)
-                        .onChange(of: viewModel.queryText) { _, newText in
-                            viewModel.updateCharCounter(newText.count)
-                        }
-                    HStack {
-                        Spacer()
-                        Text("\(viewModel.queryText.count)/2000")
-                            .font(.caption)
-                            .foregroundColor(viewModel.charWarning ? .orange : .secondary)
-                    }
-                } header: {
-                    Text("Что происходит с автомобилем?")
-                } footer: {
-                    Text("Чем подробнее — тем точнее диагностика")
-                }
+<!-- TODO(rn): убрать неприменимые строки и уточнить значения по экрану -->
 
-                // Symptom tags
-                Section("Симптомы") {
-                    TagsFieldView(
-                        tags: $viewModel.symptomTags,
-                        placeholder: "Добавить симптом...",
-                        tagType: .symptom
-                    )
-                }
 
-                // Location tags
-                Section("Локация") {
-                    TagsFieldView(
-                        tags: $viewModel.locationTags,
-                        placeholder: "Добавить локацию...",
-                        tagType: .location
-                    )
-                }
-            }
-            .navigationTitle("Опишите проблему")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Отмена") { dismiss() }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    SupportButton {
-                        viewModel.openSupport()
-                    }
-                }
-            }
-            .sheet(isPresented: $viewModel.showSupport) {
-                SupportMenuView(context: viewModel.supportContext)
-            }
-        }
-    }
-}
 
-// Reusable tag field
-struct TagsFieldView: View {
-    @Binding var tags: [String]
-    let placeholder: String
-    let tagType: TagType
+### Diagnosis Process (3.3)
 
-    @State private var inputText: String = ""
+| Аспект | RN base (../spec.md) | iOS overlay |
+|--------|--------------------|-------------|
+| Safe area / status bar | SafeAreaView, expo-status-bar | style light; отступ под вырез/остров |
+| Жесты назад | expo-router stack | swipe-back активен; на модалках gestureEnabled false |
+| Клавиатура | KeyboardAvoidingView | behavior padding |
+| Deep link | expo-linking, URI-схема прежняя | Universal Links + AASA на домене |
+| Push | expo-notifications | APNs через EAS |
+| Биометрия / токены | expo-local-authentication, expo-secure-store | Face ID / Touch ID |
+| Файлы (DOCX, фото) | expo-file-system, expo-sharing | Share Sheet |
+| Иконки | @expo/vector-icons | Ionicons |
+| Accessibility | accessibilityLabel / accessibilityRole | VoiceOver (hint, rotor) |
 
-    var body: some View {
-        VStack(spacing: 8) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(tags, id: \.self) { tag in
-                        TagChipView(tag: tag, type: tagType) {
-                            tags.removeAll { $0 == tag }
-                        }
-                    }
-                }
-                .padding(.vertical, 4)
-            }
+<!-- TODO(rn): убрать неприменимые строки и уточнить значения по экрану -->
 
-            TextField(placeholder, text: $inputText)
-                .onSubmit {
-                    if !inputText.trimmingCharacters(in: .whitespaces).isEmpty {
-                        tags.append(inputText.trimmingCharacters(in: .whitespaces))
-                        inputText = ""
-                    }
-                }
-        }
-    }
-}
 
-struct TagChipView: View {
-    let tag: String
-    let type: TagType
-    let onRemove: () -> Void
 
-    var body: some View {
-        HStack(spacing: 4) {
-            Text(tag)
-            Image(systemName: "xmark.circle.fill")
-                .foregroundColor(.red)
-                .onTapGesture { onRemove() }
-        }
-        .font(.subheadline)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(type == .symptom ? Color.blue.opacity(0.1) : Color.green.opacity(0.1))
-        .cornerRadius(16)
-    }
-}
-```
+## Implementation Checklist (RN-оверрайд)
 
-### Diagnosis Process (3.3) — iOS Platform
-
-```swift
-struct DiagnosisProcessView: View {
-    @StateObject private var viewModel: DiagnosisProcessViewModel
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            VStack {
-                // Progress bar (always visible)
-                DiagnosisProgressBar(phase: viewModel.currentPhase, progress: viewModel.progress)
-
-                // Dynamic content area
-                ScrollView {
-                    switch viewModel.currentPhase {
-                    case .analyzing:
-                        StreamingTextView(text: viewModel.streamingText)
-                    case .clarifying:
-                        ChatView(
-                            messages: viewModel.chatMessages,
-                            inputText: $viewModel.answerText,
-                            isSending: viewModel.isSending,
-                            onSend: { viewModel.sendAnswer() }
-                        )
-                    case .synthesizing:
-                        SynthesizingProgressView(
-                            partsProgress: viewModel.partsProgress,
-                            compatProgress: viewModel.compatProgress
-                        )
-                    case .ready:
-                        ReadyView {
-                            viewModel.showResult()
-                        }
-                    }
-                }
-
-                // Footer (only in clarifying phase)
-                if viewModel.currentPhase == .clarifying {
-                    ChatInputFooter(
-                        text: $viewModel.answerText,
-                        isSending: viewModel.isSending,
-                        onSend: { viewModel.sendAnswer() }
-                    )
-                }
-            }
-            .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(action: { dismiss() }) {
-                        Image(systemName: "chevron.left")
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Problem") {
-                        viewModel.showProblemSheet = true
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    SupportButton {
-                        viewModel.openSupport()
-                    }
-                }
-            }
-            .sheet(isPresented: $viewModel.showProblemSheet) {
-                ProblemSheetView(problem: viewModel.problemText)
-            }
-        }
-    }
-}
-
-// Progress bar
-struct DiagnosisProgressBar: View {
-    let phase: DiagnosisPhase
-    let progress: Double
-
-    var body: some View {
-        VStack(spacing: 4) {
-            ProgressView(value: progress)
-                .tint(.blue)
-            Text(phase.label)
-                .font(.caption)
-                .foregroundColor(.secondary)
-        }
-        .padding()
-        .background(Color.gray.opacity(0.05))
-    }
-}
-
-// Chat view
-struct ChatView: View {
-    let messages: [ChatMessage]
-    @Binding var inputText: String
-    let isSending: Bool
-    let onSend: () -> Void
-
-    var body: some View {
-        VStack(spacing: 12) {
-            ForEach(messages) { msg in
-                MessageBubble(message: msg)
-            }
-            if isSending {
-                ProgressView()
-                    .progressViewStyle(.circular)
-            }
-        }
-        .padding()
-    }
-}
-
-struct MessageBubble: View {
-    let message: ChatMessage
-
-    var body: some View {
-        HStack {
-            if message.sender == .ai {
-                Image(systemName: message.sender == .ai ? "wand.and.stars" : "person.fill")
-                VStack(alignment: .leading) {
-                    Text(message.text)
-                        .font(.body)
-                        .foregroundColor(message.sender == .ai ? .primary : .white)
-                }
-                Spacer()
-            } else {
-                Spacer()
-                VStack(alignment: .trailing) {
-                    Text(message.text)
-                        .font(.body)
-                        .foregroundColor(.white)
-                }
-                Image(systemName: "person.fill")
-            }
-        }
-        .padding(.vertical, 8)
-        .background(message.sender == .ai ? Color.gray.opacity(0.1) : Color.blue)
-        .cornerRadius(12)
-        .padding(.horizontal)
-    }
-}
-```
-
-#### ViewModel
-
-```swift
-import Foundation
-import Combine
-
-class DiagnosisProcessViewModel: ObservableObject {
-    @Published var currentPhase: DiagnosisPhase = .analyzing
-    @Published var progress: Double = 0
-    @Published var streamingText: String = ""
-    @Published var chatMessages: [ChatMessage] = []
-    @Published var answerText: String = ""
-    @Published var isSending: Bool = false
-    @Published var partsProgress: Double = 0
-    @Published var compatProgress: Double = 0
-    @Published var showProblemSheet: Bool = false
-    @Published var showSupport: Bool = false
-
-    private let diagnosisId: String
-    private let diagnosisAPI: DiagnosisAPI
-    private var cancellables = Set<AnyCancellable>()
-    var car: Car
-    var problemText: String
-
-    enum DiagnosisPhase {
-        case analyzing, clarifying, synthesizing, ready
-        var label: String {
-            switch self {
-            case .analyzing: return "Analyzing symptoms..."
-            case .clarifying: return "Clarifying details..."
-            case .synthesizing: return "Generating diagnosis..."
-            case .ready: return "✅ Diagnosis ready"
-            }
-        }
-    }
-
-    init(diagnosisId: String, car: Car, problemText: String, diagnosisAPI: DiagnosisAPI) {
-        self.diagnosisId = diagnosisId
-        self.car = car
-        self.problemText = problemText
-        self.diagnosisAPI = diagnosisAPI
-    }
-
-    func sendAnswer() {
-        guard !answerText.trimmingCharacters(in: .whitespaces).isEmpty, !isSending else { return }
-        isSending = true
-        let userMsg = ChatMessage(sender: .user, text: answerText, timestamp: Date())
-        chatMessages.append(userMsg)
-        let text = answerText
-        answerText = ""
-
-        Task {
-            do {
-                let response = try await diagnosisAPI.sendClarification(
-                    diagnosisId, answerText: text
-                )
-                // Update phase based on response
-                isSending = false
-            } catch {
-                isSending = false
-            }
-        }
-    }
-
-    func showResult() {
-        currentPhase = .ready
-        // Navigate to result
-    }
-}
-
-struct ChatMessage: Identifiable {
-    let id = UUID()
-    let sender: Sender
-    let text: String
-    let timestamp: Date
-
-    enum Sender: Codable {
-        case ai, user
-    }
-}
-```
-
-#### Component Mapping
-
-| Shared Spec Element | iOS SwiftUI Component | SF Symbol |
-|---------------------|----------------------|-----------|
-| Car selection row | Custom `CarSelectionRow` | `car.fill` / `checkmark.circle.fill` |
-| Tags input | `TagsFieldView` (custom) | `xmark.circle.fill` |
-| Streaming text | `TextEditor` + ProgressView | `sparkles` |
-| Chat bubbles | Custom `MessageBubble` | `wand.and.stars` (AI) / `person.fill` (user) |
-| Progress bar | `ProgressView(value:)` | `spinner` |
-| Ready state | Custom `ReadyView` | `checkmark.circle.fill` |
-| Problem sheet | `.sheet()` with `ProblemSheetView` | — |
-| Support button | `Button(action: { openSupport() })` | `gearshape` |
-
-#### Navigation
-
-| Action | Navigation Code |
-|--------|----------------|
-| Diagnosis select → Symptom input | `NavigationLink(destination: SymptomInputView())` |
-| Symptom input → Process | After POST /diagnose, present `DiagnosisProcessView` |
-| Process → Result | `viewModel.showResult()` → `NavigationLink(destination: DiagnosisResultView())` |
-| Result → Parts | After confirm → `CollectionsListView` |
-| Pop to root | `dismiss()` |
-| Modal presentation | `.sheet(isPresented: $showProblemSheet) { ProblemSheetView() }` |
-
----
-
-## Implementation Checklist
-
-- [ ] SwiftUI View with NavigationStack
-- [ ] ViewModel with ObservableObject pattern
-- [ ] API client integration (URLSession + Codable)
-- [ ] All 4 states: loading, empty, content, error
-- [ ] SF Symbols for all icons
-- [ ] Accessibility labels + hints
-- [ ] Design tokens (colors, spacing, radius)
-- [ ] Support button [⚙️] with SF Symbol `gearshape`
-- [ ] Safe area handling
-- [ ] Dark mode support (ColorScheme)
-
----
+- [ ] Экран реализован один раз в единой RN-базе src/mobile-rn (см. ../spec.md, раздел RN-реализация)
+- [ ] Платформенные различия закрыты Platform.select и секциями этого оверрайда
+- [ ] Токены/секреты только через expo-secure-store; deep link — та же URI-схема, что в web
+- [ ] Safe area + expo-status-bar (style light); swipe-back не ломается на модалках
+- [ ] KeyboardAvoidingView behavior padding
+- [ ] Universal Links + AASA на домене; Push: APNs через EAS
+- [ ] Face ID / Touch ID; иконки Ionicons; VoiceOver labels + hints
+- [ ] EAS build profile (ios) собирается; Maestro flow maestro/{feature}-ios.yaml зелёный
 
 ## Test Coverage
 
-| Test File | Tests | Status |
-|-----------|-------|:------:|
-| `AutoKulibinTests/DiagnosisSelectCarViewTests.swift` | TBD | ⏳ |
-| `AutoKulibinTests/SymptomInputViewTests.swift` | TBD | ⏳ |
-| `AutoKulibinTests/DiagnosisProcessViewTests.swift` | TBD | ⏳ |
-| `AutoKulibinTests/DiagnosisResultViewTests.swift` | TBD | ⏳ |
+| Слой | Инструмент | Файл | Status |
+|------|-----------|------|:------:|
+| Логика и компоненты экрана | Jest + @testing-library/react-native | src/mobile-rn/**/__tests__/{feature}-*.test.tsx | ⏳ |
+| Платформенный сценарий | Maestro | maestro/{feature}-ios.yaml | ⏳ |
+
+> Порог покрытия ≥80% не менялся (50-testing.md); инструменты — RN (ADR-014, L3-7).
+
+## Out of Scope (removed sections)
+
+> Нативные implementation-секции удалены (ADR-014): единая реализация — `../spec.md` + код `src/mobile-rn`. Откат: тег `specs-pre-rn`.

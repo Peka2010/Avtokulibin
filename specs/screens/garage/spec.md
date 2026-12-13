@@ -1,11 +1,11 @@
 ---
 spec: garage
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: implemented
@@ -34,6 +34,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # Garage Screens Specification — АвтоКулибин
@@ -467,6 +470,36 @@ change_log:
 | Catalog | `/api/v1/cars/catalog/search` | GET | 2.2 |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `CarCard` | 2.1 | карточка авто (модель, год, пробег, badge primary) |
+| `SwipeableRow` | 2.1 | жест удаления + Undo toast (механика — в base spec) |
+| `CatalogSearch` | 2.1 / 2.2 | smart search с debounce, автодополнение марки/модели |
+| `CarForm` + `VinScanner` | 2.2 / 2.3 | поля авто + скан VIN (`expo-camera`) |
+| `DeleteConfirmSheet` | 2.4 | modal подтверждения с consequence-текстом |
+| `PrimaryBadge` | 2.5 | метка основного авто, `set-primary` |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Список авто | `api.garage.listCars()` | `GET /api/v1/cars` |
+| Поиск по каталогу | `api.garage.searchCatalog(q)` | `GET /api/v1/cars/catalog/search` |
+| Добавить авто | `api.garage.createCar(payload)` | `POST /api/v1/cars` |
+| Изменить авто | `api.garage.updateCar(id, payload)` | `PATCH /api/v1/cars/{id}` |
+| Удалить авто | `api.garage.deleteCar(id)` | `DELETE /api/v1/cars/{id}` |
+| Сделать основным | `api.garage.setPrimary(id)` | `PATCH /api/v1/cars/{id}/set-primary` |
 
 ## Support Button — Every Screen
 
