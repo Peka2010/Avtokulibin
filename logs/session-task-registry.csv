@@ -2,3 +2,4 @@ session_date,task_ids,note
 2026-12-11,B-BUG-54,S83 — фикс A+B+C применён (RULE-3 §3.1/§3.2, гейт 90.4, why/checkpoint-head-anchor.md); SP=2 из 60-defects.md
 2026-12-12,B-BUG-55,S85 — диагностика заморозки метрик (этот фикс); SP=3 из 60-defects.md
 2026-12-13,"B-BUG-56,TD-17,TD-18","S86 — MCP GitVerse: корень enabled=false, ротация токена, B-BUG-56 VERIFIED (SP=1); TD-17 хук RULE-5 (SP=2), TD-18 IDE-файлы (SP=1) — Sprint 23=25 SP"
+2026-12-13,"L3-8,ADR-014","S87 — зона 6: specs → RN-оверрайды (9 экранов × ios/android + shared + шаблоны + open-spec v1.1.0); RULE-15.1/15.2/15.3 автономия (PO)"
