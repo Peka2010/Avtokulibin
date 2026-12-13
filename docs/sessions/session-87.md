@@ -24,7 +24,7 @@
 
 ## Остаток / next
 
-- **Push не выполнен** (RULE-15.2): `specs` (6 коммитов от `00fb6f6`) и `main` (8 коммитов от `9a3cba5`) + тег `specs-pre-rn` — ждут команды PO.
+- **Push выполнен по команде PO:** `specs` `00fb6f6` → `57bca76` (6 коммитов) + тег `specs-pre-rn` на origin; `main` — коммиты сессии + `chore(backup)` + финальный `chore(checkpoint)` с тегом `session-87-final` (`--follow-tags`).
 - Зона 9 плана целиком (grep-аудит по всем live-артефактам main, сверка binding/счётчиков) — не закрывалась, кроме части, относящейся к specs.
 - `46` маркеров `TODO(rn)` в оверрайд-таблицах «Аспект | RN base | Оверрайд» — уточняются при реализации G-27/G-28 (Sprint 24).
 - Валидатор `scripts/validate-spec-metadata.ps1` покрывает только `screens/` (frontmatter для `api/` и `data-model/` не требуется исходным python-скриптом — расхождение зафиксировано).
