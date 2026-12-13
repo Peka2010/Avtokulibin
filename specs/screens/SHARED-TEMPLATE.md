@@ -1,7 +1,7 @@
 # Template: Shared Screen Specification
 
-> **Use this as the base spec.** Each platform (web/ios/android) extends this with platform-specific implementation details.
-> **Governing Rule:** RULE-6 in GIGACODE.md — Spec-Driven Development
+> **Use this as the base spec.** Экран описан один раз в RN-реализации (`src/mobile-rn`, ADR-014); `web/spec.md` — веб-слой, `ios/spec.md` / `android/spec.md` — платформенные оверрайды RN-клиента (только различия).
+> **Governing Rule:** RULE-6 in `.gigacode/rules/00-project.md` — Spec-Driven Development
 
 ---
 
@@ -16,7 +16,7 @@
 | **Approved By** | Product Owner |
 | **Approved Date** | 2026-11-13 |
 | **Last Updated** | 2026-11-13 |
-| **Platform Status** | Web: ✅ Implemented | iOS: ⏳ Pending | Android: ⏳ Pending |
+| **Platform Status** | RN (iOS + Android): ⏳ Pending — единая база `src/mobile-rn` | Web: ✅ Implemented |
 | **Scenarios** | S-{xx}...S-{yy} |
 | **Screens** | {list of screen IDs} |
 
@@ -105,12 +105,38 @@ Per [Support-Feature-Design.md](../../Support-Feature-Design.md), ALL screens MU
 
 ---
 
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+
+### Компоненты
+
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `{Component}` | {ID} | {роль, состояние} |
+
+### Состояния
+
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| {action} | `api.{feature}.{method}()` | `POST /api/v1/{path}` |
+
+> Streaming-диагностика — SSE по ADR-013; токены — `expo-secure-store`.
+
+---
+
 ## Platform-Specific Files
 
-Each platform extends this shared spec:
+Base-секции этого файла общие; платформенные файлы — оверрайды RN-клиента (только различия iOS/Android):
 
-| Platform | File | Implementation Status |
-|----------|------|:---------------------:|
-| **Web** | `web/spec.md` | ✅ Implemented |
-| **iOS** | `ios/spec.md` | ⏳ Pending |
-| **Android** | `android/spec.md` | ⏳ Pending |
+| Platform | File | Роль |
+|----------|------|------|
+| **Web** | `web/spec.md` | слой SPA (Vanilla JS) |
+| **iOS** | `ios/spec.md` | RN overlay: различия iOS |
+| **Android** | `android/spec.md` | RN overlay: различия Android |

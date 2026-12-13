@@ -2,8 +2,8 @@
 
 > **Framework:** Open-Spec SDD v1.0.0
 > **Last Updated:** 2026-11-13
-> **Total Specs:** 9 feature areas × 4 platform specs each = 36 platform specs + 9 shared specs = **45 specs**
-> **Platforms:** Web (✅ Implemented) · iOS (⏳ Pending) · Android (⏳ Pending)
+> **Total Specs:** 9 экранов × 4 файла = 36 спеков (9 shared + 9 web + 9 ios + 9 android) + 4 шаблона
+> **Platforms:** Web (✅ Implemented) · Mobile RN — единая база `src/mobile-rn`, ios/android = оверрайды (ADR-014, ⏳ Sprint 24)
 > **Coverage:** 37 scenarios, 9 phases, 22 screens, 39 API endpoints
 
 ---
@@ -27,8 +27,8 @@ specs/
 │   ├── global/                  # Dashboard + patterns (S-00..S-03)
 │   │   ├── spec.md              # Shared: wireframes, fields, states, transitions, API
 │   │   ├── web/spec.md          # Web: HTML, CSS classes, JS API, ARIA, navigation
-│   │   ├── ios/spec.md          # iOS: SwiftUI, NavigationStack, SF Symbols
-│   │   └── android/spec.md      # Android: Compose, Material3, NavController
+│   │   ├── ios/spec.md          # iOS RN overlay: различия платформы
+│   │   └── android/spec.md      # Android RN overlay: различия платформы
 │   │
 │   ├── auth/                    # Login, SMS Verify, Password Set (S-04..S-08)
 │   │   ├── spec.md
@@ -80,8 +80,7 @@ specs/
 ├── design-system/                # Design tokens and components (TBD)
 ├── agent-protocols/              # Agent-to-agent handoff protocols (TBD)
 ├── scripts/                      # Validation scripts
-│   ├── validate-spec-metadata.py
-│   └── validate-screen-platforms.sh
+│   └── validate-spec-metadata.py
 └── INDEX.md                      # This file
 ```
 
@@ -109,7 +108,7 @@ specs/
 **Web JS:** `src/web/js/api.js`, `js/auth.js`, `js/api-{feature}.js` (8 API clients)
 **Web Tests:** 8 Playwright spec files, 8 page objects, 39 tests total
 
-### iOS Platform (SwiftUI)
+### iOS — RN overlay (ADR-014)
 
 | Feature | Shared Spec | iOS Spec | Screens | Implementation Status |
 |---------|:-----------:|:--------:|:-------:|:---------------------:|
@@ -123,11 +122,11 @@ specs/
 | Billing | ✅ | ✅ | 7.1, 7.2, 7.3 | ⏳ Pending |
 | Profile | ✅ | ✅ | 9.1, 9.2, 9.3 | ⏳ Pending |
 
-**iOS Target:** iOS 16+, SwiftUI NavigationStack, SF Symbols
-**iOS Location:** `src/mobile/ios/AutoKulibin/Views/{Feature}View.swift`
-**iOS Tests:** TBD (XCUITest + SwiftUI Preview tests)
+**iOS Target:** iOS 15.1+ (Expo SDK), единая RN-кодовая база, expo-router, `@expo/vector-icons` (Ionicons)
+**iOS код:** `src/mobile-rn` (общая база) + различия в `ios/spec.md` (safe area, жесты, deep link, APNs)
+**iOS Tests:** Jest + @testing-library/react-native (≥80%), Maestro `maestro/{feature}-ios.yaml`
 
-### Android Platform (Jetpack Compose)
+### Android — RN overlay (ADR-014)
 
 | Feature | Shared Spec | Android Spec | Screens | Implementation Status |
 |---------|:-----------:|:------------:|:-------:|:---------------------:|
@@ -141,9 +140,9 @@ specs/
 | Billing | ✅ | ✅ | 7.1, 7.2, 7.3 | ⏳ Pending |
 | Profile | ✅ | ✅ | 9.1, 9.2, 9.3 | ⏳ Pending |
 
-**Android Target:** Material3, Jetpack Compose, NavigationComponent
-**Android Location:** `src/mobile/android/app/src/main/java/com/autokulibin/ui/screen/{Feature}Screen.kt`
-**Android Tests:** TBD (Compose UI tests + ViewModel unit tests)
+**Android Target:** Android 8.0+ (API 26), единая RN-кодовая база, expo-router, `@expo/vector-icons` (MaterialIcons)
+**Android код:** `src/mobile-rn` (общая база) + различия в `android/spec.md` (edge-to-edge, predictive back, FCM)
+**Android Tests:** Jest + @testing-library/react-native (≥80%), Maestro `maestro/{feature}-android.yaml`
 
 ---
 
@@ -163,7 +162,7 @@ specs/
 | 3 | `data-model/03-State-Machines.md` | 1.0.0 | ✅ **approved** | — | 4 |
 | 4 | `data-model/04-Integration-Specs.md` | 1.0.0 | ✅ **approved** | 4 integrations | — |
 
-### Screen Specs (45 total: 9 shared + 27 platform)
+### Screen Specs (36 файлов: 9 shared + 27 платформенных)
 
 | # | Feature | Shared | Web | iOS | Android | Screens | Scenarios |
 |---|---------|:------:|:---:|:---:|:-------:|:-------:|:---------:|
@@ -187,8 +186,8 @@ specs/
 |----------|---------------|:------------:|:--------------:|:-----------------------:|
 | **Backend (FastAPI)** | API + Data Model | — | — | ✅ **100%** (all 39 endpoints) |
 | **Web SPA** | API + Screen Specs | 9 ✅ | 9 ✅ | ✅ **100%** (all 22 screens, API-wired) |
-| **iOS (SwiftUI)** | Screen Specs + API Contract | 9 ✅ | 9 ✅ | ⏳ **Pending** (specs ready, implementation not started) |
-| **Android (Compose)** | Screen Specs + API Contract | 9 ✅ | 9 ✅ | ⏳ **Pending** (specs ready, implementation not started) |
+| **iOS (RN overlay)** | Screen Specs + API Contract | 9 ✅ | 9 ✅ | ⏳ **Pending** (реализация — `src/mobile-rn`, Sprint 24) |
+| **Android (RN overlay)** | Screen Specs + API Contract | 9 ✅ | 9 ✅ | ⏳ **Pending** (та же RN-база, различия в оверрайдах) |
 
 ---
 
@@ -219,8 +218,8 @@ openapi-spec-validator --strict specs/api/01-API-Contract.yaml
 # Spec metadata validation (all specs)
 python specs/scripts/validate-spec-metadata.py specs/
 
-# Screen spec platform completeness (check all 3 platforms exist per feature)
-python specs/scripts/validate-screen-platforms.sh specs/screens/
+# Structure check (RULE-6): 9 экранов × 4 файла = 36 spec.md
+find specs/screens -name spec.md | wc -l   # = 36
 
 # Markdown lint for screen specs
 markdownlint specs/screens/ --config .markdownlint-cli2.yaml
@@ -231,8 +230,8 @@ markdownlint specs/screens/ --config .markdownlint-cli2.yaml
 Every feature in `specs/screens/` MUST have exactly 4 spec files:
 1. `spec.md` — shared spec (wireframes, fields, validation, states, transitions, API, support button)
 2. `web/spec.md` — Web platform extension (HTML, CSS, JS, ARIA, router)
-3. `ios/spec.md` — iOS platform extension (SwiftUI, NavigationStack, SF Symbols)
-4. `android/spec.md` — Android platform extension (Compose, Material3, NavController)
+3. `ios/spec.md` — платформенный оверрайд RN-клиента для iOS (только различия, ADR-014)
+4. `android/spec.md` — платформенный оверрайд RN-клиента для Android (только различия, ADR-014)
 
 Missing any platform → validation FAILS → agent must create the missing spec.
 
@@ -244,7 +243,7 @@ Spec changes must follow the **Spec Lifecycle** defined in `open-spec.json`:
 
 1. Create change request in `changes/CR-{n}.md`
 2. Update shared spec first (wireframes, fields, states, API)
-3. Update all platform specs (HTML/SwiftUI/Compose changes)
+3. Update the RN base (shared `spec.md`) + platform overlays + web spec
 4. PO reviews and updates status to `approved`
 5. Log in `change_log` array of each spec
 
@@ -282,8 +281,7 @@ _None currently._
 
 | Agent | Shared Spec | Platform Spec |
 |-------|-------------|---------------|
-| **Designer** | Creates wireframes, fields, validation, states, transitions, API mapping, support button | Adds platform-specific details (SwiftUI components / Compose composables / HTML+CSS+JS) |
+| **Designer** | Creates wireframes, fields, validation, states, transitions, API mapping, support button | Adds RN overlay details (различия iOS/Android) / HTML+CSS+JS |
 | **Web Frontend** | — | Reads `web/spec.md`, implements HTML/CSS/JS, updates `related_tasks` |
-| **iOS Frontend** | — | Reads `ios/spec.md`, implements SwiftUI Views, updates `related_tasks` |
-| **Android Frontend** | — | Reads `android/spec.md`, implements @Composables, updates `related_tasks` |
+| **RN-Frontend (AGENT-RN-018)** | — | Читает `spec.md` + оверрайды `ios/spec.md` / `android/spec.md`, реализует один экран в `src/mobile-rn`, обновляет `related_tasks` |
 | **QA** | Validates shared spec completeness | Validates platform implementation matches platform spec |
