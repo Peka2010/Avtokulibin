@@ -1,11 +1,11 @@
 ---
 spec: collections
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: pending
@@ -32,6 +32,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # Collections Screens Specification — АвтоКулибин
@@ -499,6 +502,35 @@ change_log:
 | Collection | `/api/v1/collections/{id}` | PATCH | 5.3, 5.4 |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `CollectionCard` | 5.1 | карточка набора (счётчик позиций, дата) |
+| `SwipeableRow` | 5.1 | жест удаления + Undo toast |
+| `CollectionForm` | 5.2 / 5.3 | имя (required), описание |
+| `CollectionItemsList` | 5.4 | позиции и действия над ними |
+| `RestoreToast` | 5.5 | восстановление удалённого набора |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Список наборов | `api.collections.list()` | `GET /api/v1/collections` |
+| Создать набор | `api.collections.create(payload)` | `POST /api/v1/collections` |
+| Изменить набор | `api.collections.update(id, patch)` | `PATCH /api/v1/collections/{id}` |
+| Удалить набор | `api.collections.remove(id)` | `DELETE /api/v1/collections/{id}` |
+| Восстановить | `api.collections.restore(id)` | `POST /api/v1/collections/{id}/restore` |
+| Позиции набора | `api.collections.items(id)` / `addItem` / `removeItem` | `GET` / `POST /api/v1/collections/{id}/items`, `DELETE .../items/{item_id}` |
 
 ## Support Button — Every Screen
 

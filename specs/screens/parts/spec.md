@@ -1,11 +1,11 @@
 ---
 spec: parts
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: implemented
@@ -33,6 +33,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # Parts Screens Specification — АвтоКулибин
@@ -468,6 +471,36 @@ change_log:
 | Collections | `/api/v1/collections/{id}/items` | POST | 5.3 |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `PartSearchBar` | 4.1 | поиск + фильтры, debounce 300 мс |
+| `PartCard` | 4.1 | название, OEM, цена, наличие |
+| `AnalogAccordion` | 4.2 | группа аналогов + копирование OEM |
+| `QtyStepper` | 4.3 | количество в корзине |
+| `CollectionSaveSheet` | 4.4 | модалка сохранения набора |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Поиск запчастей | `api.parts.search(query)` | `GET /api/v1/parts/search` |
+| Детали запчасти | `api.parts.getById(id)` | `GET /api/v1/parts/{id}` |
+| Аналоги | `api.parts.analogs(id)` | `GET /api/v1/parts/{id}/analogs` |
+| Позиции корзины | `api.cart.items()` | `GET /api/v1/carts/me/items` |
+| Добавить в корзину | `api.cart.addItem(payload)` | `POST /api/v1/carts/items` |
+| Изменить / удалить позицию | `api.cart.updateItem(id, patch)` / `api.cart.removeItem(id)` | `PATCH` / `DELETE /api/v1/carts/items/{id}` |
+| Сохранить набор | `api.collections.create(payload)` | `POST /api/v1/collections` |
 
 ## Support Button — Every Screen
 

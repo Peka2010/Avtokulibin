@@ -1,11 +1,11 @@
 ---
 spec: techcards
-version: "1.0.0"
+version: "1.1.0"
 status: approved
-owner: Designer Agent
+owner: "Designer Agent"
 approved_by: Product Owner
 approved_date: "2026-11-13"
-last_updated: "2026-11-13"
+last_updated: "2026-12-13"
 platforms:
   web:
     status: pending
@@ -33,6 +33,9 @@ change_log:
   - date: "2026-11-13"
     version: "1.0.0"
     description: "Initial migration to platform-subdirectory structure"
+  - date: "2026-12-13"
+    version: "1.1.0"
+    description: "ADR-014: natives implementation sections replaced with RN platform overlay"
 ---
 
 # TechCards Screens Specification — АвтоКулибин
@@ -520,6 +523,36 @@ change_log:
 | History | `/api/v1/techcards` | GET | 8.2 |
 
 ---
+
+## RN-реализация (единая кодовая база)
+
+> Стек: React Native + TypeScript, Expo SDK (Managed), expo-router (ADR-014).
+> Платформенные различия — в `ios/spec.md` / `android/spec.md` (оверрайды), не отдельные реализации.
+
+### Компоненты
+| Компонент | Экран | Примечание |
+|-----------|-------|------------|
+| `GenerateTrigger` | 6.1 | запуск генерации из результата диагностики |
+| `TechCardViewer` | 6.2 | разделы техкарты, копирование текста |
+| `ReviewModal` | 6.3 | согласование/правка (S-52) |
+| `ExportButton` | 6.4 | скачивание и шеринг DOCX (S-53) |
+| `RegenerateSheet` | 6.5 | подтверждение пересоздания + прогресс |
+| `TechCardHistoryList` | 8.2 | `@shopify/flash-list`, фильтры |
+
+### Состояния
+| Состояние | Реализация |
+|-----------|-----------|
+| loading / empty / content / error | единый хук состояния экрана в `src/mobile-rn` |
+
+### API mapping
+| Действие | Метод клиента | Endpoint |
+|----------|---------------|----------|
+| Сгенерировать | `api.techcards.generate(payload)` | `POST /api/v1/techcards/generate` |
+| Просмотр | `api.techcards.get(id)` | `GET /api/v1/techcards/{id}` |
+| Статус | `api.techcards.status(id)` | `GET /api/v1/techcards/{id}/status` |
+| Скачать DOCX | `api.techcards.download(id)` | `GET /api/v1/techcards/{id}/download` |
+| Пересоздать | `api.techcards.regenerate(id)` | `POST /api/v1/techcards/{id}/regenerate` |
+| История | `api.techcards.list(query)` | `GET /api/v1/techcards` |
 
 ## Support Button — Every Screen
 
