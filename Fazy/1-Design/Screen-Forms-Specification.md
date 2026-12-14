@@ -1,27 +1,29 @@
 # Спецификация экранных форм — АвтоКулибин (Web v1.0)
 
 **Дата:** 2026-11-06
-**Дата обновления:** 2026-11-09
-**Версия:** 2.0 (Sprint 14+15 FINAL Merged)
-**Платформы:** Web SPA · iOS (SwiftUI) · Android (Jetpack Compose)
+**Дата обновления:** 2026-12-14
+**Версия:** 2.1 (ADR-014: клиентский слой — единая RN-кодовая база; дизайн-слой — экраны, сценарии и токены не изменялись)
+**Платформы:** Web SPA · Mobile — React Native + Expo (iOS/Android, `src/mobile-rn`)
 **Контекст:** 37 сценариев, 9 фаз, 22 экрана UI
 
 ---
 
 ## Глобальные design tokens (общие для всех экранов)
 
-| Токен | Web (CSS) | iOS (SwiftUI) | Android (Compose) |
-|-------|-----------|---------------|-------------------|
-| **Primary** | `#1E40AF` | `Color.primary` | `MaterialTheme.colorScheme.primary` |
-| **Success** | `#22C55E` | `Color(#22C55E)` | `MaterialTheme.colorScheme.success` |
-| **Warning** | `#EAB308` | `Color(#EAB308)` | `MaterialTheme.colorScheme.warning` |
-| **Error** | `#EF4444` | `Color(#EF4444)` | `MaterialTheme.colorScheme.error` |
-| **Text primary** | `#111827` | `Color.primary` | `MaterialTheme.colorScheme.onSurface` |
-| **Text secondary** | `#6B7280` | `Color.secondary` | `MaterialTheme.colorScheme.onSurfaceVariant` |
-| **Radius S2** | `8px` | `8` | `8dp` |
-| **Radius S4** | `16px` | `16` | `16dp` |
-| **Spacing M4** | `16px` | `16` | `16dp` |
-| **Spacing M8** | `32px` | `32` | `32dp` |
+| Токен | Web (CSS) | Mobile RN (theme / StyleSheet) | Примечание |
+|-------|-----------|------------------------------|------------|
+| **Primary** | `#1E40AF` | `theme.colors.primary` | единое значение для iOS/Android |
+| **Success** | `#22C55E` | `theme.colors.success` | единое значение |
+| **Warning** | `#EAB308` | `theme.colors.warning` | единое значение |
+| **Error** | `#EF4444` | `theme.colors.error` | единое значение |
+| **Text primary** | `#111827` | `theme.colors.textPrimary` | единое значение |
+| **Text secondary** | `#6B7280` | `theme.colors.textSecondary` | единое значение |
+| **Radius S2** | `8px` | `borderRadius: 8` | без единиц (density-независимо) |
+| **Radius S4** | `16px` | `borderRadius: 16` | без единиц |
+| **Spacing M4** | `16px` | `16` | без единиц |
+| **Spacing M8** | `32px` | `32` | без единиц |
+
+> **ADR-014:** токены применяются через RN-тему (`12-Design-Tokens.md` → `theme`) и `StyleSheet.create`; значений, различающихся по платформам, в таблице нет. Платформенные различия клиентского слоя (safe area, жесты, keyboard, шрифты системных стеков) — в оверрайдах `specs/screens/*/ios/spec.md` / `android/spec.md`.
 
 ---
 

@@ -1,6 +1,7 @@
 # Дизайн-задача: Кнопка «Поддержка» на всех экранных формах
 
 **Дата создания:** 2026-11-09
+**Дата обновления:** 2026-12-14 (ADR-014: клиентский слой — React Native + Expo; требования, placement и wireframes не изменялись)
 **Приоритет:** 🔴 P0 — критический UX-разрыв
 **Исполнитель:** Designer Agent (Мультиагентная команда)
 **Контекст:** Все 17 экранов + Dashboard не содержат механизма обращения за поддержкой
@@ -49,7 +50,7 @@
 
 | № | Требование | Детали |
 |---|------------|--------|
-| **NFR-01** | Платформы | iOS (SwiftUI), Android (Jetpack Compose), Web (CSS) |
+| **NFR-01** | Платформы | Mobile — React Native + Expo (iOS/Android, единая кодовая база `src/mobile-rn`), Web (CSS) — ADR-014 |
 | **NFR-02** | Consistent placement | Единое место на всех экранах каждой платформы |
 | **NFR-03** | Не конфликтует с Bottom Navigation | Кнопка поддержки ≠ вкладки навигации |
 | **NFR-04** | Состояния | Default, Loading (отправка), Error (retry) |
@@ -66,8 +67,7 @@
 
 | Платформа | Placement | Wireframe |
 |-----------|-----------|-----------|
-| **iOS (SwiftUI)** | `HStack { Title; Spacer; SupportButton }` в NavigationBar | Header: `← Заголовок          [⚙️]` |
-| **Android (Compose)** | `TopAppBar` actions slot справа от title | AppBar: `NavigateUp; Title; SupportAction` |
+| **Mobile RN (iOS + Android)** | Правый слот header: `<SupportHeaderButton />` в `headerRight` (`expo-router`), отступ 16, safe-area inset | Header: `← Заголовок          [⚙️]` |
 | **Web (CSS)** | Header row: `flex-end`, поддержка кнопка справа от h1/h2 | `.header { display: flex; justify-content: space-between; }` |
 
 **Согласование:** ✅ Вариант d) — внутри header, справа от заголовка экрана.

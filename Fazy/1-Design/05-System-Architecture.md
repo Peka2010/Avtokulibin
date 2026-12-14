@@ -3,7 +3,7 @@
 **Дата:** 2026-09-29
 **Версия:** 3.0 (v16.0)  # Mobile client layer: единый RN+Expo клиент (ADR-014); EAS Build/Submit
 **Owner:** Architect Agent (Phase 1.5)
-**Изменения v16.0:** Мобильный трек: iOS Swift/SwiftUI + Android Kotlin/Compose → единая RN-кодовая база (`src/mobile-rn`, Expo Managed, EAS). Ветка `src/mobile` — архив (тег `mobile-native-final`). API-контракт и SSE (ADR-013) не изменены. Основание: ADR-014, L3-6; детали — `07-Architecture-Change-Log-v16.0.md`.
+**Изменения v16.0:** Мобильный трек: две нативные кодовые базы (iOS Swift, Android Kotlin) → единая RN-кодовая база (`src/mobile-rn`, Expo Managed, EAS). Ветка `src/mobile` — архив (тег `mobile-native-final`). API-контракт и SSE (ADR-013) не изменены. Основание: ADR-014, L3-6; детали — `07-Architecture-Change-Log-v16.0.md`.
 **Изменения v15.0:** Добавлена Web-платформа как 3-й клиентский канал (iOS/Android/Web). CDN для статических ассетов. SPA deployment через Ingress. CORS, SameSite cookies, Web CSRF protection. Web-specific ingress routing (static vs API). Sprint 9 (Demo) → Sprint 10 (Production).
 
 ---

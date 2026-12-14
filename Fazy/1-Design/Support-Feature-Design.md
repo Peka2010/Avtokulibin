@@ -2,7 +2,8 @@
 
 **Дата:** 2026-11-09
 **Таски:** D-SUP-01 (Placement), D-SUP-02 (Button), D-SUP-03 (Menu), D-SUP-04 (Tooltip)
-**Платформы:** iOS (SwiftUI) · Android (Jetpack Compose) · Web (CSS/HTML)
+**Платформы:** Mobile — React Native + Expo (iOS/Android, единая кодовая база) · Web (CSS/HTML)
+**Редакция ADR-014 (2026-12-14):** implementation-секции переведены на RN; дизайн-слой (wireframes, состав/тексты пунктов, состояния, токены, QC-чеклист) не изменялся (RULE-4). Нативные implementation-блоки вынесены в `docs/archive/design-native-impl/Support-Feature-Design.native.md`; эталон нативного кода — трек-ветка `src/mobile` (тег `mobile-native-final`).
 **Контекст:** 18 экранов (17 + Dashboard), 9 фаз, 37 сценариев
 
 ---
@@ -24,110 +25,43 @@
 └─────────────────────────────────────────┘
 ```
 
-### iOS SwiftUI Implementation
+### Mobile (React Native) Implementation
 
-```swift
-import SwiftUI
+Единая RN-реализация для iOS и Android (ADR-014); платформенные различия — в оверрайдах `specs/screens/global/ios/spec.md` / `specs/screens/global/android/spec.md`.
 
-struct SupportButton: View {
-    let title: String
-    let onSupportTap: () -> Void
-    
-    var body: some View {
-        NavigationView {
-            VStack {
-                // Main screen content
-                ContentPlaceholder()
-            }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button(action: {}) {
-                        Image(systemName: "chevron.left")
-                    }
-                }
-                
-                ToolbarItem(placement: .navigationBarTitle) {
-                    Text(title)
-                }
-                
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: onSupportTap) {
-                        Image(systemName: "gearshape")
-                            .foregroundColor(Color(.systemGray))
-                            .accessibilityLabel("Поддержка")
-                    }
-                    .accessibilityAddTraits(.hasPopup)
-                }
-            }
-        }
-    }
+```tsx
+// src/mobile-rn/src/components/SupportHeaderButton.tsx
+import { Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { Platform, Pressable, View } from 'react-native';
+
+type Props = { onPress: () => void; hasUnread?: boolean };
+
+export function SupportHeaderButton({ onPress, hasUnread = false }: Props) {
+  return (
+    <Pressable
+      onPress={onPress}
+      hitSlop={12}
+      accessibilityRole="button"
+      accessibilityLabel="Поддержка"
+      style={({ pressed }) => [styles.touch, pressed && styles.pressed]}
+    >
+      {Platform.OS === 'ios'
+        ? <Ionicons name="ios-settings" size={24} color={theme.colors.supportIcon} />
+        : <MaterialIcons name="settings" size={24} color={theme.colors.supportIcon} />}
+      {hasUnread && <View style={styles.badge} />}
+    </Pressable>
+  );
 }
 ```
 
 **Правила:**
-- `toolbar` placement: `.navigationBarTrailing`
-- Отступ от правого края: автоматический (padding NavigationBar = 16pt)
-- Зависит от `navigationBarTitleDisplayMode(.inline)` чтобы кнопка была на одном уровне с заголовком
-- Тач-цель: 44×44pt (Apple HIG)
-
-### Android Jetpack Compose Implementation
-
-```kotlin
-import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun SupportTopAppBar(
-    title: String,
-    onSupportClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    onNavigateUp: () -> Unit = {}
-) {
-    TopAppBar(
-        title = {
-            Text(
-                text = title,
-                fontWeight = FontWeight.Medium,
-                fontSize = 18.sp
-            )
-        },
-        navigationIcon = {
-            IconButton(onClick = onNavigateUp) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_back),
-                    contentDescription = "Назад",
-                    tint = Color(0xFF111827)
-                )
-            }
-        },
-        actions = {
-            IconButton(
-                onClick = onSupportClick,
-                modifier = Modifier
-                    .semantics { contentDescription = "Поддержка" }
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_support),
-                    contentDescription = "Поддержка",
-                    tint = Color(0xFF6B7280) // Secondary gray
-                )
-            }
-        },
-        modifier = modifier
-    )
-}
-```
-
-**Правила:**
-- `TopAppBar` actions slot справа
-- Отступ от правого края: 16dp (Material 3 default)
-- Тач-цель: 48×48dp (Material 3 minimum)
+- Кнопка — правый слот header (`headerRight` в `expo-router`), отступ от края 16
+- Тач-цель: 44×44 (iOS, HIG) / 48×48 (Android, Material) — иконка 24 + `hitSlop={12}`
+- Глиф ⚙️ один по смыслу, рисуется платформенным набором: Ionicons (iOS-стиль) / MaterialIcons (Android)
+- Цвета — из RN-темы (`12-Design-Tokens.md` → `theme.colors.supportIcon`: #8E8E93 iOS / #6B7280 Android задаются в теме через `Platform.select`), не хардкод
+- Отступы — `react-native-safe-area-context` (safe area inset сверху)
+- Нативные implementation-блоки (до ADR-014) вынесены в `docs/archive/design-native-impl/Support-Feature-Design.native.md`; эталон нативного кода — трек-ветка `src/mobile` (тег `mobile-native-final`)
+- TODO(rn): имена компонентов/state/api-mapping фиксируются в `specs/screens/global/spec.md` (секция «RN-реализация») при G-28
 
 ### Web CSS Implementation
 
@@ -249,8 +183,8 @@ fun SupportTopAppBar(
 
 **Обоснование:**
 - **⚙️ (Gear)** — универсальный символ настроек/навигации/помощи в iOS и Android
-- iOS: `systemName: "gearshape"` — нативная иконка, узнаваемая пользователями
-- Android: `R.drawable.ic_settings` — стандартный Material icon
+- iOS: `Ionicons name="ios-settings"` — глиф в стиле платформы, узнаваемый пользователями
+- Android: `MaterialIcons name="settings"` — стандартный Material icon
 - **НЕ** 💬 (не чат, не отражает способ связи)
 - **НЕ** 📞 (не телефон, не отражает способ связи)
 - **НЕ** ❓ (слишком абстрактная, может быть перепутана с FAQ)
@@ -258,15 +192,16 @@ fun SupportTopAppBar(
 
 ### Component Spec
 
-| Параметр | iOS (SwiftUI) | Android (Compose) | Web (CSS) |
-|----------|---------------|-------------------|-----------|
-| **Icon** | `Image(systemName: "gearshape")` | `R.drawable.ic_settings` | SVG gearpath |
-| **Size** | 24×24pt (icon) | 24×24dp | 24×24px |
-| **Touch target** | 44×44pt | 48×48dp | 44×44px |
-| **Default color** | `Color(.systemGray)` (#8E8E93) | `Color(0xFF6B7280)` | `#6B7280` |
-| **Pressed color** | `Color(.systemGray2)` (#636366) | `Color(0xFF374151)` | `#374151` |
+| Параметр | iOS (RN) | Android (RN) | Web (CSS) |
+|----------|----------|--------------|-----------|
+| **Icon** | `Ionicons name="ios-settings"` | `MaterialIcons name="settings"` | SVG gearpath |
+| **Size** | 24×24 | 24×24 | 24×24px |
+| **Touch target** | 44×44 (иконка 24 + `hitSlop` 12) | 48×48 (иконка 24 + `hitSlop` 12) | 44×44px |
+| **Default color** | `theme.colors.supportIcon` (#8E8E93) | `theme.colors.supportIcon` (#6B7280) | `#6B7280` |
+| **Pressed color** | `#636366` | `#374151` | `#374151` |
 | **Hover (Web)** | — | — | `#F3F4F6` bg |
-| **Badge** | `Badge()` (красная точка) | `BadgeBox()` (красная точка) | CSS `::after` с красным `border-radius: 50%` |
+| **Badge** | `<View style={styles.badge}/>` (красная точка) | `<View style={styles.badge}/>` (красная точка) | CSS `::after` с красным `border-radius: 50%` |
+
 
 ### Состояния (States)
 
@@ -293,34 +228,21 @@ fun SupportTopAppBar(
 
 ### Badge (Notification)
 
-```swift
-// iOS: Badge на иконке
-Button(action: onSupportTap) {
-    Image(systemName: "gearshape")
-        .foregroundColor(Color(.systemGray))
-}
-.badge(hasUnreadMessages ? "1" : nil)
-```
+```tsx
+// src/mobile-rn — единый badge для обеих платформ (красная точка 8×8 поверх иконки)
+{hasUnread && <View style={styles.badge} />}
 
-```kotlin
-// Android: Badge на IconButton
-var showBadge by remember { mutableStateOf(hasUnreadMessages) }
-Box {
-    IconButton(onClick = onSupportClick) {
-        Icon(
-            painter = painterResource(id = R.drawable.ic_settings),
-            contentDescription = "Поддержка",
-            tint = Color(0xFF6B7280)
-        )
-    }
-    if (showBadge) {
-        Badge(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = 8.dp, y = (-4).dp)
-        )
-    }
-}
+const styles = StyleSheet.create({
+  badge: {
+    position: 'absolute',
+    top: -2,
+    right: -2,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: theme.colors.error, // #EF4444
+  },
+});
 ```
 
 ---
@@ -402,289 +324,43 @@ Box {
 | "Техкарта не скачивается?" | "Техкарта сгенерировалась, но при скачивании ошибка." + techcard_id |
 | "Другой вопрос" | Свободный ввод текста → переход в чат |
 
-### SwiftUI Implementation (Support Menu Screen)
+### Mobile (React Native) Implementation (Support Menu Screen)
 
-```swift
-import SwiftUI
+Дизайн-слой (wireframe, состав и тексты пунктов, контекст, состояния) — без изменений (RULE-4). Ниже — только RN-реализация (ADR-014).
 
-struct SupportMenuView: View {
-    @Environment(\.dismiss) private var dismiss
-    let currentScreen: String
-    let diagnosisId: String?
-    let carInfo: String?
-    
-    var body: some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: 20) {
-                    // Title
-                    Text("Чем можем помочь?")
-                        .font(.title2)
-                        .fontWeight(.semibold)
-                        .padding(.top, 20)
-                    
-                    // Context Card
-                    contextCard
-                    
-                    // Contact options
-                    Text("Выберите способ связи:")
-                        .font(.caption)
-                        .fontWeight(.medium)
-                        .foregroundColor(.secondary)
-                    
-                    contactOptions
-                    
-                    Divider()
-                    
-                    // Quick Actions
-                    quickActions
-                }
-                .padding(.horizontal, 16)
-            }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button(action: { dismiss() }) {
-                        Image(systemName: "xmark")
-                            .foregroundColor(.primary)
-                    }
-                }
-            }
-        }
-    }
-    
-    private var contextCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Image(systemName: "mappin.circle")
-                Text("Вы на экране: \(currentScreen)")
-                    .font(.caption)
-            }
-            
-            if let diagnosisId {
-                HStack {
-                    Image(systemName: "doc.text")
-                    Text("ID диагноза: \(diagnosisId)")
-                        .font(.caption)
-                }
-            }
-            
-            if let carInfo {
-                HStack {
-                    Image(systemName: "car.fill")
-                    Text(carInfo)
-                        .font(.caption)
-                }
-            }
-        }
-        .padding()
-        .background(Color(.systemGray6))
-        .cornerRadius(12)
-    }
-    
-    private var contactOptions: some View {
-        VStack(spacing: 12) {
-            supportMenuItem(
-                icon: "chatbubble.fill",
-                title: "Чат с AI-ботом",
-                subtitle: "Быстрый ответ по текущей задаче",
-                action: { /* Open chat */ }
-            )
-            
-            supportMenuItem(
-                icon: "phone.fill",
-                title: "Позвонить в поддержку",
-                subtitle: "+7 (495) 123-45-67",
-                action: { /* Call */ }
-            )
-            
-            supportMenuItem(
-                icon: "envelope.fill",
-                title: "Написать на email",
-                subtitle: "support@autokulibin.ru",
-                action: { /* Email */ }
-            )
-            
-            supportMenuItem(
-                icon: "questionmark.circle.fill",
-                title: "FAQ / Часто задаваемые вопросы",
-                subtitle: "Ответы на частые вопросы",
-                action: { /* FAQ */ }
-            )
-        }
-    }
-    
-    private func supportMenuItem(icon: String, title: String, subtitle: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                Image(systemName: icon)
-                    .font(.title2)
-                    .foregroundColor(.blue)
-                    .frame(width: 32)
-                
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.body)
-                        .fontWeight(.medium)
-                    
-                    Text(subtitle)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-                
-                Spacer()
-                
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
-            .padding()
-            .background(Color(.systemBackground))
-            .cornerRadius(12)
-            .shadow(color: Color.black.opacity(0.05), radius: 2, x: 0, y: 1)
-        }
-    }
-    
-    private var quickActions: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Быстрые сценарии:")
-                .font(.caption)
-                .fontWeight(.medium)
-                .foregroundColor(.secondary)
-            
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    quickActionChip("Не точный диагноз?")
-                    quickActionChip("Оплата не прошла?")
-                    quickActionChip("Техкарта не скачивается?")
-                    quickActionChip("Другой вопрос")
-                }
-            }
-        }
-    }
-    
-    private func quickActionChip(_ title: String) -> some View {
-        Button(action: { /* Handle */ }) {
-            Text(title)
-                .font(.caption)
-                .fontWeight(.medium)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(Color.blue.opacity(0.1))
-                .foregroundColor(.blue)
-                .cornerRadius(16)
-        }
-    }
+| Блок спека | RN-компонент | Примечание |
+|------------|--------------|------------|
+| Header «← Назад» | `Pressable` + `router.back()` (`expo-router`) | safe area — `SafeAreaView` |
+| Заголовок «Чем можем помочь?» | `Text` (`theme.typography`) | текст замережен |
+| Context Card (экран, ID диагноза, авто) | `View` + `Text` | копирование по долгому тапу — `expo-clipboard` |
+| Contact options (Chat / Call / Email / FAQ) | строки-`Pressable` | `Linking.openURL` для `tel:` / `mailto:`, FAQ — внутренний роут |
+| Quick Actions (контекстные чипы) | горизонтальный `ScrollView` + чип-`Pressable` | набор зависит от типа экрана |
+| Появление экрана снизу вверх | `Modal animationType="slide"` либо `presentation: 'transparentModal'` | iOS swipe-back — оверрайд `ios/spec.md` |
+| Состояния Loading / Error | `ActivityIndicator` + retry-строка | по shared spec |
+
+```tsx
+// src/mobile-rn/src/components/SupportMenu.tsx — структура экрана (реализация: G-28)
+import { Modal, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export function SupportMenu({ visible, onClose }: Props) {
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <SafeAreaView style={styles.screen}>
+        <SupportHeader onBack={onClose} />
+        <ScrollView contentContainerStyle={styles.content}>
+          <SupportTitle />
+          <SupportContextCard />
+          <SupportContactOptions />
+          <SupportQuickActions />
+        </ScrollView>
+      </SafeAreaView>
+    </Modal>
+  );
 }
 ```
 
-### Jetpack Compose Implementation (Support Menu Screen)
-
-```kotlin
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.ClickableText
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-
-@Composable
-fun SupportMenuScreen(
-    currentScreen: String,
-    diagnosisId: String?,
-    carInfo: String?,
-    onBack: () -> Unit,
-    onSupportAction: (SupportAction) -> Unit
-) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Чем можем помочь?") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, "Назад")
-                    }
-                }
-            )
-        }
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            horizontalAlignment = Alignment.Start,
-            verticalArrangement = Arrangement.spacedBy(20.dp)
-        ) {
-            // Context Card
-            contextCard(currentScreen, diagnosisId, carInfo)
-            
-            // Contact Options
-            Text(
-                "Выберите способ связи:",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color(0xFF6B7280)
-            )
-            
-            contactOptions(onSupportAction)
-            
-            Divider(modifier = Modifier.padding(vertical = 8.dp))
-            
-            // Quick Actions
-            quickActions(onSupportAction)
-        }
-    }
-}
-
-@Composable
-private fun contextCard(
-    currentScreen: String,
-    diagnosisId: String?,
-    carInfo: String?
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8F9FA))
-    ) {
-        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.LocationOn, "Экран", tint = Color(0xFF6B7280), modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(currentScreen, fontSize = 12.sp, color = Color(0xFF374151))
-            }
-            diagnosisId?.let { id ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Description, "ID", tint = Color(0xFF6B7280), modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(id, fontSize = 12.sp, color = Color(0xFF374151))
-                }
-            }
-            carInfo?.let { info ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.DirectionsCar, "Авто", tint = Color(0xFF6B7280), modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(info, fontSize = 12.sp, color = Color(0xFF374151))
-                }
-            }
-        }
-    }
-}
-
-// ... contact options и quick actions аналогично SwiftUI
-```
+**TODO(rn):** полная декомпозиция компонентов/state/api-mapping — при G-28 в `specs/screens/global/spec.md`; платформенные различия (жесты, keyboard, push-badge) — `ios/spec.md` / `android/spec.md`.
 
 ---
 
@@ -733,149 +409,49 @@ Or: User taps anywhere → immediate dismiss
 | 8 | **Collections — Подборки** | `Проблема с подборкой?` |
 | 9 | **TechCard — Техкарта** | `Техкарта не скачивается?` |
 
-### SwiftUI Implementation (Tooltip)
+### Mobile (React Native) Implementation (Tooltip)
 
-```swift
-import SwiftUI
+Поведение из спека сохранено: long press 1.5 s → показ на 3 s, bg `#1F2937`, text `#FFFFFF`.
 
-struct ContextualTooltipView: View {
-    @State private var isVisible = false
-    @State private var timer: Timer?
-    
-    let contextText: String
-    
-    var body: some View {
-        VStack {
-            if isVisible {
-                VStack(spacing: 4) {
-                    Text(contextText)
-                        .font(.subheadline)
-                        .fontWeight(.medium)
-                        .foregroundColor(.white)
-                    
-                    Text("Нажмите для выбора способа связи")
-                        .font(.caption2)
-                        .foregroundColor(Color.white.opacity(0.7))
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(Color(0xFF1F2937))
-                .cornerRadius(8)
-                .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 2)
-                .transition(.opacity)
-                .onTapGesture {
-                    dismissTooltip()
-                    // Open support menu
-                }
-            }
-            
-            // Support Button
-            Button(action: {
-                startLongPress()
-            }) {
-                Image(systemName: "gearshape")
-                    .foregroundColor(Color(.systemGray))
-                    .frame(width: 44, height: 44)
-            }
-            .gesture(longPressGesture)
-        }
-    }
-    
-    private var longPressGesture: some Gesture {
-        LongPressGesture(minimumDuration: 1.5)
-            .onEnded { _ in
-                showTooltip()
-            }
-    }
-    
-    private func showTooltip() {
-        withAnimation(.easeIn(duration: 0.15)) {
-            isVisible = true
-        }
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false) { _ in
-            dismissTooltip()
-        }
-    }
-    
-    private func dismissTooltip() {
-        withAnimation(.easeOut(duration: 0.15)) {
-            isVisible = false
-        }
-        timer?.invalidate()
-        timer = nil
-    }
+```tsx
+// src/mobile-rn/src/components/SupportTooltip.tsx
+const LONG_PRESS_MS = 1500;
+const VISIBLE_MS = 3000;
+
+export function SupportTooltip({ text, children }: Props) {
+  const [shown, setShown] = useState(false);
+  const timers = useRef<{ show?: ReturnType<typeof setTimeout>; hide?: ReturnType<typeof setTimeout> }>({});
+
+  useEffect(() => () => Object.values(timers.current).forEach(clearTimeout), []);
+
+  return (
+    <View style={styles.host}>
+      <Pressable
+        onPressIn={() => {
+          timers.current.show = setTimeout(() => {
+            setShown(true);
+            timers.current.hide = setTimeout(() => setShown(false), VISIBLE_MS);
+          }, LONG_PRESS_MS);
+        }}
+        onPressOut={() => clearTimeout(timers.current.show)}
+      >
+        {children}
+      </Pressable>
+      {shown && (
+        <View style={styles.tooltip} accessibilityLiveRegion="polite">
+          <Text style={styles.tooltipText}>{text}</Text>
+        </View>
+      )}
+    </View>
+  );
 }
 ```
 
-### Jetpack Compose Implementation (Tooltip)
-
-```kotlin
-@Composable
-fun ContextualTooltip(
-    contextText: String,
-    onSupportClick: () -> Unit,
-    onTooltipTap: () -> Unit
-) {
-    var showTooltip by remember { mutableStateOf(false) }
-    val coroutineScope = rememberCoroutineScope()
-    
-    Box {
-        if (showTooltip) {
-            // Tooltip
-            Column(
-                modifier = Modifier
-                    .offset(y = (-56).dp)
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-                    .background(Color(0xFF1F2937), RoundedCornerShape(8.dp))
-                    .shadow(4.dp, RoundedCornerShape(8.dp)),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    text = contextText,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = Color.White
-                )
-                Text(
-                    text = "Нажмите для выбора способа связи",
-                    fontSize = 10.sp,
-                    color = Color.White.copy(alpha = 0.7f)
-                )
-            }
-                .clickable(onClick = onTooltipTap)
-                .animateContentSize()
-        }
-        
-        // Support Icon Button
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clickable { /* Long press handler */ }
-                .onLongPress(
-                    onLongPress = {
-                        showTooltip = true
-                        coroutineScope.launch {
-                            delay(3000)
-                            showTooltip = false
-                        }
-                    },
-                    duration = 1500.milliseconds
-                )
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_settings),
-                contentDescription = "Поддержка",
-                tint = Color(0xFF6B7280),
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(24.dp)
-            )
-        }
-    }
-}
-```
+**Правила:**
+- Позиционирование — абсолютно от header (`position: 'absolute'`, `top` = высота header + safe-area inset), без платформенных popover-API
+- Таймеры очищаются на `onPressOut` и unmount → нет накопления подписок (паттерн B-BUG-14)
+- 9 контекстных текстов — единый словарь `supportHints` по таблице D-SUP-04, в компонентах не дублируются
+- TODO(rn): отличия жестов и поведения клавиатуры — в `ios/spec.md` / `android/spec.md`
 
 ---
 
@@ -904,7 +480,7 @@ fun ContextualTooltip(
 |--------|-------------|-----------|--------|
 | **D-SUP-01** | `Screen-Forms-Support-Feature.md` | Placement spec (iOS/Android/Web code) | ~150 |
 | **D-SUP-02** | `Screen-Forms-Support-Feature.md` | Button component spec (3 states + icon choice) | ~80 |
-| **D-SUP-03** | `Screen-Forms-Support-Feature.md` | Support menu screen (wireframe + SwiftUI + Compose) | ~300 |
+| **D-SUP-03** | `Screen-Forms-Support-Feature.md` | Support menu screen (wireframe + RN implementation) | ~300 |
 | **D-SUP-04** | `Screen-Forms-Support-Feature.md` | Contextual tooltip spec (9 contextual hints + code) | ~120 |
 | **Total** | — | **Support Feature Design Complete** | **~650** |
 
