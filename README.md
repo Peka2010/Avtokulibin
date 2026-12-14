@@ -19,15 +19,18 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 
 | Category | Document |
 |----------|----------|
-| **Checkpoint** | [DEV-CHECKPOINT.md](DEV-CHECKPOINT.md) — Session summary, architecture v15.2 |
+| **Checkpoint** | [PROJECT-CHECKPOINT.md](PROJECT-CHECKPOINT.md) — единый чекпоинт состояния проекта (RULE-3/RULE-11), архитектура v16.0 |
 | **Master Plan** | [PROJECT-MASTER-PLAN-v1.0.md](PROJECT-MASTER-PLAN-v1.0.md) — Sprint 21-25 plan |
 | **Context** | [PROJECT-CONTEXT.md.bak](PROJECT-CONTEXT.md.bak) — [deprecated] — Project overview + quick links |
 | **Index** | [PROJECT-INDEX.md](PROJECT-INDEX.md) — Navigation by category |
 | **ADR** | [ADR-INDEX.md](ADR-INDEX.md) — Architecture Decision Records |
 | **Cross-Ref** | [CROSS-REFERENCE.md](CROSS-REFERENCE.md) — 150+ cross-links |
-| **Specs** | [specs/INDEX.md](specs/INDEX.md) — Open-Spec index (13 specs) |
+| **Specs** | [specs/INDEX.md](specs/INDEX.md) — ярус `autokulibin-sdd/spec` 1.2.0: 36 спеков (9 экранов × 4) + 4 шаблона; носитель — `main` (ADR-017, E4), change requests — [specs/changes/](specs/changes/README.md) |
+| **Rules** | [.gigacode/rules/](.gigacode/rules/00-project.md) — RULE-1…15; реестр носителей — [.gigacode/framework.md](.gigacode/framework.md) |
+| **Runtime** | [.gigacode/rules/13-runtime.md](.gigacode/rules/13-runtime.md) — реестр задач, статусы, Grade, SLA, границы автономии агентов |
+| **Reglament** | [.gigacode/rules/14-reglament.md](.gigacode/rules/14-reglament.md) — активации ролей, навыки, протокол конфликта, контуры ревизии |
 | **Environment** | [ENVIRONMENT-GUIDE.md](ENVIRONMENT-GUIDE.md) — Setup guide |
-| **Team** | [Мультиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md](Мультиагентная-команда/REGLAMENT-RABOTY-KOMANDY.md) |
+| **Team** | роли — [.gigacode/rules/10-roles.md](.gigacode/rules/10-roles.md), профили — [docs/agent-profiles/](docs/agent-profiles/); легаси `Multiagentnaya-komanda/` — reference-only (ADR-021) |
 | **Glossary** | [GLOSSARY.md](GLOSSARY.md) — 150+ terms, 60+ acronyms |
 
 ## Phase Status
@@ -66,21 +69,24 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 
 ```
 autokulibin/
-├── .github/workflows/         # CI/CD pipeline
-├── Fazy/                      # Phase documentation
+├── .gigacode/                  # правила (rules/), манифест фреймворка, планы
+├── .gitverse/workflows/        # CI (пайплайны агентов; self-hosted runner — E5/G-36)
+├── Fazy/                       # Phase documentation
 │   ├── 0-Analiz/              # Phase 0: Analysis
-│   ├── 1-Design/              # Phase 1: Design
+│   ├── 1-Design/              # Phase 1: Design (live-ref, детальность QG)
 │   └── 2-Implementation/      # Phase 2: Implementation
-├── Muльтиагентная-команда/    # Team structure & protocols
-├── specs/                     # Open-Spec directory (API, Data, Screens)
-├── src/                       # Source code
+├── Multiagentnaya-komanda/     # легаси-прототип команды (reference-only, ADR-021)
+├── specs/                      # Open-Spec: api, data-model, screens 9×4 (носитель — main)
+├── src/                        # Source code (трек-ветки)
 │   ├── backend/               # FastAPI backend
 │   ├── mobile/                # native iOS + Android — ARCHIVED (ADR-014)
 │   ├── mobile-rn/             # React Native + Expo (Sprint 24)
 │   └── web/                   # Web SPA
-├── backups/                   # Backup snapshots
-└── docs/                      # Project documentation
+├── docs/                       # Project documentation (agent-profiles, why, sessions, archive)
+└── logs/                       # метрики CSV и реестр задач (agent-queue — E5)
 ```
+
+> `backups/` выводится из индекса на этапе E6 (ADR-020): снапшоты хранятся в S3 cloud.ru и локальном зеркале.
 
 ## Key Contacts
 

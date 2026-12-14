@@ -32,15 +32,15 @@
 
 | # | Источник | Назначение | Этап | Статус |
 |---|---|---|---|:--:|
-| 1 | `PROFILI-AGENTOV-KOMANDY.md` §1–§12 | `docs/agent-profiles/AGENT-PM-001.md`, `AGENT-ARCHITECT-002.md`, `AGENT-SECURITY-003.md`, `AGENT-DESIGNER-004.md`, `AGENT-BACKEND-005.md`, `AGENT-IOs-006.md` (Retired), `AGENT-ANDROID-007.md` (Retired), `AGENT-DB-008.md`, `AGENT-QA-009.md`, `AGENT-AI-010.md`, `AGENT-DEVOPS-011.md`, `AGENT-BUSTESTER-012.md` | E1 | ⏳ |
-| 2 | `PROFILI…` «Общие конвенции» + «Сводная матрица зависимостей» + «Приоритетная реализация» + «Итоги согласования» | `docs/agent-profiles/AGENT-CONVENTIONS.md` | E1 | ⏳ |
-| 3 | `Multiagentnaya-komanda/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` | `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` (закрывает висячую ссылку RULE-7/RULE-14) | E1 | ⏳ |
-| 4 | `Fazy/2-…/WORK-PROCESSES-v1.0.md` | `docs/agent-profiles/WORK-PROCESSES-v1.0.md` | E1 | ⏳ |
-| 5 | `Fazy/2-…/ROLE-INSTRUCTIONS-v1.0.md` | `docs/agent-profiles/ROLE-INSTRUCTIONS-v1.0.md` | E1 | ⏳ |
-| 6 | `REGLAMENT-RABOTY-KOMANDY.md` §6 протокол конфликтов | текст в `.gigacode/rules/14-reglament.md` (конфликт интересов) + `80-escalation.md` (E3) | E2 | ⏳ |
-| 7 | `REGLAMENT…` §4, §7, Приложения A/B/C | контракты/статусы/Grade/SLA в `13-runtime.md` | E2 | ⏳ |
-| 8 | `REGLAMENT…` §8 критерии фаз | `30-planning.md` §Ворота спринта | E3 | ⏳ |
-| 9 | Ветка `specs` (46 путей) | `specs/` в `main` | E4 | ⏳ (ждёт команду PO, L3-13) |
+| 1 | `PROFILI-AGENTOV-KOMANDY.md` §1–§12 | `docs/agent-profiles/AGENT-PM-001.md`, `AGENT-ARCHITECT-002.md`, `AGENT-SECURITY-003.md`, `AGENT-DESIGNER-004.md`, `AGENT-BACKEND-005.md`, `AGENT-IOs-006.md` (Retired), `AGENT-ANDROID-007.md` (Retired), `AGENT-DB-008.md`, `AGENT-QA-009.md`, `AGENT-AI-010.md`, `AGENT-DEVOPS-011.md`, `AGENT-BUSTESTER-012.md` | E1 | ✅ `c06f5c2` (E1) |
+| 2 | `PROFILI…` «Общие конвенции» + «Сводная матрица зависимостей» + «Приоритетная реализация» + «Итоги согласования» | `docs/agent-profiles/AGENT-CONVENTIONS.md` | E1 | ✅ `c06f5c2` (E1: `AGENT-CONVENTIONS.md`, `AGENT-SUMMARY-MATRIX.md`) |
+| 3 | `Multiagentnaya-komanda/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` | `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` (закрывает висячую ссылку RULE-7/RULE-14) | E1 | ✅ `c06f5c2` (E1) |
+| 4 | `Fazy/2-…/WORK-PROCESSES-v1.0.md` | `docs/agent-profiles/WORK-PROCESSES-v1.0.md` | E1 | ✅ `c06f5c2` (E1) |
+| 5 | `Fazy/2-…/ROLE-INSTRUCTIONS-v1.0.md` | `docs/agent-profiles/ROLE-INSTRUCTIONS-v1.0.md` | E1 | ✅ `c06f5c2` (E1) |
+| 6 | `REGLAMENT-RABOTY-KOMANDY.md` §6 протокол конфликтов | текст в `.gigacode/rules/14-reglament.md` (конфликт интересов) + `80-escalation.md` (E3) | E2 | ✅ `19d4331` + `1aae100` (`14-reglament.md` §14.4, `80-escalation.md`) |
+| 7 | `REGLAMENT…` §4, §7, Приложения A/B/C | контракты/статусы/Grade/SLA в `13-runtime.md` | E2 | ✅ `19d4331` (`13-runtime.md` §13.2–13.5) |
+| 8 | `REGLAMENT…` §8 критерии фаз | `30-planning.md` §Ворота спринта | E3 | ✅ `1aae100` (`30-planning.md` §Ворота спринта) |
+| 9 | Ветка `specs` (46 путей) | `specs/` в `main` | E4 | ✅ E4 исполнено 2026-12-14 (команда PO): 46 путей в main, `git diff --name-only specs -- specs` пусто, `specs/changes/`, `open-spec.json` v1.2.0 |
 | 10 | `Multiagentnaya-komanda/REESTR-OShIBOK.md`, `REESTR-KODOV-OShIBOK.md` | `docs/archive/legacy/` | E7 | ⏳ |
 | 11 | python-код (`main.py`, `agents/`, `orchestrator/`, `clients/`, `config/`, `tests/`, `scripts/`, helm, Dockerfile, requirements) | `docs/archive/legacy/multiagentnaya-komanda/` | E7 | ⏳ |
 | 12 | `backups/` (19 каталогов) | вне git: S3 cloud.ru + `C:\mirror\` | E6 | ⏳ (ждёт команду PO, L3-12) |

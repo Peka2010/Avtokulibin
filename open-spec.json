@@ -1,16 +1,18 @@
 {
   "framework": "autokulibin-sdd",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "АвтоКулибин Spec-Driven Development",
   "description": "Spec-Driven Development framework configuration for AutoKulibin DTSNSSUM project. All implementation must reference and validate against specs in the specs/ directory.",
-  "last_updated": "2026-12-13",
+  "last_updated": "2026-12-14",
+  "specs_carrier": "ADR-017 (этап E4, 2026-12-14): носитель specs/ — ветка main; трек-ветка specs остаётся снапшотом (теги specs-pre-rn, pre-sdd-v2)",
+  "framework_manifest": ".gigacode/framework.md",
   "specs_directory": "specs",
-  "changes_directory": "changes",
+  "changes_directory": "specs/changes",
   "spec_structure": {
     "per_feature_isolation": true,
     "frontmatter_required": true,
     "platforms": ["web", "ios", "android"],
-    "platform_semantics": "ADR-014: ios/android = платформенные оверрайды единого RN-клиента (src/mobile-rn), не нативные реализации",
+    "platform_semantics": "ADR-014: ios/android = платформенные оверрайды единого RN-клиента (src/mobile-rn), не нативные реализации; ADR-017: носитель каталога specs/ — main",
     "screen_spec_structure": {
       "shared": "spec.md — Base экрана: единая RN-реализация (wireframes, fields, validation, states, transitions, API, RN-реализация, support button)",
       "web": "web/spec.md — Platform: HTML structure, CSS classes, JS API, router, ARIA",
@@ -51,6 +53,8 @@
     "spec_metadata": {
       "enabled": true,
       "tool": "specs/scripts/validate-spec-metadata.py",
+      "tool_fallback": "scripts/validate-spec-metadata.ps1",
+      "fallback_reason": "Python на локальной машине отсутствует (Session 87); фактический контролёр — PowerShell-порт, он же вызывается из CI",
       "required_fields": ["spec", "version", "status", "owner", "last_updated"]
     },
     "screen_specs": {
@@ -163,9 +167,12 @@
   },
   "ci_integration": {
     "pipeline_step": "spec-validate",
+    "workflow_file": ".gitverse/workflows/spec-validate.yaml",
+    "workflow_status": "создаётся этапом E5 (self-hosted runner cloud.ru, G-36); до E5 гейт исполняется вручную/в сессии",
     "steps": [
+      "pwsh -File scripts/validate-spec-metadata.ps1 -SpecsRoot specs",
       "openapi-spec-validator specs/api/01-API-Contract.yaml",
-      "python specs/scripts/validate-spec-metadata.py specs/",
+      "pwsh -File scripts/audit-rn-native-mentions.ps1",
       "markdownlint specs/screens/ --config .markdownlint-cli2.yaml"
     ],
     "block_on_failure": true,
