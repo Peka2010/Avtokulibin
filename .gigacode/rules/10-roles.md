@@ -3,7 +3,8 @@
 **Дата создания:** 2026-12-11 (Session 2612111)
 **Дата обновления:** 2026-12-11 (Session 82 — v2.0, расширение с 8 до 13 ролей)
 **Дата обновления:** 2026-12-12 (Session 84 — v2.1, роль RN-Frontend / AGENT-RN-018, ADR-014; AGENT-IOs-006 / AGENT-ANDROID-007 → Retired)
-**Источник:** `Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` (17 профилей разработки), `Multiagentnaya-komanda/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` (5 продуктовых агентов), `MKTG/AGENT-ROLES.md` (5 маркетинговых агентов). Полные профили → `docs/agent-profiles/`.
+**Дата обновления:** 2026-12-14 (Session 88 — v2.2, этап E3: закреплён исполнитель каждой роли (IDE / headless CI), профили 001–012 перенесены в `docs/agent-profiles/`)
+**Источник:** исторически — `Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` и `MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` (перенос E1), `MKTG/AGENT-ROLES.md`. Действующий носитель профилей — `docs/agent-profiles/` (RULE-14); механика исполнения — `13-runtime.md`, взаимодействие — `14-reglament.md`.
 
 ---
 
@@ -11,15 +12,15 @@
 
 | Категория | Количество | Описание |
 |-----------|------------|----------|
-| **Функциональные роли (GigaCode)** | **14** | v2.1: добавлена RN-Frontend (ADR-014) |
-| **Агенты разработки** | **18** | Активные; AGENT-IOs-006 / AGENT-ANDROID-007 → Retired (ADR-014) |
+| **Функциональные роли (GigaCode)** | **14** | v2.2: закреплён исполнитель каждой роли (IDE-агент / headless CI) |
+| **Агенты разработки** | **18** | Профили `AGENT-*-001…018.md` физически присутствуют в `docs/agent-profiles/` (перенос E1, 2026-12-14); AGENT-IOs-006 / AGENT-ANDROID-007 → Retired (ADR-014) |
 | **Продуктовые агенты** | **5** | Встроенные в продукт AI-агенты |
 | **Маркетинговые агенты** | **5** | Маркетинг-трек |
 | **Всего агентов** | **28** | |
 
 ---
 
-## Контракт fourteen функциональных ролей (v2.1)
+## Контракт fourteen функциональных ролей (v2.2)
 
 ### P0-роли (критические, всегда активны)
 
@@ -49,6 +50,29 @@
 |---|------|------|-------|------|-------|-----------------|
 | 13 | **Process-Owner** | 90 | Agent-PM | Sprint metrics, findings | Retro-задачи, обновление правил | `90-retrospective.md` |
 | 14 | **Performance-Engineer** | 50 | Agent-Perf-Engineer | Perf requirements, staging env | Load test reports, optimization recs | `50-testing.md`, `40-workflow.md` |
+
+---
+
+## 🤖 Исполнитель роли (IDE / headless CI)
+
+> Контракт «кто физически исполняет роль и где лежит результат» — `.gigacode/rules/13-runtime.md` (механика) и `14-reglament.md` (активации, навыки, конфликты, ревизия). Смена исполнителя роли не меняет её вход/выход в таблицах выше.
+
+| Роль | Основной исполнитель | Где фиксируется результат |
+|---|---|---|
+| Planner (30) | IDE-агент | `30-planning.md`, `20-scope.md`, `docs/agent-queue/backlog/` |
+| Architect (00) | IDE-агент | `specs/api/`, `specs/data-model/`, `ADR-INDEX.md` |
+| Web-Frontend (40) | headless CI (`web.yaml`) | `src/web/`, артефакты джобы |
+| RN-Frontend (40) | headless CI (`mobile-rn.yaml`) + IDE на дизай-гейтах | `src/mobile-rn/`, `docs/agent-runs/` |
+| Implementer (40) | headless CI (`backend.yaml`) | `src/backend/`, тесты |
+| Tester (50) | headless CI + IDE-выборка | coverage/junit, `60-defects.md` |
+| Data-Engineer (45) | headless CI | миграции, `logs/` |
+| Reviewer (40) | IDE-агент (отдельная идентичность от автора) | PR-review, check-run |
+| Defect-Owner (60) | IDE-агент → Implementer | `60-defects.md` |
+| TechDebt-Owner (70) | IDE-агент | `70-techdebt.md` |
+| SRE-Engineer (45) | IDE-агент + раннер-контур | `.gitverse/workflows/`, `infrastructure/` |
+| Release-Manager (45) | headless CI (`release.yaml`) | релиз, сторовые submission |
+| Performance-Engineer (50) | headless CI (`perf`) | нагрузочные отчёты |
+| Process-Owner (90) | IDE-агент | `90-retrospective.md`, `PROJECT-CHECKPOINT.md`, `docs/why/` |
 
 ---
 
@@ -103,7 +127,7 @@
 
 ## 🚫 Вне роли → 80
 
-> **Правило:** Если проблема не входит ни в одну из тринадцати ролей — эскалировать в `80-escalation.md`. Ни один агент не принимает решение вне своей зоны без эскалации.
+> **Правило:** Если проблема не входит ни в одну из четырнадцати ролей — эскалировать в `80-escalation.md`. Ни один агент не принимает решение вне своей зоны без эскалации.
 
 ---
 
@@ -127,14 +151,16 @@
 > - `AGENT-SRE-015.md` — **Agent-SRE-Engineer (SRE-Engineer)** 🆕
 > - `AGENT-RELEASE-016.md` — **Agent-Release-Manager (Release-Manager)** 🆕
 > - `AGENT-PERF-017.md` — **Agent-Performance-Engineer (Performance-Engineer)** 🆕
+> - `AGENT-RN-018.md` — **Agent-RN-Frontend (RN-Frontend)** 🆕 (ADR-014, активация Sprint 24)
+>
+> Профили 001–012 перенесены из `Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` этапом E1 (2026-12-14); вместе с новыми (013–018) дают **18 профилей** — счётчик проверяется по `docs/archive/reorg-2026-12/scope.md`.
 
 > **Полные профили 5 продуктовых агентов:** `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md`
 > **Полные профили 5 маркетинговых агентов:** `MKTG/AGENT-ROLES.md`
-> - `AGENT-RN-018.md` — **Agent-RN-Frontend (RN-Frontend)** 🆕 (ADR-014, активация Sprint 24)
 
 > **Анализ gaps и mapping:** `docs/agent-profiles/ROLE-ANALYSIS-v2.1.md` (v2.0 — история)
 
 ---
 
 **Владелец:** PM Agent (Planner) + Architect Agent
-**Связанные файлы:** `00-project.md`, `20-scope.md`, `30-planning.md`, `40-workflow.md`, `50-testing.md`, `60-defects.md`, `70-techdebt.md`, `80-escalation.md`, `90-retrospective.md`
+**Связанные файлы:** `00-project.md`, `13-runtime.md`, `14-reglament.md`, `20-scope.md`, `30-planning.md`, `40-workflow.md`, `50-testing.md`, `60-defects.md`, `70-techdebt.md`, `80-escalation.md`, `90-retrospective.md`, `.gigacode/framework.md`
