@@ -285,9 +285,7 @@ W1-S0 (MKTG)
 │
 ├── src/
 │   ├── backend/                       ← DEV: Backend (FastAPI)
-│   ├── mobile/
-│   │   ├── ios/                       ← DEV: iOS (SwiftUI)
-│   │   └── android/                   ← DEV: Android (Compose)
+│   ├── mobile-rn/                     ← DEV: Mobile (React Native + Expo, iOS + Android)
 │   └── ...
 │
 ├── infrastructure/                    ← DEV: K8s, Helm, Docker

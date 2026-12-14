@@ -154,31 +154,23 @@
 | 2.2.4 | Indexing Strategy | B-tree, GIN, GiST indexes | DB | Index Definitions |
 | 2.2.5 | Data Seeding | Demo/reference data | DB | Seed Scripts |
 
-### 2.3. iOS (iOS Agent)
+### 2.3. Mobile — React Native (RN-Frontend, AGENT-RN-018)
 
-| #   | Задача | Описание | Ответственный | Артефакт |
-| --- | ------ | -------- | ------------- | -------- |
-| 2.3.1 | SwiftUI Architecture | MVVM, project scaffold | iOS | `src/ios/` scaffold |
-| 2.3.2 | Auth UI | SMS/biometrics login screens | iOS | Auth Screens |
-| 2.3.3 | Diagnosis UI | Chat interface, streaming AI responses | iOS | Diagnosis Screen |
-| 2.3.4 | Parts UI | Search, filter, compare, save | iOS | Parts Screens |
-| 2.3.5 | Tech Card UI | View, download, share DOCX | iOS | TechCard Screens |
-| 2.3.6 | Network Layer | URLSession, concurrency, error handling | iOS | Networking Module |
-| 2.3.7 | Offline (Core Data) | Local caching, sync strategy | iOS | Core Data Layer |
-| 2.3.8 | Unit Tests | UITests + unit tests coverage | iOS | Test Suite |
+> **ADR-014 (L3-6):** две нативные секции (iOS / Android) объединены в одну RN-кодовую базу `src/mobile-rn` (Expo Managed + EAS). Архив нативного кода — трек-ветка `src/mobile` (тег `mobile-native-final`). Трек планирования: `.gigacode/rules/30-planning.md` §Sprint 24.
 
-### 2.4. Android (Android Agent)
+| #   | Задача | Описание | Ответственный | Артефакт | Gap |
+| --- | ------ | -------- | ------------- | -------- | --- |
+| 2.3.1 | RN scaffold | Expo init, expo-router, auth + nav skeleton | RN-Frontend | `src/mobile-rn/` scaffold | G-26 |
+| 2.3.2 | api-client + SSE | openapi-typescript типы, retry/backoff, SSE по ADR-013 | RN-Frontend + Architect | Networking Module | G-27 |
+| 2.3.3 | Экраны auth / garage / diagnosis | перенос по shared-spec + RN-оверрайдам | RN-Frontend | Mobile Screens | G-28 |
+| 2.3.4 | Остальные экраны (parts, techcards, billing, profile, collections, global) | волны после 2.3.3 | RN-Frontend | Mobile Screens | G-28+ |
+| 2.3.5 | Тесты | Jest + @testing-library/react-native ≥ 80%, E2E Maestro | RN-Frontend + Tester | Test Suite | G-27/G-28 |
+| 2.3.6 | EAS Build/Submit + store-listing | конвейер сборки и публикации | RN-Frontend + Release-Manager | EAS pipelines | G-29 |
+| 2.3.7 | Offline caching | локальный кэш + sync (ждёт backend G-12) | RN-Frontend + Backend | Offline Layer | G-12 |
 
-| #   | Задача | Описание | Ответственный | Артефакт |
-| --- | ------ | -------- | ------------- | -------- |
-| 2.4.1 | Compose Architecture | MVVM/Clean Architecture, project scaffold | Android | `src/android/` scaffold |
-| 2.4.2 | Auth UI | SMS/biometrics login screens | Android | Auth Screens |
-| 2.4.3 | Diagnosis UI | Chat interface, streaming AI responses | Android | Diagnosis Screen |
-| 2.4.4 | Parts UI | Search, filter, compare, save | Android | Parts Screens |
-| 2.4.5 | Tech Card UI | View, download, share DOCX | Android | TechCard Screens |
-| 2.4.6 | Network Layer | Retrofit, Coroutines, Flow | Android | Networking Module |
-| 2.4.7 | Offline (Room DB) | Local caching, sync strategy | Android | Room Layer |
-| 2.4.8 | Unit Tests | Unit + instrumentation tests coverage | Android | Test Suite |
+### 2.4. Android — секция объединена с 2.3 (ADR-014)
+
+Отдельной Android-секции нет: единая RN-кодовая база покрывает iOS и Android; платформенные различия — оверрайды `specs/screens/*/ios/spec.md` / `android/spec.md`.
 
 ### 2.5. DevOps (DevOps Agent)
 
@@ -427,8 +419,7 @@ autokulibin/
 ├── scripts/                         # Credential setup
 ├── src/
 │   ├── backend/                     # FastAPI application
-│   ├── ios/                         # SwiftUI app
-│   └── android/                     # Jetpack Compose app
+│   └── mobile-rn/                   # React Native + Expo (iOS + Android, ADR-014)
 ├── tests/                           # Unit + integration tests
 ├── openapi/                         # OpenAPI specs
 ├── knowledge-base/                  # Product KB for AI
