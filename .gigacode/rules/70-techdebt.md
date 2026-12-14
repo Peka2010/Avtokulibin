@@ -1,6 +1,7 @@
 # 70 — Tech Debt: бэклог, оценка, закрытие
 
 **Дата создания:** 2026-12-11 (Session 2612111)
+**Дата обновления:** 2026-12-14 (Session 88, E3 — TD-17 переформулирован на CI-гейты, добавлены TD-19…TD-21)
 **Источник:** `TECHNICAL-DEBT-BACKLOG.md` (TD-01…TD-13), RULE-8 (20-40% спринта на TD).
 
 ---
@@ -20,10 +21,13 @@
 | TD-14 | Токен-лог GigaChat middleware для M8-M10 (`source=Backend`, kb_cache/context_bytes; триггер PLAN-TRIGGER-02) | src/backend (трек) | 3 | 🔴 Не начат | 22 |
 | TD-15 | ₽/час ролей для «сравнения с наймом» — внести в `logs/pricing.csv` (role,*,hire_rate); отложено решением PO 2026-12-11, цифры бизнес-допущение — вносит только PO | logs/pricing.csv | 1 | 🔴 Ожидает данных PO | 22 |
 | TD-16 | IDE-независимый учёт токенов: `scripts/collect-usage.ps1` + `logs/sources/` + адаптеры CLI(exact)/GIGAIDE(approx)/manual(billing), раздельные M1-exact/M1-approx, SOURCE FROZEN на каждый источник (ADR-016, B-BUG-55) | scripts/, logs/ | 3 | 🔴 Не начат | 23 |
-| TD-17 | Хук RULE-5 Level-1 не установлен: `core.hooksPath` пуст, `.git/hooks/pre-commit` отсутствует → защита protected-файлов (`src/web/index.html`, `src/backend/src/routers/*`, `specs/*`) держится только на git-истории и ручных `backups/` (обнаружено 2026-12-12 при коммитах B-BUG-56). Нужно: скрипт снапшота + регистрация хука + проверка на клоне (DevOps/SRE) | `.git/hooks/`, `scripts/` | 2 | 🔴 Не начат | 23 |
-| TD-18 | Файлы IDE попадают в рабочее дерево: `.gigaide/gigaide.properties` переписывался индексацией при каждой паузе и коммитил timestamp-шум (6dcd2c1). Принято: `.gigaide/` в `.gitignore` + `git rm --cached` (Session 86); не закрыто — аналогичная ревизия прочих не-проектных файлов в индексе | `.gitignore`, индекс | 1 | 🟡 Частично | 23 |
+| TD-17 | RULE-5 Level-1 **перенесён с локального pre-commit хука на CI-гейты** (SDD v2.0.0 / ADR-020: машина — зеркало, поэтому хук на ней не носитель защиты). Нужно: пайплайны `.gitverse/workflows/` с блокирующими проверками protected-файлов (`src/web/index.html`, `src/backend/src/routers/*`, `specs/*`) + снапшот в S3/зеркало; локальный хук — опционально | `.gitverse/workflows/`, `scripts/` | 2 | 🟡 Переформулирован (E3) | 23 (зависит от G-36) |
+| TD-18 | Файлы IDE попадают в рабочее дерево: `.gigaide/gigaide.properties` переписывался индексацией при каждой паузе и коммитил timestamp-шум (6dcd2c1). Принято: `.gigaide/` в `.gitignore` + `git rm --cached` (Session 86); не закрыто — аналогичная ревизия прочих не-проектных файлов в индексе (в т.ч. `backups/**` — G-37) | `.gitignore`, индекс | 1 | 🟡 Частично | 23 |
+| TD-19 | Висячие указатели правил и README: `specs/INDEX.md` в main (появится на E4), «13 specs» vs «36 + 4 шаблона», `docs/archive/GIGACODE.md` (факт `rules-pre-reorg/`), `retrospective-sprint-1.md` путь, `BUG-TRACKER.md` в корне, Приложение D РЕГЛАМЕНТa (GIGACODE.md / Open-Spec v1.0.0 / `changes/CR-TEMPLATE.md` / «37 specs»), `docs/why/model-choice.md` (создан E2) | `README.md`, `.gigacode/rules/*`, `docs/agent-profiles/ROLE-ANALYSIS-v2.1.md` | 2 | 🟡 Частично (00/10/12/60 исправлены E3; README и Приложение D — E4/E7) | 24 |
+| TD-20 | Реестр секретов и доступов `infrastructure/SECRETS-REGISTRY.md` (имя, владелец-роль, способ выпуска, срок ротации — **без значений**); регламент ротации, проверка секретов в CI. Основание: B-BUG-56 (закрыт), B-BUG-57 (открыт), `13-runtime.md` §13.8 | `infrastructure/`, `.gitverse/workflows/` | 2 | 🔴 Не начат | 24 |
+| TD-21 | Скрипт `scripts/mirror-sync.ps1`: `git clone --mirror`, `git bundle create`, загрузка снапшотов в S3 cloud.ru, проверка `bundle verify` и процедура восстановления `-Restore` (ADR-020, гейт 13.6 для зеркала) | `scripts/`, S3 | 2 | 🔴 Не начат | 24 |
 
-> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8/17; TD-17/TD-18 добавлены Session 86, 2026-12-12).
+> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8 из 21; TD-17/TD-18 добавлены Session 86, TD-19…TD-21 — Session 88 этап E3). Открыто: 12 записей = 27 SP.
 
 ## Гейт: раз-в-спринт остаток
 
