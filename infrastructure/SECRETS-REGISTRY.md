@@ -1,0 +1,28 @@
+# Реестр секретов и доступов (без значений)
+
+**Дата:** 2026-12-14 · **Владелец:** SRE-Engineer (45) · **Задача:** TD-20
+**Правила:** `13-runtime.md` §13.8, RULE-5, `00-project.md` §«Правило смены модели» (секреты в репозиторий не вносятся)
+
+> **ВАЖНО: в этом файле не может быть значений секретов** — только имя, владелец, где хранится значение, способ выпуска и срок ротации. Значения живут в защищённом хранилище клиента/раннера. Прецеденты нарушения: B-BUG-56 (токен в чате), B-BUG-57 (легаси-креденциалы в архиве репозитория).
+
+| # | Доступ | Где значение | Владелец-роль | Способ выпуска | Ротация | Связанные задачи |
+|---|---|---|---|---|---|---|
+| 1 | GitVerse personal access token (MCP + Публичный API) | `~/.gigacode/.protected-storage/mcp-secrets-v2.bin`; в CI — секрет раннера | Human PO (выпуск) / SRE (использование) | gitverse.ru → Settings → Access tokens, скоупы: Репозитории + Задачи, Чтение/Запись | 90 дней или по инцiденту; процедура — `docs/why/mcp-gitverse.md` | B-BUG-56 (VERIFIED) |
+| 2 | SSH-ключ репозитория (remote проекта) | `~/.ssh` (вне репозитория) | Human PO | генерация ключа, публичная часть в GitVerse | при смене машины/подозрении | — |
+| 3 | Windows Credential Manager `git:https://gitverse.ru` | учётная запись Windows | Human PO | `cmdkey` / UI | при ротации токена (шаг 2 процедуры) | B-BUG-56 |
+| 4 | GigaChat Client ID/Secret (легаси, сервис остановлен 2026-11-30) | значения остались в git-истории и архиве | Human PO (ротация/подтверждение неактуальности) | — (сервис недоступен) | отзыв/архивная отметка | B-BUG-57 (OPEN) |
+| 5 | LLM-ключ cloud.ru (замена GigaChat) | секрет раннера + конфиг среды | SRE-Engineer (45) | кабинет cloud.ru после утверждения ADR-015 | 90 дней | ADR-015, G-30, гейт 0.8 (L3-9) |
+| 6 | PostgreSQL / Redis / S3 стендов cloud.ru | секреты окружения раннера | SRE-Engineer (45) | кабинет cloud.ru | по стендам: dev/stage/prod | G-30, G-32, G-33 |
+| 7 | EAS Access Token (сборки/публикация мобильных) | секрет раннера + EAS credentials | Release-Manager (45) | expo.dev → tokens | 90 дней | G-29, G-31 |
+| 8 | Android keystore / alias | EAS credentials (managed) | Release-Manager (45) | `eas credentials -p android` | при смене подписи | G-31, `APP-STORE-ANDROID-PREP.md` |
+| 9 | Apple Distribution/Provisioning + App Store Connect API key | EAS credentials | Release-Manager (45) | Apple Developer (закупка — L3-9) | по сроку сертификатов | G-31, `APP-STORE-IOS-PREP.md` |
+| 10 | SMS-шлюз, платёжный провайдер (SberPay) | секреты раннера/бэкенда | Implementer (40) + Security (00) | контракты Phase 2.1 Procurement | по контракту | P10 Procurement |
+| 11 | JWT signing key backend | секрет среды backend | SRE-Engineer (45) | генерация, хранение в secret-store | 180 дней | `specs/api/01-API-Contract.yaml` |
+
+## Правила обращения
+
+1. Значение не вводится в чат, не логируется, не коммитится (включая `.env`, снапшоты `backups/`, `docs/agent-runs/`).
+2. Ввод значений — локально владельцем (UI клиента/секрет раннера), не агентом.
+3. При попадании значения в репозиторий или чат — немедленно `B-BUG-NN` в `60-defects.md` (RULE-5.2) и ротация (прецеденты B-BUG-56, B-BUG-57).
+4. Headless-джоба получает доступ только через секрет раннера, с минимальным scope; список доступов джобы документируется в её отчёте (без значений).
+5. Проверка «нет секретов в новых файлах» — шаг CI (TD-20, критерий выше).

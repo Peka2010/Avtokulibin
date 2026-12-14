@@ -1,0 +1,37 @@
+name: metrics
+# Process-Owner (90): RULE-13 — сбор и расчёт метрик токенов, реестр задач (ADR-016, TD-16, B-BUG-55)
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest   # switch to [self-hosted, cloudru] после G-36
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup PowerShell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y powershell || true
+
+      - name: Collect usage sources (TD-16)
+        run: pwsh -File scripts/collect-usage.ps1 || echo "::warning::collect-usage.ps1 ещё не создан (TD-16) — пропускается"
+
+      - name: Parse tokens
+        run: pwsh -File scripts/parse-gigacode-to-csv.ps1
+
+      - name: Calculate metrics
+        run: pwsh -File scripts/calculate-token-metrics.ps1
+
+      - name: Commit metrics (только logs/, без правок кода)
+        run: |
+          git config user.name "gigacode-agent"
+          git config user.email "agent@autokulibin.local"
+          git add logs/ TOKEN-METRICS.md || true
+          git diff --cached --quiet || git commit -m "chore(metrics): nightly расчёт M1-M10 (TD-16, RULE-13)" [skip ci]
+          git push origin HEAD:main

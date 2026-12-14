@@ -49,11 +49,11 @@
 
 | Путь | Создаётся |
 |---|---|
-| `docs/agent-queue/{backlog,claimed,blocked,done}/` | этап E5, задача G-35 |
+| `docs/agent-queue/{backlog,claimed,blocked,done}/` | ✅ создано на E5-подготовке (2026-12-14): 4 задачи, скрипты `queue-claim/release/close`, `audit-agent-queue.ps1`; запуск джоб — после G-36 |
 | `docs/agent-runs/` | этап E5 (первая джоба) |
 | `docs/escalations/` | первый спор (механика описана в `14-reglament.md` §14.4) |
-| `skills/`, `scripts/queue-claim.ps1`, `scripts/queue-release.ps1` | этап E5, G-35 |
-| `infrastructure/SECRETS-REGISTRY.md` | этап E5, TD-20 |
+| `skills/`, `scripts/queue-claim.ps1`, `scripts/queue-release.ps1`, `scripts/queue-close.ps1`, `scripts/audit-agent-queue.ps1` | ✅ скрипты и реестр — E5-подготовка (2026-12-14); `skills/` — этап E5 |
+| `infrastructure/SECRETS-REGISTRY.md` | ✅ создан на E5-подготовке (без значений); CI-проверка секретов — TD-20 после G-36 |
 | `scripts/collect-usage.ps1`, `logs/sources/` | этап E8, TD-16 |
 | `scripts/mirror-sync.ps1`, S3-префикс снапшотов | этап E6, G-37/TD-21 |
 | `specs/` в `main` (46 файлов) и `specs/changes/{CR-TEMPLATE,README}.md` | ✅ создано на этапе E4 (2026-12-14, ADR-017) |

@@ -1,0 +1,45 @@
+name: release
+# Release-Manager (45): подготовка релиза — release notes, тег, отправка в сторы (EAS submit)
+# Создание/пуш тегов и публикация — остановочные точки RULE-15.2: job требует явного запуска PO (workflow_dispatch).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (например v0.9.0)'
+        required: true
+      platform:
+        description: 'Platform for submit'
+        required: false
+        default: 'both'
+        type: choice
+        options: [ios, android, both]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Guard — только явный запуск
+        run: |
+          if [ -z "${{ inputs.tag }}" ]; then echo "tag обязателен"; exit 1; fi
+
+      - name: Release notes from checkpoint
+        run: |
+          sed -n '1,40p' PROJECT-CHECKPOINT.md > RELEASE-NOTES-DRAFT.md
+          echo "- tag: ${{ inputs.tag }}" >> RELEASE-NOTES-DRAFT.md
+          echo "- источник статуса: PROJECT-CHECKPOINT.md (RULE-11)" >> RELEASE-NOTES-DRAFT.md
+
+      - name: EAS submit (нужны G-31, секреты сторов)
+        run: |
+          echo "submit отложен: требуется EAS organization (G-31) и подтверждение PO (RULE-15.2)"
+          # npx eas-cli@latest submit -p ${{ inputs.platform }} --non-interactive
+
+      - name: Upload notes
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: RELEASE-NOTES-DRAFT.md

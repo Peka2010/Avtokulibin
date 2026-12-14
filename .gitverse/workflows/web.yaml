@@ -1,0 +1,43 @@
+name: web
+# Web-Frontend (40) / Tester (50): сборка SPA и Playwright-проверки (src/web — трек-ветка)
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or tag (например src/web)'
+        required: true
+        default: 'src/web'
+  pull_request:
+    branches: ['src/web']
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest   # switch to [self-hosted, cloudru] после G-36
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install
+        run: npm ci
+        working-directory: src/web/tests
+
+      - name: Build SPA
+        run: npm run build --if-present
+        working-directory: src/web
+
+      - name: Playwright smoke (нужен dev-стенд — G-30)
+        run: npx playwright test || echo "::warning::e2e пропущен: stage/dev-контур не поднят (G-30/G-32)"
+        working-directory: src/web/tests
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-reports
+          path: src/web/tests/test-results

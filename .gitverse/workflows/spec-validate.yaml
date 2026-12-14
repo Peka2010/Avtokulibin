@@ -1,0 +1,48 @@
+name: spec-validate
+# Ярус autokulibin-sdd/spec: гейт целостности спецификаций (open-spec.json ci_integration, RULE-6, ADR-017)
+# Блокирует merge. Исполняется на self-hosted раннере cloud.ru после этапа E5/G-36;
+# до G-36 совместим с облачным ubuntu-latest (python + pwsh ставятся в шаге setup).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'specs/**'
+      - 'open-spec.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'specs/**'
+      - 'open-spec.json'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest   # switch to [self-hosted, cloudru] после G-36
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PowerShell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y powershell || { wget -q https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O pm.deb && sudo dpkg -i pm.deb && sudo apt-get update && sudo apt-get install -y powershell; }
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install openapi-spec-validator
+        run: pip install openapi-spec-validator
+
+      - name: Spec metadata & structure (9x4)
+        run: pwsh -File scripts/validate-spec-metadata.ps1 -SpecsRoot specs
+
+      - name: OpenAPI contract validation
+        run: openapi-spec-validator --strict specs/api/01-API-Contract.yaml
+
+      - name: Native-stack mentions audit (ADR-014)
+        run: pwsh -File scripts/audit-rn-native-mentions.ps1
+
+      - name: Change requests sanity (specs/changes)
+        run: pwsh -File scripts/audit-agent-queue.ps1

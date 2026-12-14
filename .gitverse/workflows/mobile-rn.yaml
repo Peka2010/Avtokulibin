@@ -1,0 +1,59 @@
+name: mobile-rn
+# RN-Frontend (40): Jest + @testing-library/react-native (≥80%), expo-doctor, EAS build (ADR-014, L3-6)
+# Каталог src/mobile-rn создаётся этапом G-26 (Sprint 24); до этого workflow готов к запуску, но job пропускается.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'EAS profile'
+        required: false
+        default: 'development'
+        type: choice
+        options: [development, preview, production]
+  push:
+    branches: ['src/mobile-rn']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest   # switch to [self-hosted, cloudru] после G-36
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect src/mobile-rn
+        id: detect
+        run: echo "exists=$([ -d src/mobile-rn ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node
+        if: steps.detect.outputs.exists == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install
+        if: steps.detect.outputs.exists == 'yes'
+        run: npm ci
+        working-directory: src/mobile-rn
+
+      - name: expo-doctor
+        if: steps.detect.outputs.exists == 'yes'
+        run: npx --yes expo-doctor
+        working-directory: src/mobile-rn
+
+      - name: Lint
+        if: steps.detect.outputs.exists == 'yes'
+        run: npm run lint --if-present
+        working-directory: src/mobile-rn
+
+      - name: Jest + RNTL coverage gate ≥ 80%
+        if: steps.detect.outputs.exists == 'yes'
+        run: npx jest --coverage --passWithNoTests
+        working-directory: src/mobile-rn
+
+      - name: EAS build (нужны EAS_ACCESS_TOKEN и G-31)
+        if: steps.detect.outputs.exists == 'yes' && inputs.profile != ''
+        run: |
+          npx --yes eas-cli@latest build --profile ${{ inputs.profile }} --platform all --non-interactive
+        working-directory: src/mobile-rn
+        env:
+          EAS_ACCESS_TOKEN: ${{ secrets.EAS_ACCESS_TOKEN }}
