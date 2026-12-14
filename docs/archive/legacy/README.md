@@ -4,7 +4,8 @@
 **Манифест переноса:** `MANIFEST.csv` (source, target, bytes, sha256, copied_at, commit) — 80 файлов
 **Проверка:** `pwsh -File scripts/verify-legacy-archive.ps1` → обязан вернуть 0 до удаления live-копий
 
-> Каталог создан как **копия** (live-файлы на месте). Удаление live-копий — отдельный шаг E7 по команде PO: удаление файлов и веток входит в остановочные точки RULE-15.2.
+> **Статус: DaT выполнен 2026-12-14** по команде PO (L3-11, этап E7). Live-копии `Multiagentnaya-komanda/`, корневые `*.bak`, `TOKEN-LOGS.md`, `TOKEN-METRICS-HISTORY.md`, `TOKEN-METRICS-SESSION-81.md`, `Fazy/2-…/WORK-PROCESSES-v1.0.md` и `ROLE-INSTRUCTIONS-v1.0.md` удалены из рабочего дерева; содержимое сохранено здесь, в git-истории (коммиты до удаления, тег `pre-sdd-v2`) и в зеркале/S3 после E6.
+> Целевая структура архива выпрямлена: `docs/archive/legacy/multiagentnaya-komanda/<путь внутри каталога>` (без двойного уровня), `MANIFEST.csv` обновлён, сверка хешей: `pwsh -File scripts/verify-legacy-archive.ps1 -PostDat` → 80/80.
 
 ## Что здесь лежит
 
@@ -30,13 +31,18 @@
 | GigaChat-клиенты и статус API | историческая справка для ADR-015 (миграция LLM на cloud.ru) |
 | LangGraph-оркестрация как процесс | не используется: рантайм = IDE-агент + headless-джобы (ADR-018) |
 
-## Чек-лист удаления live-копий (только после команды PO)
+## Чек-лист удаления live-копий — выполнен 2026-12-14
 
-- [ ] `pwsh -File scripts/verify-legacy-archive.ps1` → 0 расхождений
-- [ ] `git ls-files -- Multiagentnaya-komanda | Measure-Object -Line` = 64 = строк манифеста для этого префикса
-- [ ] профили в `docs/agent-profiles/` = 18 (сверка `docs/archive/reorg-2026-12/scope.md` §5)
-- [ ] спеки в `main` = 46 путей, `pwsh -File scripts/validate-spec-metadata.ps1 -SpecsRoot specs` → OK
-- [ ] счётчики правил обновлены после удаления (`20-scope.md` «Итого», `70-techdebt.md` TD-19)
-- [ ] `pwsh -File scripts/audit-rn-native-mentions.ps1` → violations 0 (легаси-тексты остаются в архиве, он исключён из аудита)
-- [ ] коммит `chore(legacy): E7 DaT — перенесено и проверено` + запись в `docs/archive/checkpoint-history.md`
-- [ ] откат в случае необходимости: `git revert` коммита удаления (файлы также сохранены в `docs/archive/legacy/`, в истории и в зеркале/S3)
+- [x] `pwsh -File scripts/verify-legacy-archive.ps1` → 80/80 совпадений перед удалением
+- [x] `git ls-files -- Multiagentnaya-komanda` → пусто; 64 файла в архиве
+- [x] профили в `docs/agent-profiles/` = 18 (сверка `docs/archive/reorg-2026-12/scope.md` §5)
+- [x] спеки в `main` = 46 путей, `validate-spec-metadata.ps1 -SpecsRoot specs` → OK (36, 9×4)
+- [x] указатели правил, README, why и профилей переведены на `docs/archive/legacy/…`
+- [x] `pwsh -File scripts/audit-rn-native-mentions.ps1` → violations 0
+- [x] `pwsh -File scripts/verify-legacy-archive.ps1 -PostDat` → 80/80 (архив не повреждён)
+- [ ] записи в `20-scope.md`/`70-techdebt.md` и `docs/archive/checkpoint-history.md` — на финализации сессии
+- [x] откат при необходимости: `git revert` коммита DaT (или извлечение из `docs/archive/legacy/` — хеши подтверждены манифестом)
+
+### Инцидент при удалении (зафиксирован гейтом)
+
+Первая команда `git rm -- *.bak` совпала не только с корневыми файлами, но и с только что созданными копиями `docs/archive/legacy/bak/*.bak` (pathspec `*.bak` в git матчит на любой глубине). Расхождение поймал `-PostDat` (12 файлов «нет архивной копии»), копии восстановлены из коммита `0b35902`, повторная сверка — 80/80. Вывод зафиксирован в `13-runtime.md` §13.8 как правило: удаление по pathspec допускается только с явным префиксом пути (например `git rm -- :/foo.md` или `:!docs/**`).

@@ -1,6 +1,6 @@
 # Сводная матрица зависимостей и приоритеты команды (перенос из PROFILI-AGENTOV-KOMANDY.md)
 
-**Источник:** ``Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md`` v1.0.0, строки 750–813. **Перенесён:** 2026-12-14 (Session 88, E1).
+**Источник:** ``docs/archive/legacy/multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md`` v1.0.0, строки 750–813. **Перенесён:** 2026-12-14 (Session 88, E1).
 **Назначение:** трассировка «кто от кого ждёт данные» ( ROLE↔ROLE) и приоритетная волна включения агентов. Действующий контракт ролей — ``.gigacode/rules/10-roles.md`` v2.1 (14 ролей); здесь исторический состав 12 агентов разработки.
 
 ---

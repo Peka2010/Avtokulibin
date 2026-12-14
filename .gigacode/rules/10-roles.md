@@ -4,7 +4,7 @@
 **Дата обновления:** 2026-12-11 (Session 82 — v2.0, расширение с 8 до 13 ролей)
 **Дата обновления:** 2026-12-12 (Session 84 — v2.1, роль RN-Frontend / AGENT-RN-018, ADR-014; AGENT-IOs-006 / AGENT-ANDROID-007 → Retired)
 **Дата обновления:** 2026-12-14 (Session 88 — v2.2, этап E3: закреплён исполнитель каждой роли (IDE / headless CI), профили 001–012 перенесены в `docs/agent-profiles/`)
-**Источник:** исторически — `Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` и `MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` (перенос E1), `MKTG/AGENT-ROLES.md`. Действующий носитель профилей — `docs/agent-profiles/` (RULE-14); механика исполнения — `13-runtime.md`, взаимодействие — `14-reglament.md`.
+**Источник:** исторически — `docs/archive/legacy/multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` и `MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` (перенос E1), `MKTG/AGENT-ROLES.md`. Действующий носитель профилей — `docs/agent-profiles/` (RULE-14); механика исполнения — `13-runtime.md`, взаимодействие — `14-reglament.md`.
 
 ---
 
@@ -153,7 +153,7 @@
 > - `AGENT-PERF-017.md` — **Agent-Performance-Engineer (Performance-Engineer)** 🆕
 > - `AGENT-RN-018.md` — **Agent-RN-Frontend (RN-Frontend)** 🆕 (ADR-014, активация Sprint 24)
 >
-> Профили 001–012 перенесены из `Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` этапом E1 (2026-12-14); вместе с новыми (013–018) дают **18 профилей** — счётчик проверяется по `docs/archive/reorg-2026-12/scope.md`.
+> Профили 001–012 перенесены из `docs/archive/legacy/multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` этапом E1 (2026-12-14); вместе с новыми (013–018) дают **18 профилей** — счётчик проверяется по `docs/archive/reorg-2026-12/scope.md`.
 
 > **Полные профили 5 продуктовых агентов:** `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md`
 > **Полные профили 5 маркетинговых агентов:** `MKTG/AGENT-ROLES.md`

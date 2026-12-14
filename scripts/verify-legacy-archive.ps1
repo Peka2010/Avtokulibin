@@ -12,7 +12,10 @@
 .EXAMPLE
   pwsh -File scripts/verify-legacy-archive.ps1
 #>
-param([string]$Manifest = 'docs/archive/legacy/MANIFEST.csv')
+param(
+  [string]$Manifest = 'docs/archive/legacy/MANIFEST.csv',
+  [switch]$PostDat
+)
 
 $ErrorActionPreference = 'Stop'
 $repo = (git rev-parse --show-toplevel).Trim()
@@ -26,11 +29,18 @@ $ok = 0
 foreach ($r in $rows) {
   $src = Join-Path $repo ($r.source -replace '/', [IO.Path]::DirectorySeparatorChar)
   $dst = Join-Path $repo ($r.target -replace '/', [IO.Path]::DirectorySeparatorChar)
-  if (-not (Test-Path $src)) { $problems.Add("нет источника: $($r.source)"); continue }
   if (-not (Test-Path $dst)) { $problems.Add("нет архивной копии: $($r.target)"); continue }
 
-  $srcHash = (Get-FileHash -Algorithm SHA256 -Path $src).Hash.ToLower()
   $dstHash = (Get-FileHash -Algorithm SHA256 -Path $dst).Hash.ToLower()
+  if ($PostDat) {
+    # live-копии уже удалены (E7): проверяем только неизменность архива
+    if ($dstHash -ne $r.sha256) { $problems.Add("архивная копия изменена после копирования: $($r.target)") }
+    if ($dstHash -eq $r.sha256) { $ok++ }
+    continue
+  }
+
+  if (-not (Test-Path $src)) { $problems.Add("нет источника: $($r.source)"); continue }
+  $srcHash = (Get-FileHash -Algorithm SHA256 -Path $src).Hash.ToLower()
   if ($srcHash -ne $r.sha256) { $problems.Add("источник изменился после копирования: $($r.source)") }
   if ($dstHash -ne $r.sha256) { $problems.Add("архивная копия не совпадает: $($r.target)") }
   if ($srcHash -ne $dstHash) { $problems.Add("расхождение источника и копии: $($r.source)") }
@@ -39,9 +49,13 @@ foreach ($r in $rows) {
 
 Write-Output ("проверено строк: {0}; совпадений (источник = копия = манифест): {1}" -f $rows.Count, $ok)
 if ($problems.Count -gt 0) {
-  Write-Output '--- РАСХОЖДЕНИЯ (E7 запрещён) ---'
+  Write-Output '--- РАСХОЖДЕНИЯ ---'
   $problems | ForEach-Object { Write-Output "  $_" }
   exit 1
+}
+if ($PostDat) {
+  Write-Output 'OK: архив не повреждён (live-копии удалены, сверка по хешам манифеста)'
+  exit 0
 }
 Write-Output 'OK: перенос полон — live-копии можно удалять по команде PO (RULE-15.2, L3-11)'
 exit 0

@@ -290,7 +290,7 @@
 | Master Plan | `PROJECT-MASTER-PLAN-v1.0.md` | Planner (30) |
 | Roadmap | `ROADMAP-18-MONTH.md` | Planner (30) |
 | Архитектура | `Fazy/1-Design/01-API-Contract.yaml` | Architect (00) |
-| Прототип агентской команды (reference-only) | `Multiagentnaya-komanda/` → архив на этапе E7 (ADR-021) | Implementer (40) |
+| Прототип агентской команды (reference-only) | `docs/archive/legacy/multiagentnaya-komanda/` (live-каталог удалён на E7, ADR-021) | Implementer (40) |
 
 ---
 
@@ -346,7 +346,7 @@
 |---------------|-------------|
 | `База-знаний-продукта/` | `Baza-znaniĭ-produkta/` |
 | `Фазы/1-Design/` | `Fazy/1-Design/` |
-| `Мультиагентная-команда/` | `Multiagentnaya-komanda/` |
+| `Мультиагентная-команда/` | `Multiagentnaya-komanda/` (с 2026-12-14 — `docs/archive/legacy/multiagentnaya-komanda/`) |
 
 **Исключения:** `.gitignore`, `.gigacode/`, `README.md`, URL внешних API, текстовое содержимое внутри файлов; историческое имя `Baza-znaniĭ-produkta/` (символ `ĭ`) не переименовывается: более 100 перекрёстных ссылок в `CROSS-REFERENCE.md`, переименование дороже своей пользы (фиксация — `docs/why/sdd-v2-boundaries.md`).
 
@@ -560,7 +560,7 @@
 
 > Нативные стеки (Swift/SwiftUI, Kotlin/Compose) — **архив**: трек-ветка `src/mobile` (tag `mobile-native-final`), reference-only, не модифицируется.
 
-> **Редакция SDD v2.0.0 (ADR-017, ADR-020, ADR-021; 2026-12-14):** спецификации `specs/` — в `main`; исполнение — headless-джобы на self-hosted раннерах cloud.ru; локальная машина — зеркало (`git clone --mirror` + `git bundle` + S3), не постоянное рабочее место разработки; легаси-каталог `Multiagentnaya-komanda/` — reference-only. Ярус и носители — `.gigacode/framework.md`.
+> **Редакция SDD v2.0.0 (ADR-017, ADR-020, ADR-021; 2026-12-14):** спецификации `specs/` — в `main`; исполнение — headless-джобы на self-hosted раннерах cloud.ru; локальная машина — зеркало (`git clone --mirror` + `git bundle` + S3), не постоянное рабочее место разработки; легаси-каталог команды удалён из live и сохранён как `docs/archive/legacy/multiagentnaya-komanda/` (гейт `scripts/verify-legacy-archive.ps1 -PostDat`). Ярус и носители — `.gigacode/framework.md`.
 
 ### Конгруэнтные изменения (DEVELOPMENT-PROTOCOL.md §1.4.1, редакция ADR-014)
 > **Правило:** Единая RN-кодовая база — конгруэнтность между мобильными платформами обеспечивается одной реализацией автоматически. Изменение API-контракта бэкенда → обновление клиентов (RN + Web SPA) в той же волне. Платформенные различия реализуются через оверрайды `ios/`/`android/` в спеках и платформенные ветки в коде (Platform.select) с фиксацией в PR.

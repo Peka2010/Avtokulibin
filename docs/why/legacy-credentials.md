@@ -7,7 +7,7 @@
 
 ## Причина изменения
 
-При подготовке этапа E0 в `docs/archive/rules-pre-reorg/GIGACODE.md` обнаружены строки вида Client ID/Secret GigaChat; в индексе git также лежат снапшоты конфигурации клиента (`backups/pre-commit-2026-11-27*/.gigacode/settings.json`, `settings.json.orig`) и `Multiagentnaya-komanda/.env.example`. Значения не извлекались и не воспроизводились в чате.
+При подготовке этапа E0 в `docs/archive/rules-pre-reorg/GIGACODE.md` обнаружены строки вида Client ID/Secret GigaChat; в индексе git также лежат снапшоты конфигурации клиента (`backups/pre-commit-2026-11-27*/.gigacode/settings.json`, `settings.json.orig`) и `docs/archive/legacy/multiagentnaya-komanda/.env.example`. Значения не извлекались и не воспроизводились в чате.
 
 Требовалось выбрать способ реагирования. Варианты, которые были отвергнуты:
 

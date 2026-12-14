@@ -25,7 +25,7 @@
 | Контракт ролей | `10-roles.md` + профили `docs/agent-profiles/AGENT-*.md` | профиль — реализация роли, не источник нормы |
 | Доказательства гейтов | `Fazy/2-Implementation/2.5-Design-Approval/`, `docs/agent-runs/`, `docs/escalations/` | live-ref: подтверждают факт, норму не задают |
 | История | `docs/archive/**` (в т.ч. `rules-pre-reorg/`, `legacy/`, `checkpoint-history.md`) | read-only / append-only (для истории чекпоинта) |
-| Легаси мультиагентной команды 2026-09…10 | `Multiagentnaya-komanda/`, `Fazy/2-…/WORK-PROCESSES-v1.0.md`, `ROLE-INSTRUCTIONS-v1.0.md` | **не норма**: источник происхождения и reference; перенесено в `docs/agent-profiles/` (E1); полная копия в `docs/archive/legacy/` с `MANIFEST.csv` (E7-подготовка, 2026-12-14), live-копии удаляются на E7 по команде PO (ADR-021, L3-11) |
+| Легаси мультиагентной команды 2026-09…11 | `docs/archive/legacy/multiagentnaya-komanda/`, `docs/archive/rules-pre-reorg/REGLAMENT-RABOTY-KOMANDY.md`, `docs/archive/legacy/bak/`, `docs/archive/legacy/TOKEN-*.md` | **не норма**: reference-only. Профили и процессы — `docs/agent-profiles/` (E1); полная копия + `MANIFEST.csv` (sha256); DaT live-копий исполнен 2026-12-14 по команде PO (ADR-021, L3-11), гейт `scripts/verify-legacy-archive.ps1 -PostDat` → 80/80 |
 | Архитектурные решения | `ADR-INDEX.md` | единственный индекс ADR; отдельные файлы `ADR-NNN-*.md` в репозитории не ведутся (конвенция зафиксирована здесь) |
 
 ## Версионирование

@@ -4,7 +4,7 @@
 **Дата:** 2026-12-14 (Session 88)
 **Статус:** ✅ ACTIVE (этап E2 плана `.gigacode/plans/1797234206603-glowing-moon.plan.md`, решение Human PO)
 **Ярус:** `autokulibin-sdd/runtime` (см. `.gigacode/framework.md`)
-**Перенесено из:** `Multiagentnaya-komanda/REGLAMENT-RABOTY-KOMANDY.md` v2.0.0 §4 (регламенты процессов), §6 (протокол конфликтов), §8 (критерии фаз), а также `Fazy/2-…/ROLE-INSTRUCTIONS-v1.0.md` и `WORK-PROCESSES-v1.0.md` (в копиях `docs/agent-profiles/`) — в части, не противоречащей модели «человек = только PO»
+**Перенесено из:** `docs/archive/legacy/multiagentnaya-komanda/REGLAMENT-RABOTY-KOMANDY.md` v2.0.0 §4 (регламенты процессов), §6 (протокол конфликтов), §8 (критерии фаз), а также `Fazy/2-…/ROLE-INSTRUCTIONS-v1.0.md` и `WORK-PROCESSES-v1.0.md` (в копиях `docs/agent-profiles/`) — в части, не противоречащей модели «человек = только PO»
 **Рationale:** `docs/why/agent-reglament.md` (гейт 90.2)
 
 ---

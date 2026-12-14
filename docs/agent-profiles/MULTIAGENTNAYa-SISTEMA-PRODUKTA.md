@@ -1,5 +1,5 @@
 > **Перенос (E1, Session 88, 2026-12-14).**
-> **Источник:** `Multiagentnaya-komanda/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` — ниже следует verbatim-копия без правок содержания.
+> **Источник:** `docs/archive/legacy/multiagentnaya-komanda/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` — ниже следует verbatim-копия без правок содержания.
 > **Роль в новой структуре:** Носитель профилей 5 продуктовых агентов по RULE-7/RULE-14 (`00-project.md` §Где живёт информация, `10-roles.md` §Продуктовые агенты). Снимает висячую ссылку правил на `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md`.
 > **Статус:** live-копия источника остаётся на месте до этапа E7 (DaT) плана `.gigacode/plans/1797234206603-glowing-moon.plan.md`.
 

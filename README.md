@@ -30,7 +30,7 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 | **Runtime** | [.gigacode/rules/13-runtime.md](.gigacode/rules/13-runtime.md) — реестр задач, статусы, Grade, SLA, границы автономии агентов |
 | **Reglament** | [.gigacode/rules/14-reglament.md](.gigacode/rules/14-reglament.md) — активации ролей, навыки, протокол конфликта, контуры ревизии |
 | **Environment** | [ENVIRONMENT-GUIDE.md](ENVIRONMENT-GUIDE.md) — Setup guide |
-| **Team** | роли — [.gigacode/rules/10-roles.md](.gigacode/rules/10-roles.md), профили — [docs/agent-profiles/](docs/agent-profiles/); легаси `Multiagentnaya-komanda/` — reference-only (ADR-021) |
+| **Team** | роли — [.gigacode/rules/10-roles.md](.gigacode/rules/10-roles.md), профили — [docs/agent-profiles/](docs/agent-profiles/); легаси `docs/archive/legacy/multiagentnaya-komanda/` — reference-only (ADR-021) |
 | **Glossary** | [GLOSSARY.md](GLOSSARY.md) — 150+ terms, 60+ acronyms |
 
 ## Phase Status
@@ -75,7 +75,7 @@ autokulibin/
 │   ├── 0-Analiz/              # Phase 0: Analysis
 │   ├── 1-Design/              # Phase 1: Design (live-ref, детальность QG)
 │   └── 2-Implementation/      # Phase 2: Implementation
-├── Multiagentnaya-komanda/     # легаси-прототип команды (reference-only, ADR-021)
+├── docs/archive/legacy/multiagentnaya-komanda/     # легаси-прототип команды (reference-only, ADR-021)
 ├── specs/                      # Open-Spec: api, data-model, screens 9×4 (носитель — main)
 ├── src/                        # Source code (трек-ветки)
 │   ├── backend/               # FastAPI backend

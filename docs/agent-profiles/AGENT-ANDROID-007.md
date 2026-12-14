@@ -1,6 +1,6 @@
 # AGENT-ANDROID-007 — профиль агента разработки
 
-**Источник:** `Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` v1.0.0 (2026-09-25, согласовано 2026-09-28), строки 453–505.
+**Источник:** `docs/archive/legacy/multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` v1.0.0 (2026-09-25, согласовано 2026-09-28), строки 453–505.
 **Перенесён:** 2026-12-14 (Session 88, этап E1 плана `.gigacode/plans/1797234206603-glowing-moon.plan.md`).
 **Соответствие ролям:** `.gigacode/rules/10-roles.md`; **Retired** (ADR-014, 2026-12-12): мобильный трек переведён на React Native. Профиль сохранён как история; реализация — AGENT-RN-018.
 **Статус носителя:** целевой носитель профиля по RULE-14; live-копия источника остаётся на месте до этапа E7 (DaT).

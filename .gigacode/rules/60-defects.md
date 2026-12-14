@@ -158,7 +158,7 @@
 |------|----------|
 | ID | B-BUG-57 |
 | Severity | 🟡 P2 Medium (сервис GigaChat остановлен 2026-11-30, т.е. актуальность ключей под вопросом; риск реализуется при зеркалировании репозитория и выгрузке архива во внешнее хранилище) |
-| Компонент | Артефакты: `docs/archive/rules-pre-reorg/GIGACODE.md`, `backups/pre-commit-2026-11-27T12-52/.gigacode/settings.json.orig`, `backups/pre-commit-2026-11-27T13-14/.gigacode/settings.json`, `Multiagentnaya-komanda/.env.example`, `Multiagentnaya-komanda/scripts/setup_*.py` |
+| Компонент | Артефакты: `docs/archive/rules-pre-reorg/GIGACODE.md`, `backups/pre-commit-2026-11-27T12-52/.gigacode/settings.json.orig`, `backups/pre-commit-2026-11-27T13-14/.gigacode/settings.json`, `docs/archive/legacy/multiagentnaya-komanda/.env.example`, `docs/archive/legacy/multiagentnaya-komanda/scripts/setup_*.py` |
 | Зависимые задачи | RULE-5 (защита/бэкапы), RULE-7, L3-9 (переход на внешний контур), **E6** плана SDD v2 (untrack `backups/` → S3), TD-20 (реестр секретов и ротация) |
 | Статус | **OPEN** (зарегистрирован на этапе E0, Session 88) |
 | Owner | Process-Owner (90); ротация значений — только Human PO |

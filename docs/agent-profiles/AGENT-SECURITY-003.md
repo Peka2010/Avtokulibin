@@ -1,6 +1,6 @@
 # AGENT-SECURITY-003 — профиль агента разработки
 
-**Источник:** `Multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` v1.0.0 (2026-09-25, согласовано 2026-09-28), строки 188–259.
+**Источник:** `docs/archive/legacy/multiagentnaya-komanda/PROFILI-AGENTOV-KOMANDY.md` v1.0.0 (2026-09-25, согласовано 2026-09-28), строки 188–259.
 **Перенесён:** 2026-12-14 (Session 88, этап E1 плана `.gigacode/plans/1797234206603-glowing-moon.plan.md`).
 **Соответствие ролям:** `.gigacode/rules/10-roles.md`; Активная роль: Security (гейт STRIDE/152-ФЗ).
 **Статус носителя:** целевой носитель профиля по RULE-14; live-копия источника остаётся на месте до этапа E7 (DaT).

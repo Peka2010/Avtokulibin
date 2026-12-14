@@ -41,8 +41,8 @@
 | 7 | `REGLAMENT…` §4, §7, Приложения A/B/C | контракты/статусы/Grade/SLA в `13-runtime.md` | E2 | ✅ `19d4331` (`13-runtime.md` §13.2–13.5) |
 | 8 | `REGLAMENT…` §8 критерии фаз | `30-planning.md` §Ворота спринта | E3 | ✅ `1aae100` (`30-planning.md` §Ворота спринта) |
 | 9 | Ветка `specs` (46 путей) | `specs/` в `main` | E4 | ✅ E4 исполнено 2026-12-14 (команда PO): 46 путей в main, `git diff --name-only specs -- specs` пусто, `specs/changes/`, `open-spec.json` v1.2.0 |
-| 10 | `Multiagentnaya-komanda/REESTR-OShIBOK.md`, `REESTR-KODOV-OShIBOK.md` | `docs/archive/legacy/multiagentnaya-komanda/…` (в составе полного каталога) | E7 | 🟡 копия + MANIFEST, `verify-legacy-archive.ps1` → 80/80 (2026-12-14) |
-| 11 | python-код (`main.py`, `agents/`, `orchestrator/`, `clients/`, `config/`, `tests/`, `scripts/`, helm, Dockerfile, requirements) | `docs/archive/legacy/multiagentnaya-komanda/` (64 файла) | E7 | 🟡 подготовлено: копирование + хеши в `MANIFEST.csv`; удаление live — по команде PO (L3-11) |
+| 10 | `Multiagentnaya-komanda/REESTR-OShIBOK.md`, `REESTR-KODOV-OShIBOK.md` | `docs/archive/legacy/multiagentnaya-komanda/…` | E7 | ✅ DaT 2026-12-14 (архив проверен 80/80) |
+| 11 | python-код (`main.py`, `agents/`, `orchestrator/`, `clients/`, `config/`, `tests/`, `scripts/`, helm, Dockerfile, requirements) | `docs/archive/legacy/multiagentnaya-komanda/` (64 файла) | E7 | ✅ DaT 2026-12-14: live-каталог удалён, хеши подтверждены (`-PostDat` 80/80) |
 | 12 | `backups/` (19 каталогов) | вне git: S3 cloud.ru + `C:\mirror\` | E6 | 🟡 подготовлено: `scripts/mirror-sync.ps1` проверен (bundle→verify→restore); сам untrack — команда PO (L3-12) |
 
 ## 3. Что перенос НЕ затрагивает

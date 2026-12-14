@@ -68,7 +68,7 @@
 
 | Компонент | Стэк | Статус |
 |-----------|------|--------|
-| **Backend** | Python 3.12, FastAPI, LangGraph, GigaChat | ✅ Код есть (Multiagentnaya-komanda/) |
+| **Backend** | Python 3.12, FastAPI, LangGraph, GigaChat | ✅ Код есть (docs/archive/legacy/multiagentnaya-komanda/) |
 | **Database** | PostgreSQL 16, pgvector, pgcrypto | ✅ Schema есть |
 | **Cache** | Redis 7 | ✅ Spec есть |
 | **Object Storage** | MinIO | ✅ Spec есть |

@@ -20,7 +20,7 @@ attempt: 1
 ## Acceptance criteria
 
 - [ ] `scripts/audit-rules-pointers.ps1`: извлекает пути из `.gigacode/rules/*.md`, `.gigacode/framework.md`, `README.md`, `ADR-INDEX.md` и проверяет существование (учитывая трек-ветки) — violations = 0
-- [ ] Приложение D `Multiagentnaya-komanda/REGLAMENT-RABOTY-KOMANDY.md` больше не ссылается на несуществующие пути либо уходит в архив этапом E7 (ADR-021)
+- [ ] Приложение D `docs/archive/legacy/multiagentnaya-komanda/REGLAMENT-RABOTY-KOMANDY.md` больше не ссылается на несуществующие пути либо уходит в архив этапом E7 (ADR-021)
 - [ ] Числа спеков согласованы во всех носителях: 36 (+4 шаблона) — README, specs/INDEX.md, framework.md
 - [ ] `TOKEN-LOGS.md`, `TOKEN-METRICS-HISTORY.md`, `TOKEN-METRICS-SESSION-81.md` перемещены в `docs/archive/legacy/` (RULE-7: метрики = TOKEN-METRICS.md + logs/*.csv)
 - [ ] `*.bak` (12 файлов) перемещены в `docs/archive/legacy/bak/`
