@@ -1,6 +1,7 @@
 # 00 — Project: правила проекта, модель, границы
 
 **Дата создания:** 2026-12-11 (Session 2612111)
+**Дата обновления:** 2026-12-14 (Session 88, этап E3 плана SDD v2.0.0: runtime-ярус, режим зеркала, спеки в `main`; rationale — `docs/why/sdd-v2-boundaries.md`)
 **Источник:** `GIGACODE.md` (RULE-1…RULE-11), `PROJECT-CHECKPOINT.md` (RULE-3).
 
 ---
@@ -14,8 +15,10 @@
 | Файл | Содержание |
 |------|-----------|
 | `00-project.md` | Правила проекта, RULE-13 Metric Counters, RULE-15 автономия + точки остановки |
-| `10-roles.md` | Контракт 13 ролей и зон ответственности (v2.0) |
+| `10-roles.md` | Контракт 14 ролей и зон ответственности (v2.2) |
 | `12-binding.md` | Rule-to-Artifact Binding матрица |
+| `13-runtime.md` | Механика исполнения: реестр задач, статусы, Quality Grade, SLA, границы автономии headless, раннеры |
+| `14-reglament.md` | Регламент взаимодействия: активации ролей, навыки, протокол конфликта, контуры ревизии |
 | `20-scope.md` | Gaps, user stories, приоритеты, критерии "готово" |
 | `30-planning.md` | Порядок планирования (6 шагов) |
 | `40-workflow.md` | Цикл задачи (6 шагов) |
@@ -167,16 +170,16 @@
 
 ## RULE-5: Mandatory Backup Before Changes
 
-**Привязка к ролям:** Implementer (40) — делает backup перед изменениями кода. Reviewer (40) — проверяет backup перед мержем. DevOps (10) — настраивает pre-commit hook.
+**Привязка к ролям:** Implementer (40) — делает backup перед изменениями кода. Reviewer (40) — проверяет backup перед мержем. SRE-Engineer (45) — настраивает CI-гейты и резервное копирование (ранее — локальный pre-commit hook).
 
 **Правило:** Внесение любых изменений в рабочие файлы (код, конфигурацию, артефакты) ДОЛЖНО предваряться резервным копированием.
 
-**Protected Files:** `src/web/index.html`, `src/backend/src/routers/*.py`, `src/backend/src/services/*.py`, `src/backend/alembic/versions/*.py`, `specs/api/*.yaml`, `specs/data-model/*.md`, `specs/screens/*/spec.md`.
+**Protected Files:** `src/web/index.html`, `src/backend/src/routers/*.py`, `src/backend/src/services/*.py`, `src/backend/alembic/versions/*.py`, `specs/api/*.yaml`, `specs/data-model/*.md`, `specs/screens/*/spec.md`. Пути разрешаются относительно носителя: `src/web`, `src/backend` — трек-ветки; `specs/` — с этапа E4 находится в `main` (ADR-017).
 
-**Backup Methods:**
-- Level 1: Pre-commit hook (автоматический)
-- Level 2: Manual snapshot перед значительными изменениями
-- Level 3: Git tag для release-level состояний
+**Backup Methods (редакция SDD v2.0.0, ADR-020):**
+- Level 1: CI-гейты в пайплайнах (`.gitverse/workflows/`) — `spec-validate` и сборочные джобы блокируют merge protected-файлов без проверки; локальный pre-commit hook не является основным механизмом (машина работает в режиме зеркала; состояние задачи — TD-17)
+- Level 2: Manual snapshot перед значительными изменениями — выгружается в S3 cloud.ru и локальное зеркало, в git не коммитится (`backups/` вне индекса)
+- Level 3: Git tag для release-level состояний (`session-{N}-final`, `pre-sdd-v2`, `mobile-native-final`, `specs-pre-rn`)
 
 **Exceptions:** Изменения только в новых файлах, `.md` файлах, тестовых данных, метаданных.
 
@@ -207,6 +210,8 @@
 4. `android/spec.md` — Android-спецификация
 
 > **Редакция ADR-014 (2026-12-12):** структура инвариантна (4 файла), смысл платформенных файлов меняется: экран в `spec.md` описывается в единой RN-реализации; `ios/spec.md` / `android/spec.md` — **платформенные оверрайды RN-клиента** (safe area, жесты, keyboard, push APNs/FCM, биометрия, deep link, мин. версии ОС, EAS-настройки), а не отдельные нативные реализации. Rationale: `docs/why/spec-platform-files-rn.md`.
+
+> **Редакция ADR-017 (2026-12-14):** носителем `specs/` становится `main` (этап E4 плана SDD v2.0.0); трек-ветка `specs` сохраняется как снапшот с тегами и перестаёт быть источником нормы. Правка спецификаций идёт общим PR-контуром с обязательным гейтом `spec-validate`; для спеков действие RULE-1 «чужая трек-ветка» не применяется.
 
 **Запрещено:** Создавать новые спецификации вне `specs/`. Существующие в `Fazy/1-Design/` — deprecated.
 
@@ -263,21 +268,29 @@
 | Чекпоинт | `PROJECT-CHECKPOINT.md` | Process-Owner (90) |
 | Метрики | `TOKEN-METRICS.md` | Process-Owner (90) |
 | Метрики CSV | `logs/token-consumption.csv` | scripts/ |
-| Бэкапы | `backups/{timestamp}-checkpoint/` | scripts/ |
-| Спецификации | `specs/` (future) | Architect (00) |
+| Снапшоты и бэкапы | S3 cloud.ru + локальное зеркало (`backups/` вне индекса — ADR-020) | SRE-Engineer (45) |
+| Спецификации | `specs/` (носитель — `main` после этапа E4, ADR-017) | Architect (00) |
 | Backend код | `src/backend/` (future) | Implementer (40) |
 | Web код | `src/web/` (future) | Web-Frontend (40) |
-| Mobile код | `src/mobile/` (future) | Implementer (40) |
+| Mobile код (RN) | `src/mobile-rn/` (создаётся Sprint 24) | RN-Frontend (40) |
 | Профили агентов | `docs/agent-profiles/` | Architect (00) |
+| Манифест фреймворка | `.gigacode/framework.md` | Process-Owner (90) |
+| Механика исполнения (runtime) | `.gigacode/rules/13-runtime.md` | SRE-Engineer (45) |
+| Регламент взаимодействия | `.gigacode/rules/14-reglament.md` | Process-Owner (90) |
+| Реестр задач агентов | `docs/agent-queue/` | Planner (30) |
+| Отчёты джоб | `docs/agent-runs/` | SRE-Engineer (45) |
+| Материалы споров ролей | `docs/escalations/ESC-{N}.md` | Process-Owner (90) |
+| Реестр секретов (без значений) | `infrastructure/SECRETS-REGISTRY.md` (TD-20) | SRE-Engineer (45) |
+| Смена модели | `docs/why/model-choice.md` | Human PO + Process-Owner |
 | Архив правил | `docs/archive/rules-pre-reorg/` | Process-Owner (90) |
-| GIGACODE.md (архив) | `docs/archive/GIGACODE.md` | Process-Owner (90) |
+| GIGACODE.md (архив) | `docs/archive/rules-pre-reorg/GIGACODE.md` | Process-Owner (90) |
 | Продуктовые агенты | `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` | Architect (00) |
 | Sprints | `Sprints.md` | Planner (30) |
-| Баг-трекер | `BUG-TRACKER.md` | Tester (50) |
+| Баг-трекер (исторический) | `docs/archive/rules-pre-reorg/BUG-TRACKER.md` (активные дефекты — `60-defects.md`) | Tester (50) |
 | Master Plan | `PROJECT-MASTER-PLAN-v1.0.md` | Planner (30) |
 | Roadmap | `ROADMAP-18-MONTH.md` | Planner (30) |
 | Архитектура | `Fazy/1-Design/01-API-Contract.yaml` | Architect (00) |
-| Backend код (факт) | `Multiagentnaya-komanda/` | Implementer (40) |
+| Прототип агентской команды (reference-only) | `Multiagentnaya-komanda/` → архив на этапе E7 (ADR-021) | Implementer (40) |
 
 ---
 
@@ -308,14 +321,15 @@
 | Файл | Назначение | Действие при отсутствии |
 |------|------------|-------------------------|
 | **`.gigacode/rules/00-project.md`** | Правила работы | ❌ СТОП. Запросить у пользователя. |
-| **`PROJECT-CHECKPOINT.md`** | История сессий, статусы | 🔍 Поиск в `backups/` или запрос. |
-| **`specs/`** | Технические требования | 🔍 Поиск в `backups/` или запрос. |
+| **`PROJECT-CHECKPOINT.md`** | История сессий, статусы | 🔍 Поиск в origin/зеркале и `docs/archive/`, затем запрос. |
+| **`specs/`** | Технические требования | 🔍 Поиск в `main` (после E4) или в ветке `specs`, затем запрос. |
 
-**Search Priority:**
-1. Локальный поиск: `src/`, `specs/`, `backups/`, `.git/`
-2. Архивы: `backups/{timestamp}-snapshot/`
-3. Ветки: `git show branch:path/to/file`
-4. Запрос пользователю
+**Search Priority (редакция SDD v2.0.0, ADR-020):**
+1. Удалённый репозиторий `origin` — `git show <ref>:<path>`, `git ls-tree`, либо MCP GitVerse (`get_repository_content`): основной носитель, если локальная машина работает в режиме зеркала
+2. Локальное зеркало / рабочее дерево: `.gigacode/rules/`, `docs/`, `specs/`, `src/`
+3. Архивы: `docs/archive/**` (в т.ч. `rules-pre-reorg/`, `legacy/`, `checkpoint-history.md`), снапшоты в S3 cloud.ru и `C:\mirror\*.bundle`
+4. Ветки: `git show branch:path/to/file`
+5. Запрос пользователю — только если пункты 1–4 не дали ответа
 
 **Prohibition of Hallucination:** Запрещено придумывать структуру проекта, генерировать код без чтения spec, продолжать работу без критических файлов.
 
@@ -334,7 +348,7 @@
 | `Фазы/1-Design/` | `Fazy/1-Design/` |
 | `Мультиагентная-команда/` | `Multiagentnaya-komanda/` |
 
-**Исключения:** `.gitignore`, `.gigacode/`, `README.md`, URL внешних API, текстовое содержимое внутри файлов.
+**Исключения:** `.gitignore`, `.gigacode/`, `README.md`, URL внешних API, текстовое содержимое внутри файлов; историческое имя `Baza-znaniĭ-produkta/` (символ `ĭ`) не переименовывается: более 100 перекрёстных ссылок в `CROSS-REFERENCE.md`, переименование дороже своей пользы (фиксация — `docs/why/sdd-v2-boundaries.md`).
 
 ---
 
@@ -382,12 +396,14 @@
 > - Любой спор, дважды поднятый на L2 — L3-4
 >
 > **Правило:** AI-агент не спрашивает разрешения на отдельные правки файлов, сохранение и запуск команд. Команда PO выдаётся один раз **на задачу/план** («работай по плану»), после чего весь путь до остановочных точек 15.2 автономен.
+>
+> **Headless-агент (CI)** действует в тех же границах; перечень запрещённых операций, обязанность останавливаться и правило «автор ≠ ревьюер» — `13-runtime.md` §13.8, гейты 13.5–13.6.
 
 ---
 
 ## Правило смены модели
 
-> **Правило смены модели:** Выбор LLM-модели — самодостаточный файл `docs/why/model-choice.md` в репозитории. Запрет знаний только в чате/промпте/голове одного агента. Вся информация о модели (ID, секреты, параметры, rationale) — в файле репозитория.
+> **Правило смены модели:** Выбор LLM-модели — самодостаточный файл `docs/why/model-choice.md` в репозитории. Запрет знаний только в чате/промпте/голове одного агента. В файле фиксируются ID модели, провайдер, параметры и rationale. **Секреты в репозиторий не вносятся** — доступы живут в защищённом хранилище клиента и в реестре `infrastructure/SECRETS-REGISTRY.md` без значений (прецеденты B-BUG-56, B-BUG-57; `13-runtime.md` §13.8).
 >
 > **Проверка "новый implementer без единого вопроса":** При смене модели новый implementer читает `docs/why/model-choice.md` и задаёт ≤ 1 вопрос к Process-Owner. Если вопросов > 1 — файл неполный, Process-Owner обновляет его в течение 24 часов.
 
@@ -464,6 +480,10 @@
 
 - L3-1…L3-4 (`80-escalation.md`): скоуп, архитектура/границы, порог качества и «готово», повторный спор;
 - внешние и деструктивные операции: `push`, удаление веток/тегов/файлов, `reset --hard` на чужих коммитах, `git worktree remove`;
+- операции с резервным контуром: `untrack` закоммиченных снапшотов (`backups/`), выгрузка в S3/зеркало, `push --mirror` (ADR-020, L3-12);
+- операции с исполнителями и доступами: установка/обновление self-hosted runner, выпуск/отзыв токенов и секретов (L3-9, TD-20);
+- удаление live-копий легаси-артефактов после верификации переноса (ADR-021, этап E7, L3-11);
+- перенос `specs/` в `main` (ADR-017, этап E4, L3-13);
 - финализация сессии и `push` тегов (RULE-3 §3.1);
 - правки замереженного дизайна (RULE-4) и чужой трек-ветки вне выданной команды (RULE-1);
 - смена объёма задачи: новые зоны или новый трек.
@@ -478,7 +498,7 @@
 
 **Привязка к ролям:** Process-Owner (90) — инициализирует счетчики. Architect (00) — читает метрики для контекста. Tester (50) — проверяет корректность сбора.
 
-**Источник:** `TOKEN-METRICS.md` (10 метрик M1-M10), `scripts/parse-gigacode-to-csv.{sh,ps1}`, `scripts/calculate-token-metrics.{sh,ps1}`
+**Источник:** `TOKEN-METRICS.md` (метрики M1-M10; метрики автономного исполнения M11-M14 определяются в `13-runtime.md` §13.7), `scripts/parse-gigacode-to-csv.{sh,ps1}`, `scripts/calculate-token-metrics.{sh,ps1}`, `scripts/collect-usage.ps1` (слой адаптеров ADR-016 / TD-16)
 
 **Правило:** При запуске новой сессии чата GigaCode, по триггеру первого обращения пользователя (первому сообщению), AI-агент ДОЛЖЕН инициализировать запуск счетчиков метрик проекта и зафиксировать результат с чекпоинтом.
 
@@ -539,6 +559,8 @@
 | **Backend** | Python 3.12+, FastAPI, SQLAlchemy | `src/backend/` |
 
 > Нативные стеки (Swift/SwiftUI, Kotlin/Compose) — **архив**: трек-ветка `src/mobile` (tag `mobile-native-final`), reference-only, не модифицируется.
+
+> **Редакция SDD v2.0.0 (ADR-017, ADR-020, ADR-021; 2026-12-14):** спецификации `specs/` — в `main`; исполнение — headless-джобы на self-hosted раннерах cloud.ru; локальная машина — зеркало (`git clone --mirror` + `git bundle` + S3), не постоянное рабочее место разработки; легаси-каталог `Multiagentnaya-komanda/` — reference-only. Ярус и носители — `.gigacode/framework.md`.
 
 ### Конгруэнтные изменения (DEVELOPMENT-PROTOCOL.md §1.4.1, редакция ADR-014)
 > **Правило:** Единая RN-кодовая база — конгруэнтность между мобильными платформами обеспечивается одной реализацией автоматически. Изменение API-контракта бэкенда → обновление клиентов (RN + Web SPA) в той же волне. Платформенные различия реализуются через оверрайды `ios/`/`android/` в спеках и платформенные ветки в коде (Platform.select) с фиксацией в PR.
