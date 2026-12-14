@@ -25,7 +25,7 @@
 | Контракт ролей | `10-roles.md` + профили `docs/agent-profiles/AGENT-*.md` | профиль — реализация роли, не источник нормы |
 | Доказательства гейтов | `Fazy/2-Implementation/2.5-Design-Approval/`, `docs/agent-runs/`, `docs/escalations/` | live-ref: подтверждают факт, норму не задают |
 | История | `docs/archive/**` (в т.ч. `rules-pre-reorg/`, `legacy/`, `checkpoint-history.md`) | read-only / append-only (для истории чекпоинта) |
-| Легаси мультиагентной команды 2026-09…10 | `Multiagentnaya-komanda/`, `Fazy/2-…/WORK-PROCESSES-v1.0.md`, `ROLE-INSTRUCTIONS-v1.0.md` | **не норма**: источник происхождения и reference; перенесено в `docs/agent-profiles/` (E1), live-копии удаляются на E7 (ADR-021) |
+| Легаси мультиагентной команды 2026-09…10 | `Multiagentnaya-komanda/`, `Fazy/2-…/WORK-PROCESSES-v1.0.md`, `ROLE-INSTRUCTIONS-v1.0.md` | **не норма**: источник происхождения и reference; перенесено в `docs/agent-profiles/` (E1); полная копия в `docs/archive/legacy/` с `MANIFEST.csv` (E7-подготовка, 2026-12-14), live-копии удаляются на E7 по команде PO (ADR-021, L3-11) |
 | Архитектурные решения | `ADR-INDEX.md` | единственный индекс ADR; отдельные файлы `ADR-NNN-*.md` в репозитории не ведутся (конвенция зафиксирована здесь) |
 
 ## Версионирование
@@ -44,6 +44,7 @@
 2. Все пути из колонок «Носители» существуют (`scripts/audit-rules-pointers.ps1` — вводится этапами E3/E9, TD-19). Плановые носители до своего этапа помечены ниже и не считаются нарушением.
 3. Каждый файл правил имеет привязку «правило ↔ артефакт ↔ роль» в `12-binding.md` (RULE-BIND-01…04).
 4. Профили ролей `10-roles.md` ↔ `docs/agent-profiles/AGENT-*.md` — 18 к 18 (счётчик переноса: `docs/archive/reorg-2026-12/scope.md` §5) — подтверждено коммитом `c06f5c2`.
+5. Перенос легаси проверен хешированием: `pwsh -File scripts/verify-legacy-archive.ps1` → 80/80 (гейт перед удалением live-копий, ADR-021).
 
 ### Статус плановых носителей (ещё не созданы — это ожидаемое состояние, а не dangling)
 

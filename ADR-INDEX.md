@@ -544,7 +544,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 |------|----------|
 | **ID** | ADR-021 |
 | **Дата** | 2026-12-14 |
-| **Статус** | 🟡 Accepted (перенос выполнен на E1; DaT live-копий — E7, команда PO L3-11) |
+| **Статус** | 🟡 Accepted (перенос E1 выполнен `c06f5c2`; E7-подготовка 2026-12-14: полная копия в `docs/archive/legacy/` + `MANIFEST.csv`, гейт `scripts/verify-legacy-archive.ps1` → 80/80; DaT live-копий — по команде PO, L3-11) |
 | **Автор** | Process-Owner (90) + Architect (00) |
 | **Фаза** | Sprint 23–24 |
 

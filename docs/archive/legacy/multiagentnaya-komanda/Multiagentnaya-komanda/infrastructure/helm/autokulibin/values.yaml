@@ -1,0 +1,140 @@
+# ============================================================
+# AutoKulibin — Default Values
+# ============================================================
+
+image:
+  repository: ghcr.io/autokulibin/autokulibin
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# --- Global ---
+replicaCount: 1
+
+# --- Service Mesh / Ingress ---
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "60"
+  hosts:
+    - host: autokulibin.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+# --- Resource Limits ---
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# --- Autoscaling ---
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+# --- Pod Disruption Budget ---
+pdb:
+  enabled: true
+  minAvailable: 1
+
+# --- Health Checks ---
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 15
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8000
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+# --- Security Context ---
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000
+  readOnlyRootFilesystem: true
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+# --- Environment ---
+env:
+  GIGACHAT_MOCK: "true"
+  LOG_LEVEL: "INFO"
+  POSTGRES_HOST: "autokulibin-postgresql"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "autokulibin"
+  REDIS_HOST: "autokulibin-redis"
+  REDIS_PORT: "6379"
+
+# --- Network Policy ---
+networkPolicy:
+  enabled: false
+
+# --- PostgreSQL ---
+postgresql:
+  enabled: true
+  auth:
+    database: autokulibin
+    username: autokulibin
+    password: changeme
+  primary:
+    persistence:
+      size: 10Gi
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 1Gi
+      requests:
+        cpu: 250m
+        memory: 256Mi
+
+# --- Redis ---
+redis:
+  enabled: true
+  auth:
+    password: redischangeme
+  master:
+    persistence:
+      size: 2Gi
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 64Mi
+
+# --- Service Account ---
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+# --- Secrets (managed by HashiCorp Vault in prod) ---
+secrets:
+  gigachatCredentials: ""
+  postgresPassword: "changeme"
+  redisPassword: "redischangeme"

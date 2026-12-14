@@ -41,9 +41,9 @@
 | 7 | `REGLAMENT…` §4, §7, Приложения A/B/C | контракты/статусы/Grade/SLA в `13-runtime.md` | E2 | ✅ `19d4331` (`13-runtime.md` §13.2–13.5) |
 | 8 | `REGLAMENT…` §8 критерии фаз | `30-planning.md` §Ворота спринта | E3 | ✅ `1aae100` (`30-planning.md` §Ворота спринта) |
 | 9 | Ветка `specs` (46 путей) | `specs/` в `main` | E4 | ✅ E4 исполнено 2026-12-14 (команда PO): 46 путей в main, `git diff --name-only specs -- specs` пусто, `specs/changes/`, `open-spec.json` v1.2.0 |
-| 10 | `Multiagentnaya-komanda/REESTR-OShIBOK.md`, `REESTR-KODOV-OShIBOK.md` | `docs/archive/legacy/` | E7 | ⏳ |
-| 11 | python-код (`main.py`, `agents/`, `orchestrator/`, `clients/`, `config/`, `tests/`, `scripts/`, helm, Dockerfile, requirements) | `docs/archive/legacy/multiagentnaya-komanda/` | E7 | ⏳ |
-| 12 | `backups/` (19 каталогов) | вне git: S3 cloud.ru + `C:\mirror\` | E6 | ⏳ (ждёт команду PO, L3-12) |
+| 10 | `Multiagentnaya-komanda/REESTR-OShIBOK.md`, `REESTR-KODOV-OShIBOK.md` | `docs/archive/legacy/multiagentnaya-komanda/…` (в составе полного каталога) | E7 | 🟡 копия + MANIFEST, `verify-legacy-archive.ps1` → 80/80 (2026-12-14) |
+| 11 | python-код (`main.py`, `agents/`, `orchestrator/`, `clients/`, `config/`, `tests/`, `scripts/`, helm, Dockerfile, requirements) | `docs/archive/legacy/multiagentnaya-komanda/` (64 файла) | E7 | 🟡 подготовлено: копирование + хеши в `MANIFEST.csv`; удаление live — по команде PO (L3-11) |
+| 12 | `backups/` (19 каталогов) | вне git: S3 cloud.ru + `C:\mirror\` | E6 | 🟡 подготовлено: `scripts/mirror-sync.ps1` проверен (bundle→verify→restore); сам untrack — команда PO (L3-12) |
 
 ## 3. Что перенос НЕ затрагивает
 
@@ -62,12 +62,14 @@
 ## 5. Проверка полноты (критерии выхода E7)
 
 ```
-pwsh -File scripts/audit-rules-pointers.ps1        # 0 dangling-указателей (создаётся на E2/E9)
-git ls-files -- docs/agent-profiles | Measure-Object -Line   # 18 профилей + 4 служебных файла
-git ls-tree -r --name-only specs -- specs | Measure-Object -Line   # 46 = столько же в main после E4
-git grep -c "" -- open-spec.json                   # версия 1.2.0 = значение в framework.md
-git rev-list --count HEAD..specs                   # 0 после E4
-git fsck --full                                    # без ошибок
+pwsh -File scripts/verify-legacy-archive.ps1       # 80/80 — гейт перед удалением live-копий (ADR-021)
+pwsh -File scripts/validate-spec-metadata.ps1 -SpecsRoot specs   # 36 файлов, структура 9×4
+pwsh -File scripts/audit-agent-queue.ps1          # целостность реестра задач
+pwsh -File scripts/audit-rules-pointers.ps1       # 0 dangling (создаётся на E9, TD-19)
+git ls-files -- docs/agent-profiles | Measure-Object -Line   # 18 профилей + служебные
+git ls-files -- Multiagentnaya-komanda | Measure-Object -Line  # 64 = строк манифеста для префикса
+git diff --name-only specs -- specs               # пусто: спеки синхронизированы с веткой
+git fsck --full
 ```
 
 Сверка ведётся по этому файлу: если позиция не закрыта, E7 (удаление live-копий) не выполняется.

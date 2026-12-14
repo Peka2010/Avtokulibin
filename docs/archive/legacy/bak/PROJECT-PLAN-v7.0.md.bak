@@ -1,0 +1,91 @@
+# PROJECT PLAN — AutoKulibin (v7.0: Phased Approach)
+
+**Дата создания:** 2026-11-13
+**Версия:** 7.0 (Phased Approach: Local Mocks → Procurement → Production MVP)
+**Цель:** Выпустить Production MVP Web + iOS + Android
+
+---
+
+## ФАЗА 1: LOCAL MOCKS (Работающие локальные макеты)
+
+**Цель:** Подтвердить корректность UI/UX через интерактивные макеты, работающие локально без внешних зависимостей.
+
+### Definition of Done (DoD) для Фазы 1
+
+| Элемент | Критерий | Статус |
+|---------|----------|:------:|
+| **UI (Web)** | SPA (`index.html`) работает в браузере, навигация не ломается, все 22 экрана отображаются | ✅ COMPLETE |
+| **Mock API** | Backend API (FastAPI) запускается локально (`dev_server.py`), отвечает на запросы | ✅ COMPLETE |
+| **UI ↔ API** | Web SPA подключена к локальному API, данные передаются корректно | ✅ COMPLETE |
+| **UI (Mobile)** | Swift/Kotlin UI-коды сгенерированы на основе specs, готовы к подключению | ✅ COMPLETE |
+| **Спецификации** | Все экраны имеют согласованные specs в `specs/screens/` | ✅ COMPLETE |
+
+> **Статус Фазы 1: ✅ COMPLETE (100%)**
+> Текущий статус: Все интерфейсы и макеты готовы и работают локально.
+
+---
+
+## ФАЗА 2: EXTERNAL INTEGRATIONS & PROCUREMENT (Решение внешних вопросов)
+
+**Цель:** Устранить критические блокировки, мешающие выходу в Production (закупки, ключи, настройки инфраструктуры).
+
+### Definition of Done (DoD) для Фазы 2
+
+| Элемент | Критерий | Статус |
+|---------|----------|:------:|
+| **External Accounts** | Получены и настроены: SMS (Twilio/SberSMS), Payment (SberPay), GigaChat API | 🔴 PENDING (Blocker) |
+| **Production Auth** | CORS настроен под production домен, JWT issued by production CA | 🔴 PENDING |
+| **Infrastructure** | Выбран и настроен хостинг (SberCloud K8s), настроены секреты (Vault) | 🔴 PENDING |
+| **Domain & SSL** | Домен куплен, SSL-сертификат получен | 🔴 PENDING |
+| **Mobile Accounts** | Аккаунты Apple Developer, Google Play Console созданы/оплачены | 🔴 PENDING |
+
+> **Статус Фазы 2: ⚠️ IN PROGRESS (0% по ключевым решениям PO)**
+> Требуется участие Product Owner.
+
+---
+
+## ФАЗА 3: PRODUCTION MVP (Перевод в продакшен)
+
+**Цель:** Выпустить работающее приложение в Production (Web SPA на облаке + Mobile APK/AppStore).
+
+### Definition of Done (DoD) для Фазы 3
+
+| Элемент | Критерий | Статус |
+|---------|----------|:------:|
+| **Deployment** | Web SPA и Backend развернуты в K8s (SberCloud), доступны по домену | 🔴 PENDING |
+| **CI/CD Pipeline** | Автоматическая сборка и деплой через GitHub Actions / GitLab CI | 🔴 PENDING |
+| **Monitoring** | Установлен мониторинг (Prometheus/Grafana), настроены алерты | 🔴 PENDING |
+| **Security** | Реальные API keys (не моки), шифрование PII, rate limiting | 🟡 PARTIAL |
+| **Mobile Release** | Собранные APK (Android) и TestFlight (iOS) работают с prod-бэкендом | 🔴 PENDING |
+| **QA & Testing** | ≥80% критических сценариев проходят автотесты (Playwright) | 🟡 PARTIAL |
+
+> **Статус Фазы 3: 🔴 NOT STARTED**
+> Ожидает завершения Фазы 2 и завершения работы над Tech Debt (Sprint 21-22).
+
+---
+
+## План Проекта (Phased Roadmap)
+
+### Sprint 21-25 (Pre-Production & MVP)
+
+| Спринт | Фокус | Задачи | SP |
+|:------:|-------|--------|:--:|
+| **Sprint 21** | UX Fixes (Web) | G-23, G-24 (Navigation, Diagnosis) | 16 |
+| **Sprint 22** | Backend Hardening | TD-11, TD-8 (Rate limit, i18n) | 8 |
+| **Sprint 23** | Test Automation | Backend tests, Playwright expansion | 8 |
+| **Sprint 24** | Infra & CI/CD | Helm, Vault, Domain, SSL | 8 |
+| **Sprint 25** | PROМ Go-Live | Deployment, QA, Final Release | 0 |
+| **Total** | | | **40 SP** |
+
+---
+
+## Связь с Product Owner
+
+| Задача | Решение | Ответственный |
+|--------|---------|---------------|
+| 1. Procurement (SMS, Payment, GigaChat) | Ключи API | Product Owner |
+| 2. Mobile Accounts | Аккаунты Developer | Product Owner |
+| 3. Domain & SSL | Купить домен, SSL | Product Owner |
+| 4. Hosting | SberCloud K8s | Product Owner |
+| 5. Release Decision | Go/No-Go MVP | Product Owner |
+| 6. Integration GigaChat | Подтверждение AI quality | Product Owner |
