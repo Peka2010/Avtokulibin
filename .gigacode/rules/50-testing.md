@@ -1,6 +1,7 @@
 # 50 — Testing: порог качества и регресс
 
 **Дата создания:** 2026-12-11 (Session 2612111)
+**Дата обновления:** 2026-12-14 (Session 88, E3 — добавлен раздел §CI-гейты; путь баг-трекера исправлен на действующий носитель. Пороги покрытия и DoD НЕ изменялись — L3-3 не задействован)
 **Источник:** DEVELOPMENT-PROTOCOL.md (корень, §7 Testing Protocol) как базовый протокол; Quality Gate definitions (Fazy/0-Analiz/07-Quality-Gate-Definition.md, Fazy/1-Design/06-Quality-Gate-Validation.md, Fazy/1-Design/17-Quality-Gate-Validation-Designer.md) как детализация QG-критериев для тестирования.
 
 ---
@@ -8,7 +9,7 @@
 ## Порог качества
 
 - **Минимальное покрытие:** ≥ 80% (Backend: pytest-cov; Mobile RN (iOS+Android): **Jest + @testing-library/react-native** (coverage-istanbul), порог прежний — ADR-014; Xcode Coverage/JaCoCo — легаси нативного стека, не применяются).
-- **Tester меряет и пишет результат:** после каждого шага 4 (Тестирование) tester запускает coverage-отчёт, фиксирует результат в `BUG-TRACKER.md` (для fail) и в коммите указывает coverage %.
+- **Tester меряет и пишет результат:** после каждого шага 4 (Тестирование) tester запускает coverage-отчёт, фиксирует результат в `60-defects.md` (для fail; исторический `BUG-TRACKER.md` — в `docs/archive/rules-pre-reorg/`) и в коммите указывает coverage %.
 - **CI не принимает коммит reviewer ниже порога:** если coverage < 80% — CI gate FAIL, reviewer не мержит.
 
 ## Типы тестов
@@ -22,6 +23,20 @@
 - Конгруэнтные изменения (DEVELOPMENT-PROTOCOL.md §1.4.1, ред. ADR-014) → единая RN-реализация прогоняется на обеих платформах (эмулятор/устройство); E2E — **Maestro** (опция Detox), требует stage-среды (G-32).
 - Cross-platform bug testing (§1.4.2) → баг, найденный в RN на iOS, проверяется на Android и наоборот (платформенные оверрайды).
 
+## CI-гейты (что именно блокирует merge, SDD v2.0.0)
+
+Реализация — пайплайны `.gitverse/workflows/` на self-hosted раннере cloud.ru (этап E5, G-36); декларация — `open-spec.json` `ci_integration` с `block_on_failure: true`. Пороги не меняются, меняется носитель проверки: контроль больше не держится на локальной машине (RULE-5, ADR-020).
+
+| Гейт | Проверяет | Порог | Файл/инструмент |
+|---|---|---|---|
+| `spec-validate` | структура `specs/` 9×4, frontmatter, RN-семантика, openapi | 0 нарушений | `scripts/validate-spec-metadata.ps1`, openapi-валидатор |
+| `code-guards` | изменения protected-файлов (RULE-5) без снапшота/обоснования | блок | job step в `backend.yaml`/`web.yaml`/`mobile-rn.yaml` |
+| `coverage-backend` | pytest-cov | ≥ 80% | `backend.yaml` |
+| `coverage-rn` | Jest + @testing-library/react-native | ≥ 80% | `mobile-rn.yaml` |
+| `e2e` | Maestro/Playwright на стыках | pass (нужен stage-контур G-32) | `mobile-rn.yaml`, `web.yaml` |
+| `native-audit` | отсутствие легаси-нативных упоминаний в live-артефактах | violations = 0 | `scripts/audit-rn-native-mentions.ps1` |
+| `agent-report` | наличие отчёта джобы | файл создан | `docs/agent-runs/` (гейт 13.5) |
+
 ## Что tester НЕ пишет
 
 - **Дизайн-чеки:** дизайн-валидация (D-QG-1…D-QG-14 из Fazy/1-Design/17-Quality-Gate-Validation-Designer.md) — это зона Designer Agent, не Tester.
@@ -31,4 +46,4 @@
 ---
 
 **Владелец:** QA Agent (Tester)
-**Связанные файлы:** `00-project.md`, `40-workflow.md`, `60-defects.md`, DEVELOPMENT-PROTOCOL.md (§7), `ADR-INDEX.md` (ADR-014), `docs/why/react-native-mobile-stack.md`
+**Связанные файлы:** `00-project.md`, `13-runtime.md`, `40-workflow.md`, `60-defects.md`, DEVELOPMENT-PROTOCOL.md (§7), `ADR-INDEX.md` (ADR-014, ADR-018), `docs/why/react-native-mobile-stack.md`

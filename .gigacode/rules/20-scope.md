@@ -13,7 +13,7 @@
 | G-01 | State machine: spec 4 vs DB 7 states | 🔴 CRITICAL | 3 | ✅ CLOSED |
 | G-02 | Cart API: frontend 4 endpoints без бэкенда | 🔴 CRITICAL | 5 | ✅ CLOSED |
 | G-03 | `is_primary` missing from migration | 🔴 CRITICAL | 5 | ✅ CLOSED |
-| G-05 | Techcard review modal (S-52) missing | �� CRITICAL | 5 | ✅ CLOSED |
+| G-05 | Techcard review modal (S-52) missing | 🔴 CRITICAL | 5 | ✅ CLOSED |
 | G-06 | DOCX download button (S-53) not wired | 🔴 CRITICAL | 3 | ✅ CLOSED |
 | G-07 | `service_prices` table missing | 🔴 CRITICAL | 5 | ✅ CLOSED |
 | G-08 | OAuth (Google/Apple) missing | 🔴 CRITICAL | 5 | ✅ CLOSED |

@@ -1,6 +1,7 @@
 # 30 — Planning: порядок планирования
 
 **Дата создания:** 2026-12-11 (Session 2612111)
+**Дата обновления:** 2026-12-14 (Session 88, E3 — §Ворота спринта из legacy РЕГЛАМЕНТa §8 и §Трек SDD v2.0.0)
 **Источник:** `Sprints.md` (Sprint 0-21), `Fazy/0-Analiz/03-Sprint-Plan-and-RICE.md` (RICE-методика), `SPRINT-IMPLEMENTATION-PLAN.md` (Sprint 17-19). Данные Sprint 0–21/RICE/IMPLEMENTATION-PLAN — артефакт в репозитории, не тело файла.
 
 ---
@@ -71,5 +72,37 @@
 
 ---
 
+## Ворота спринта (перенос из legacy `REGLAMENT-RABOTY-KOMANDY.md` §8, этап E3)
+
+| Ворота | Условие выхода | Кто подтверждает | Артефакт |
+|---|---|---|---|
+| Planning → Execution | ёмкость 25–30 SP; доля TD/Infra 20–40% (RULE-8); у каждой задачи owner + priority + AC + ссылка на спеку; `docs/agent-queue/backlog/` заполнен | Planner (30) | коммит плана (`30-planning.md`) |
+| Execution → Review | по каждой задаче есть коммит с ID; CI зелёный; Grade ≥ `good` | Implementer / CI | check-run, `docs/agent-runs/` |
+| Review → Testing | ревью пройдено без самоаппрува (правило «автор ≠ ревьюер», `13-runtime.md` §13.8) | Reviewer (40) | PR-review |
+| Testing → Done | coverage ≥ 80%, стыки (RN↔backend, web↔backend) проверены, DoD из `20-scope.md` | Tester (50) | coverage-отчёт |
+| Done → Retro | статусы gaps/TD обновлены; findings > 0 ⇒ заведены задачи | Process-Owner (90) | `20-scope.md`, `70-techdebt.md` |
+| Retro → Planning | каждый finding имеет задачу (гейт 90.5); переносы зафиксированы как carry-over | Process-Owner (90) | этот файл |
+
+## Трек SDD v2.0.0 (этапы E0…E9, Session 88)
+
+> План-график: `.gigacode/plans/1797234206603-glowing-moon.plan.md`. Носители нового яруса: `.gigacode/framework.md`, `13-runtime.md`, `14-reglament.md`. Ёмкость трека ≈ 39 SP — размещение ниже требует решения PO по коллизии с RN-блоком (L3-10).
+
+| Этап | SP | Владелец | Спринт | Статус |
+|---|:--:|---|---|---|
+| E0 пре-флайт (тег `pre-sdd-v2`, реестр переноса, B-BUG-57) | 2 | Process-Owner | 23 | ✅ `3fbaff9` |
+| E1 перенос профилей 001–012 + легаси-документов | 3 | Architect | 23 | ✅ `c06f5c2` |
+| E2 framework.md + 13-runtime + 14-reglament + ADR-017…021 + why | 5 | Architect + Process-Owner | 23 | ✅ `19d4331` |
+| E3 правки правил 00…90 | 6 | Process-Owner | 23–24 | 🟡 выполняется (`f6b449c`, `2db0e7b`, `20fb570`, …) |
+| E4 `specs/` в main + `specs/changes/` + open-spec v1.2.0 + README | 5 | Architect + RN-Frontend | 24 | ⏳ команда PO (L3-13) |
+| E5 CI: пайплайны + self-hosted runner + секреты (G-35, G-36, TD-20) | 8 | SRE + Release-Manager | 24–25 | ⏳ блокер: гейт 0.8 (L3-9) |
+| E6 зеркало + S3, untrack `backups/`, финализация без рабочего дерева (G-37, TD-21) | 3 | SRE + Process-Owner | 24–25 | ⏳ команда PO (L3-12) |
+| E7 DaT легаси после верификации (ADR-021) | 2 | Process-Owner | 25 | ⏳ команда PO (L3-11) |
+| E8 метрики headless (TD-16, M11–M14) | 3 | Process-Owner + Data-Engineer | 24 | ⏳ после E5 |
+| E9 валидация, ретро, финализация | 2 | Process-Owner + Tester | 25 | ⏳ |
+
+Правила трека: задачи E-серии не создают gaps сверх заведённых (G-35…G-37); срыв E5 из-за отсутствия бюджета ⇒ эскалация L3-9; срыв E4/E6/E7 без команды PO ⇒ работы не выполняются (RULE-15.2).
+
+---
+
 **Владелец:** PM Agent (Planner)
-**Связанные файлы:** `00-project.md`, `10-roles.md`, `20-scope.md`, `40-workflow.md`, `70-techdebt.md`, `80-escalation.md`, `ADR-INDEX.md` (ADR-014/015)
+**Связанные файлы:** `00-project.md`, `10-roles.md`, `13-runtime.md`, `14-reglament.md`, `20-scope.md`, `40-workflow.md`, `70-techdebt.md`, `80-escalation.md`, `.gigacode/framework.md`, `ADR-INDEX.md` (ADR-014/015/017…021)

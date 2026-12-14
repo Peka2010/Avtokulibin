@@ -1,7 +1,8 @@
 # 90 — Retrospective: ретроспектива спринта и улучшение процессов
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Источник:** `Multiagentnaya-komanda/retrospective-sprint-1.md` (Sprint 1), `RETROSPECTIVE-PHASE2.md`.
+**Дата обновления:** 2026-12-14 (Session 88, E3 — гейты 90.5/90.6 и машинные источники находок; путь источника исправлен; состав валидаторов приведён к ролям после ADR-014)
+**Источник:** `docs/archive/rules-pre-reorg/retrospective-sprint-1.md` (Sprint 1), `RETROSPECTIVE-PHASE2.md` (корень).
 
 ---
 
@@ -28,9 +29,17 @@
 > 7. (Дополнительная из 00-project.md)
 > Результат — запись в `90-retrospective.md` + эскалация в `80-escalation.md` если цель < 80%.
 
+## Гейты: находки обязаны порождать работу (SDD v2.0.0)
+
+> **Гейт 90.5:** Каждый finding ретроспективы обязан завершиться артефактом: задачей `TD-NN` (`70-techdebt.md`), gap `G-NN` (`20-scope.md`), дефектом `B-BUG-NN` (`60-defects.md`) или правкой правила с `docs/why/`. Находка без носителя не позволяет закрыть спринт (ворота «Retro → Planning» в `30-planning.md`).
+
+> **Гейт 90.6:** Если один класс находок повторяется в двух спринтах подряд, решение уровня «задача» недостаточен: изменяется правило (гейт 90.2) и заводится ADR. Исключение — внешние зависимости, явно помеченные как «решение PO».
+
+**Машинные источники ретро** (вместо памяти чата): `docs/agent-runs/*.md` (отчёты джоб: роль, задача, Grade, токены, навыки), журналы падающих CI-джоб, `docs/escalations/ESC-*.md` (споры ролей), carry-over из `70-techdebt.md` (гейт 70.2), метрики M11–M14 (`13-runtime.md` §13.7).
+
 ## Процесс ретроспективы
 
-1. **Code Review** — 4 агента-валидатора (Backend, iOS, Android, DevOps) ревью артефактов спринта.
+1. **Code Review** — агенты-валидаторов спринта (после ADR-014: Backend, Web-Frontend, RN-Frontend, SRE/DevOps; QA как отдельный валидатор тестов) ревью артефактов спринта.
 2. **Root Cause Analysis** — топ-3 корневые причины проблем.
 3. **Circle Mapping** — Circle of Control (решить сейчас) vs Circle of Concern (архитектура/процессы).
 4. **Retro Findings** — проблемы из Control → задачи для следующего спринта.
@@ -66,6 +75,7 @@
    - Расчёт метрик: `pwsh -File scripts/calculate-token-metrics.ps1`
    - Бэкап чекпоинта: `pwsh -File scripts/create-checkpoint-backup.ps1`
    - Коммиты: `chore(metrics)`, `chore(backup)`
+   - **В режиме зеркала (ADR-020, этап E6):** снапшоты выгружаются в S3 cloud.ru и локальное зеркало, в git не коммитятся; проверка живости зеркала обязательна перед финализацией (гейт 13.6 для `mirror-backup`)
 
 5. **Индексация — anchor HEAD**
    - Определить anchor: `git log -1 --oneline` (tip после шага 4)

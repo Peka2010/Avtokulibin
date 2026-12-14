@@ -1,7 +1,8 @@
 # 60 — Defects: регистрация, классификация, закрытие
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Источник:** `BUG-TRACKER.md` (B-BUG-01…B-BUG-53), DEVELOPMENT-PROTOCOL.md (§7 Testing Protocol).
+**Источник:** архивный `docs/archive/rules-pre-reorg/BUG-TRACKER.md` (B-BUG-01…B-BUG-53; активные дефекты — этот файл), DEVELOPMENT-PROTOCOL.md (§7 Testing Protocol).
+**Дата обновления:** 2026-12-14 (Session 88 — B-BUG-57 легаси-креденциалы (E0), путь источника исправлен (E3))
 
 ---
 
