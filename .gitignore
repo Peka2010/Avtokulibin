@@ -4,3 +4,8 @@
 .gigaide/
 # git worktree для трек-веток (specs/src-*) — временное рабочее дерево, не часть main
 .worktrees/
+# локальное зеркало и бандлы (ADR-020, scripts/mirror-sync.ps1)
+.mirror/
+*.bundle
+# снапшоты финализации: выводятся из индекса на этапе E6 (L3-12) и хранятся в S3 + зеркале
+backups/

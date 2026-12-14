@@ -55,7 +55,7 @@
 | `skills/`, `scripts/queue-claim.ps1`, `scripts/queue-release.ps1`, `scripts/queue-close.ps1`, `scripts/audit-agent-queue.ps1` | ✅ скрипты и реестр — E5-подготовка (2026-12-14); `skills/` — этап E5 |
 | `infrastructure/SECRETS-REGISTRY.md` | ✅ создан на E5-подготовке (без значений); CI-проверка секретов — TD-20 после G-36 |
 | `scripts/collect-usage.ps1`, `logs/sources/` | этап E8, TD-16 |
-| `scripts/mirror-sync.ps1`, S3-префикс снапшотов | этап E6, G-37/TD-21 |
+| `scripts/mirror-sync.ps1` (ADR-020, G-37) | ✅ скрипт создан на E6-подготовке (2026-12-14, проверено Bundle/Verify/Restore); `untrack backups/` и `push --mirror` — команда PO (L3-12) |
 | `specs/` в `main` (46 файлов) и `specs/changes/{CR-TEMPLATE,README}.md` | ✅ создано на этапе E4 (2026-12-14, ADR-017) |
 | `scripts/audit-rules-pointers.ps1` | этап E3/E9, TD-19 |
 

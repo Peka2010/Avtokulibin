@@ -45,9 +45,9 @@
 | G-34 | Интеграция разнородных ресурсов: реестр секретов/доступов, маршрутизация | 🟡 HIGH | 3 | ⏳ PENDING (Sprint 23–24) |
 | G-35 | Реестр задач headless-агентов `docs/agent-queue/` + claim/release (носитель `13-runtime.md` §13.1, ADR-019) | 🟡 HIGH | 3 | 🟡 Частично (скелет, скрипты и 4 задачи — 2026-12-14; запуск джоб после G-36) |
 | G-36 | Self-hosted runner в cloud.ru: bootstrap, образ, пины версий, подключение пайплайнов (ADR-018) | 🟡 HIGH | 5 | ⏳ PENDING (Sprint 24–25, блокируется гейтом 0.8 / L3-9) |
-| G-37 | Режим зеркала: `scripts/mirror-sync.ps1`, bundle, выгрузка снапшотов в S3, untrack `backups/` (ADR-020) | 🟡 HIGH | 3 | ⏳ PENDING (Sprint 24–25) |
+| G-37 | Режим зеркала: `scripts/mirror-sync.ps1`, bundle, выгрузка снапшотов в S3, untrack `backups/` (ADR-020) | 🟡 HIGH | 3 | 🟡 Частично (скрипт + проверка cycle bundle→restore 2026-12-14; untrack и расписание — команда PO L3-12) |
 
-**Итого:** 36 gaps (14 CLOSED, 21 PENDING, 1 IN PROGRESS — G-35, 162 SP total). Основание строк G-26…G-34: ADR-014/ADR-015 (L3-6…L3-9); основание G-35…G-37: ADR-019/ADR-018/ADR-020 (L3-10…L3-13, этап E3 плана SDD v2.0.0); трек — `30-planning.md` §Sprint 23–25 + §Трек SDD v2.0.0. *Строка «Итого» пересчитана по факту таблицы 2026-12-14 (скрипт-сверка: `git grep -c -E "^\| G-[0-9]+ \|" -- .gigacode/rules/20-scope.md`).*
+**Итого:** 36 gaps (14 CLOSED, 20 PENDING, 2 IN PROGRESS — G-35, G-37, 162 SP total). Основание строк G-26…G-34: ADR-014/ADR-015 (L3-6…L3-9); основание G-35…G-37: ADR-019/ADR-018/ADR-020 (L3-10…L3-13, этап E3 плана SDD v2.0.0); трек — `30-planning.md` §Sprint 23–25 + §Трек SDD v2.0.0. *Строка «Итого» пересчитана по факту таблицы 2026-12-14 (скрипт-сверка: `git grep -c -E "^\| G-[0-9]+ \|" -- .gigacode/rules/20-scope.md`).*
 
 ## User Stories (выборка EP-01)
 
