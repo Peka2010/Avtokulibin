@@ -1,24 +1,33 @@
 # Google Play Store Preparation — Android
 
 **Дата:** 2026-10-23  
-**Статус:** ✅ Код готов → ⏳ Ожидание внешних настроек  
+**Редакция ADR-014 (2026-12-14):** сборка и подпись Android — EAS (локальная сборка на Windows — опция). Нативная Android-реализация — **архив**: трек-ветка `src/mobile` (тег `mobile-native-final`), reference-only, не поддерживается.  
+**Статус:** ⏳ RN-контур не начат (G-26…G-29, Sprint 24) → далее ⏳ внешние настройки (Google Play Console, EAS credentials)  
 
 ---
 
 ## 1. Статус кода
 
-| Компонент | Статус | Детали |
-|-----------|--------|--------|
-| Jetpack Compose UI | ✅ COMPLETE | Все экраны реализованы |
-| Architecture | ✅ COMPLETE | MVVM + Hilt DI + Navigation |
-| Offline caching | ✅ COMPLETE | Room DB + OfflineSync + WorkManager |
-| SSE streaming | ✅ COMPLETE | Reconnection с exponential backoff |
-| UI тесты | ✅ COMPLETE | 5 instrumented test files |
-| Deep links | ✅ COMPLETE | NavHost + Intent handling |
+### 1.1 RN-контур — активный трек (`src/mobile-rn`)
+
+| Компонент | Статус | Примечание |
+|-----------|--------|------------|
+| Expo-скелет (expo-router, auth + nav) | 🔴 NOT STARTED | G-26, Sprint 24 |
+| api-client + SSE (ADR-013) | 🔴 NOT STARTED | G-27, Sprint 24 |
+| Экраны auth / garage / diagnosis | 🔴 NOT STARTED | G-28, Sprint 24; остальные экраны — следующими волнами |
+| Тесты: Jest + @testing-library/react-native | 🔴 NOT STARTED | coverage ≥ 80% (`50-testing.md`, ADR-014) |
+| Deep links | 🔴 NOT STARTED | Intent filters + `assetlinks.json` на стороне домена; оверрайд `specs/screens/*/android/spec.md` |
+| Push (FCM) | 🔴 NOT STARTED | EAS Push |
+| EAS build profiles / AAB | 🔴 NOT STARTED | G-29 |
+| Offline caching | 🔴 PENDING | G-12 (backend-поддержка не реализована) |
 | App icon | 🔴 MISSING | Требуется создание (1024x1024) |
 | Screenshots | 🔴 MISSING | Требуется создание (множество размеров) |
 | Privacy policy URL | ⚠️ DRAFT | См. PRIVACY-POLICY.md (root) |
-| Signing key (Keystore) | 🔴 MISSING | Требуется создание |
+| Keystore / signing | 🔴 MISSING | выпускается и хранится в EAS credentials (G-31) |
+
+### 1.2 Нативный контур — АРХИВ (reference-only)
+
+Состояние до ADR-014 (Compose UI, MVVM + DI + навигация, офлайн-кэш и фоновые задачи, SSE с exponential backoff, instrumented UI-тесты, deep links) — **✅ COMPLETE в архивной ветке** `src/mobile` (тег `mobile-native-final`). Поддержка и доработки не ведутся; объём переносится на RN по спекам (G-28).
 
 ---
 
@@ -156,8 +165,8 @@ eas build -p android --profile production   # готовый AAB из EAS
 
 | Параметр | Значение |
 |----------|----------|
-| minSdk | 24 (Android 7.0) |
-| targetSdk | 34 (Android 14) |
+| minSdk | 24 (Android 7.0) — значение Expo SDK (`app.json`, ADR-014) |
+| targetSdk | 34 (Android 14) — значение Expo SDK (`app.json`, ADR-014) |
 | compileSdk | 34 |
 | NDK | Не требуется |
 | ABI | arm64-v8a, armeabi-v7a, x86_64 (standard AAB split) |
@@ -186,6 +195,6 @@ eas build -p android --profile production   # готовый AAB из EAS
 
 ---
 
-> **Готовность:** ✅ Код готов к публикации  
+> **Готовность:** ⏳ RN-клиент не начат (G-26…G-29, Sprint 24) — публикация невозможна до готовности кода  
 > **Блокер:** 🔴 Google Play Developer Account ($25, ~3 days)  
 > **Оценка после блокера:** 2-3 days для создания keystore + скриншотов + submission

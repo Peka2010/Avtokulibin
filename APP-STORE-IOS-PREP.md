@@ -1,28 +1,40 @@
 # App Store Preparation — iOS
 
 **Дата:** 2026-10-23  
-**Статус:** ✅ Код готов → ⏳ Ожидание внешних настроек  
+**Редакция ADR-014 (2026-12-14):** публикация iOS — через EAS (cloud macOS, Mac не требуется). Нативная iOS-реализация — **архив**: трек-ветка `src/mobile` (тег `mobile-native-final`), reference-only, не поддерживается.  
+**Статус:** ⏳ RN-контур не начат (G-26…G-29, Sprint 24) → далее ⏳ внешние настройки (Apple Developer Account, EAS credentials)  
 
 ---
 
 ## 1. Статус кода
 
-| Компонент | Статус | Детали |
-|-----------|--------|--------|
-| SwiftUI UI | ✅ COMPLETE | 20 экранов реализованы |
-| MVVM архитектура | ✅ COMPLETE | ViewModels, Services, Models |
-| Offline caching | ✅ COMPLETE | Core Data + OfflineSync + NWPathMonitor |
-| SSE streaming | ✅ COMPLETE | Reconnection с exponential backoff |
-| UI тесты | ✅ COMPLETE | 5 test files (AutoKulibinUITests/) |
-| Shared code | ✅ COMPLETE | Design tokens, Models, Network, CoreData |
+### 1.1 RN-контур — активный трек (`src/mobile-rn`)
+
+| Компонент | Статус | Примечание |
+|-----------|--------|------------|
+| Expo-скелет (expo-router, auth + nav) | 🔴 NOT STARTED | G-26, Sprint 24 |
+| api-client + SSE (ADR-013) | 🔴 NOT STARTED | G-27, Sprint 24 |
+| Экраны auth / garage / diagnosis | 🔴 NOT STARTED | G-28, Sprint 24; остальные экраны — следующими волнами |
+| Тесты: Jest + @testing-library/react-native | 🔴 NOT STARTED | coverage ≥ 80% (`50-testing.md`, ADR-014) |
+| EAS build profiles (development/preview/production) | 🔴 NOT STARTED | G-29 |
+| Push (APNs) | 🔴 NOT STARTED | EAS Push; оверрайд `specs/screens/*/ios/spec.md` |
+| Offline caching | 🔴 PENDING | G-12 (backend-поддержка не реализована) |
 | App icon | 🔴 MISSING | Требуется создание |
 | Screenshots | 🔴 MISSING | Требуется создание (6.5", 6.7", iPad) |
 | Preview image | 🔴 MISSING | Требуется для App Store |
 | Privacy policy URL | ⚠️ DRAFT | См. PRIVACY-POLICY.md (root) |
 
-### 20 реализованных экранов
+### 1.2 Нативный контур — АРХИВ (reference-only)
 
-| # | Экран | Файл | Статус |
+Состояние до ADR-014: 20 экранов, MVVM, офлайн-кэш, SSE с exponential backoff, UI-тесты, shared-слой (токены, модели, сеть, локальное хранилище) — **✅ COMPLETE в архивной ветке** `src/mobile` (тег `mobile-native-final`). Поддержка и доработки не ведутся; реестр ниже используется как трассировка объёма при переносе экранов (G-28).
+| App icon | 🔴 MISSING | Требуется создание |
+| Screenshots | 🔴 MISSING | Требуется создание (6.5", 6.7", iPad) |
+| Preview image | 🔴 MISSING | Требуется для App Store |
+| Privacy policy URL | ⚠️ DRAFT | См. PRIVACY-POLICY.md (root) |
+
+### 1.2.1 Экраны нативной реализации (архив; переносятся на RN — G-28)
+
+| # | Экран | Файл (в `src/mobile/ios/`) | Статус |
 |---|-------|------|--------|
 | 1 | LoginView | `Auth/LoginView.swift` | ✅ |
 | 2 | SMSCodeInputView | `Auth/SMSCodeInputView.swift` | ✅ |
@@ -83,7 +95,7 @@
   - [ ] `NSFaceIDUsageDescription` (опционально)
   - [ ] `Privacy - Traffic Description` (для App Store review)
 - [ ] App Icon (1024x1024)
-- [ ] Launch screen (не обязателен для SwiftUI)
+- [ ] Splash screen: `expo-splash-screen` (конфиг в `app.json` / EAS)
 - [ ] Expo-проект: `app.json`/`app.config.ts`, `eas.json` (profiles: development/preview/production) — ADR-014
 - [ ] Version bump: 1.0.0 (1)
 
@@ -172,7 +184,7 @@
 
 | Параметр | Значение |
 |----------|----------|
-| Deployment Target | iOS 16.0 (SwiftUI, Core Data) |
+| Мин. версия ОС | iOS 15.1 (Expo SDK — ADR-014; значение в `specs/screens/*/ios/spec.md`) |
 | Architectures | arm64 |
 | Supported devices | iPhone (все современные) |
 | Languages | Russian (EN — опционально) |
@@ -189,6 +201,6 @@
 
 ---
 
-> **Готовность:** ✅ Код готов к публикации  
+> **Готовность:** ⏳ RN-клиент не начат (G-26…G-29, Sprint 24) — публикация невозможна до готовности кода  
 > **Блокер:** 🔴 Apple Developer Account (1 week setup)  
 > **Оценка после блокера:** 2-3 days для настройки EAS credentials + скриншотов + submission (ADR-014)
