@@ -13,7 +13,7 @@
 | Ярус | Имя | Версия | Носители (единственные источники) |
 |---|---|---|---|
 | Process | `autokulibin-sdd/process` | 2.0.0 | `.gigacode/rules/00-project.md`, `10-roles.md`, `12-binding.md`, `20-scope.md`, `30-planning.md`, `40-workflow.md`, `50-testing.md`, `60-defects.md`, `70-techdebt.md`, `80-escalation.md`, `90-retrospective.md` |
-| Specification | `autokulibin-sdd/spec` | 1.2.0 | `open-spec.json`, каталог `specs/` (этап E4 — перенос в `main`), `specs/changes/` |
+| Specification | `autokulibin-sdd/spec` | 1.2.0 — целевая; фактически в репозитории **1.1.0**, повышение вместе с переносом `specs/` и созданием `specs/changes/` на этапе E4 | `open-spec.json`, каталог `specs/` (этап E4 — перенос в `main`), `specs/changes/` |
 | Execution runtime | `autokulibin-sdd/runtime` | 1.0.0 | `.gigacode/rules/13-runtime.md`, `.gigacode/rules/14-reglament.md`, `.gitverse/workflows/`, `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `docs/agent-queue/`, `docs/agent-runs/` |
 
 ## Слои управления (что чем является)
@@ -40,9 +40,23 @@
 
 ## Проверка консистентности манифеста
 
-1. Версия яруса Specification в этом файле = `version` в `open-spec.json`.
-2. Все пути из колонок «Носители» существуют (`scripts/audit-rules-pointers.ps1`, вводится этапом E3/TD-19).
+1. Версия яруса Specification в этом файле = `version` в `open-spec.json`; до этапа E4 допускается расхождение 1.2.0 (целевая) ↔ 1.1.0 (факт), оно помечено в таблице ярусов.
+2. Все пути из колонок «Носители» существуют (`scripts/audit-rules-pointers.ps1` — вводится этапами E3/E9, TD-19). Плановые носители до своего этапа помечены ниже и не считаются нарушением.
 3. Каждый файл правил имеет привязку «правило ↔ артефакт ↔ роль» в `12-binding.md` (RULE-BIND-01…04).
-4. Профили ролей `10-roles.md` ↔ `docs/agent-profiles/AGENT-*.md` — 18 к 18 (счётчик переноса: `docs/archive/reorg-2026-12/scope.md` §5).
+4. Профили ролей `10-roles.md` ↔ `docs/agent-profiles/AGENT-*.md` — 18 к 18 (счётчик переноса: `docs/archive/reorg-2026-12/scope.md` §5) — подтверждено коммитом `c06f5c2`.
+
+### Статус плановых носителей (ещё не созданы — это ожидаемое состояние, а не dangling)
+
+| Путь | Создаётся |
+|---|---|
+| `docs/agent-queue/{backlog,claimed,blocked,done}/` | этап E5, задача G-35 |
+| `docs/agent-runs/` | этап E5 (первая джоба) |
+| `docs/escalations/` | первый спор (механика описана в `14-reglament.md` §14.4) |
+| `skills/`, `scripts/queue-claim.ps1`, `scripts/queue-release.ps1` | этап E5, G-35 |
+| `infrastructure/SECRETS-REGISTRY.md` | этап E5, TD-20 |
+| `scripts/collect-usage.ps1`, `logs/sources/` | этап E8, TD-16 |
+| `scripts/mirror-sync.ps1`, S3-префикс снапшотов | этап E6, G-37/TD-21 |
+| `specs/` и `specs/changes/` в `main`, `open-spec.json` v1.2.0 | этап E4, ADR-017 |
+| `scripts/audit-rules-pointers.ps1` | этап E3/E9, TD-19 |
 
 **Связанные файлы:** `13-runtime.md`, `14-reglament.md`, `ADR-INDEX.md` (ADR-017…ADR-021), `docs/why/sdd-v2-boundaries.md`

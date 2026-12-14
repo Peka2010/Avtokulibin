@@ -4,3 +4,4 @@ session_date,task_ids,note
 2026-12-13,"B-BUG-56,TD-17,TD-18","S86 — MCP GitVerse: корень enabled=false, ротация токена, B-BUG-56 VERIFIED (SP=1); TD-17 хук RULE-5 (SP=2), TD-18 IDE-файлы (SP=1) — Sprint 23=25 SP"
 2026-12-13,"L3-8,ADR-014","S87 — зона 6: specs → RN-оверрайды (9 экранов × ios/android + shared + шаблоны + open-spec v1.1.0); RULE-15.1/15.2/15.3 автономия (PO)"
 2026-12-14,"ADR-014,PLAN-RN-zone9","S88 — зона 9 плана RN-миграции закрыта: grep-аудит live-артефактов violations=0 (scripts/audit-rn-native-mentions.ps1); правки design-документов 895160b, APP-STORE-*-PREP 963a7b6, overview+MKTG 301789b; SP=0 — артефактная валидация, не gap"
+2026-12-14,"ADR-017,ADR-018,ADR-019,ADR-020,ADR-021,G-35,G-36,G-37,TD-19,TD-20,TD-21,B-BUG-57","S88 — этапы E0–E3 плана SDD v2.0.0: framework.md, 13-runtime.md, 14-reglament.md, перенос профилей 001–012, правки правил 00…90, ворота спринта, CI-гейты, протокол конфликта, гейты 90.5/90.6; SP=16 из 39"
