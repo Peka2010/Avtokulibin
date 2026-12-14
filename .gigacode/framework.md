@@ -1,0 +1,48 @@
+# Манифест фреймворка `autokulibin-sdd`
+
+**Версия фреймворка:** 2.0.0
+**Дата:** 2026-12-14 (Session 88)
+**Статус:** ✅ ACTIVE (решение Human PO: утверждён план `.gigacode/plans/1797234206603-glowing-moon.plan.md`, этап E2)
+**Владелец:** Process-Owner (90) + Architect (00)
+
+> Файл-манифест: только ярусы, версии и носители. Содержание правил здесь НЕ дублируется (RULE-7).
+> Предыстория иерархии: `docs/why/sdd-v2-boundaries.md`; порядок появления — `docs/archive/reorg-2026-12/scope.md`.
+
+## Ярусы
+
+| Ярус | Имя | Версия | Носители (единственные источники) |
+|---|---|---|---|
+| Process | `autokulibin-sdd/process` | 2.0.0 | `.gigacode/rules/00-project.md`, `10-roles.md`, `12-binding.md`, `20-scope.md`, `30-planning.md`, `40-workflow.md`, `50-testing.md`, `60-defects.md`, `70-techdebt.md`, `80-escalation.md`, `90-retrospective.md` |
+| Specification | `autokulibin-sdd/spec` | 1.2.0 | `open-spec.json`, каталог `specs/` (этап E4 — перенос в `main`), `specs/changes/` |
+| Execution runtime | `autokulibin-sdd/runtime` | 1.0.0 | `.gigacode/rules/13-runtime.md`, `.gigacode/rules/14-reglament.md`, `.gitverse/workflows/`, `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `docs/agent-queue/`, `docs/agent-runs/` |
+
+## Слои управления (что чем является)
+
+| Слой | Артефакт | Правовой статус |
+|---|---|---|
+| Норма процесса | `.gigacode/rules/*` | обязательна; изменение — по RULE-14/RULE-15.2 и гейту 90.2 (правило + `docs/why/`) |
+| Конфигурация SDD | `open-spec.json` | машиночитаемая деталь RULE-6, не человекочитаемое правило (RULE-7) |
+| Контракт ролей | `10-roles.md` + профили `docs/agent-profiles/AGENT-*.md` | профиль — реализация роли, не источник нормы |
+| Доказательства гейтов | `Fazy/2-Implementation/2.5-Design-Approval/`, `docs/agent-runs/`, `docs/escalations/` | live-ref: подтверждают факт, норму не задают |
+| История | `docs/archive/**` (в т.ч. `rules-pre-reorg/`, `legacy/`, `checkpoint-history.md`) | read-only / append-only (для истории чекпоинта) |
+| Легаси мультиагентной команды 2026-09…10 | `Multiagentnaya-komanda/`, `Fazy/2-…/WORK-PROCESSES-v1.0.md`, `ROLE-INSTRUCTIONS-v1.0.md` | **не норма**: источник происхождения и reference; перенесено в `docs/agent-profiles/` (E1), live-копии удаляются на E7 (ADR-021) |
+| Архитектурные решения | `ADR-INDEX.md` | единственный индекс ADR; отдельные файлы `ADR-NNN-*.md` в репозитории не ведутся (конвенция зафиксирована здесь) |
+
+## Версионирование
+
+| Событие | Изменение версии |
+|---|---|
+| правка формулировок правила без смены semantics | `x.y.(z+1)` яруса |
+| новое/изменённое правило, новая роль, новый гейт | `x.(y+1).z` яруса |
+| смена архитектуры, границ или модели исполнения (ADR) | `(x+1).0.0` фреймворка |
+
+Каждое изменение версии фиксируется: коммит в правилах + запись в `docs/archive/checkpoint-history.md` + (для архитектуры) ADR в `ADR-INDEX.md` + rationale в `docs/why/` (гейт 90.2).
+
+## Проверка консистентности манифеста
+
+1. Версия яруса Specification в этом файле = `version` в `open-spec.json`.
+2. Все пути из колонок «Носители» существуют (`scripts/audit-rules-pointers.ps1`, вводится этапом E3/TD-19).
+3. Каждый файл правил имеет привязку «правило ↔ артефакт ↔ роль» в `12-binding.md` (RULE-BIND-01…04).
+4. Профили ролей `10-roles.md` ↔ `docs/agent-profiles/AGENT-*.md` — 18 к 18 (счётчик переноса: `docs/archive/reorg-2026-12/scope.md` §5).
+
+**Связанные файлы:** `13-runtime.md`, `14-reglament.md`, `ADR-INDEX.md` (ADR-017…ADR-021), `docs/why/sdd-v2-boundaries.md`
