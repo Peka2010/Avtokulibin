@@ -17,6 +17,14 @@ dangling=3 moved=62 shortref=70 ok=325 planned=49 track=0 external=9 hub=absent(
 
 Скан: 18 носителей — `README.md`, `ADR-INDEX.md`, `specs/INDEX.md`, `.gigacode/framework.md`, `.gigacode/rules/*.md` (11), проверка `NAVIGACIYA.md` (появится в Z3).
 
+**После зоны Z4 (2026-12-15) — целевое состояние достигнуто:**
+
+```
+dangling=0 moved=31 shortref=70 ok=454 planned=75 track=0 external=9 hub=ok carrier-maps=1
+```
+
+Машиночитаемые строки — это журнал снимков; `-Baseline` сравнивает с последней строкой, поэтому дальнейший рост `dangling` валит гейт.
+
 ## Классификация (что означает каждая категория)
 
 | Категория | Смысл | Влияние на гейт |
@@ -29,13 +37,13 @@ dangling=3 moved=62 shortref=70 ok=325 planned=49 track=0 external=9 hub=absent(
 | `moved` | ссылка с каталогом, каталог больше не существует; файл найден в `backups/` или `docs/archive/` → устаревший указатель | нет на этом этапе; чинится в Z4/TD-19 |
 | `dangling` | не найдено нигде | **да**: `-FailOnLiveDangling` → exit 2; рост против этого baseline → exit 2 |
 
-## Три оставшихся dangling (к закрытию в Z4)
+## Три dangling снимка Z2 и как они закрыты в Z4
 
 | Носитель | Указатель | Статус |
 |---|---|---|
-| `.gigacode/rules/00-project.md` | `ROADMAP-18-MONTH.md` (строка RULE-7 «Roadmap») | подтверждено ревизией 2026-12-15: файла нет ни в `main`, ни в трек-ветках; заменить на `Fazy/0-Analiz/04-Roadmap.md` + `Fazy/2-Implementation/ROADMAP-WEB-VERSION.md` |
-| `.gigacode/rules/70-techdebt.md` | `ROADMAP-18-MONTH.md` | то же (указатель в шапке-источнике) |
-| `README.md` | `PROJECT-CONTEXT.md` | файл выведен из репозитория (был `.bak`, удалён на E7); ссылка помечена deprecated — снять в Z4 |
+| `.gigacode/rules/00-project.md` | `ROADMAP-18-MONTH.md` (строка RULE-7 «Roadmap») | **закрыто Z4**: строка переписана на `Fazy/0-Analiz/04-Roadmap.md` + `Fazy/2-Implementation/ROADMAP-WEB-VERSION.md`; там же уточнён живой носитель архитектуры — `specs/api/` (ADR-017) |
+| `.gigacode/rules/70-techdebt.md` | `ROADMAP-18-MONTH.md` | **закрыто Z4**: в формулировке TD-22 имя отсутствующего файла не воспроизводится (иначе собственный комментарий становился висячим указателем) |
+| `README.md` | `PROJECT-CONTEXT.md` | **закрыто Z4**: строка Context заменена на хаб `NAVIGACIYA.md`; удалены блок «Current Sprint Summary (Session 76)», «Gaps Fixed 19/24», «TD 11 SP Legacy + 29 SP Preventive» (RULE-7, RULE-11) |
 
 ## Проверка зондом (50-testing)
 

@@ -21,11 +21,11 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 |----------|----------|
 | **Checkpoint** | [PROJECT-CHECKPOINT.md](PROJECT-CHECKPOINT.md) — единый чекпоинт состояния проекта (RULE-3/RULE-11), архитектура v16.0 |
 | **Master Plan** | [PROJECT-MASTER-PLAN-v1.0.md](PROJECT-MASTER-PLAN-v1.0.md) — Sprint 21-25 plan |
-| **Context** | [PROJECT-CONTEXT.md.bak](PROJECT-CONTEXT.md.bak) — [deprecated] — Project overview + quick links |
+| **Навигация (хаб)** | [NAVIGACIYA.md](NAVIGACIYA.md) — единая точка входа «где искать»: ярусы, частотность, роли, тематические матрицы, ветки, чем проверяется |
 | **Index** | [PROJECT-INDEX.md](PROJECT-INDEX.md) — ⚠️ устаревший навигатор 2026-11-13: содержит несуществующие пути (`DEV-CHECKPOINT.md`, `track/development`); вывод из live — трек SDD v2.1.0 (зона Z6) |
-| **Навигация** | трек SDD v2.1.0 (Session 89): единый хаб `NAVIGACIYA.md` (вводится зоной Z3), валидатор `scripts/audit-rules-pointers.ps1`, гейт `nav-audit`; план-график — [.gigacode/plans/1797319661290-swift-lagoon.plan.md](.gigacode/plans/1797319661290-swift-lagoon.plan.md); карта носителей — RULE-7 |
+| **Навигация (план)** | трек SDD v2.1.0: хаб [NAVIGACIYA.md](NAVIGACIYA.md) (создан зоной Z3), валидатор `scripts/audit-rules-pointers.ps1` (Z2), гейт `nav-audit` (Z7); план-график — [.gigacode/plans/1797319661290-swift-lagoon.plan.md](.gigacode/plans/1797319661290-swift-lagoon.plan.md); карта носителей — RULE-7 |
 | **ADR** | [ADR-INDEX.md](ADR-INDEX.md) — Architecture Decision Records |
-| **Cross-Ref** | [CROSS-REFERENCE.md](CROSS-REFERENCE.md) — 150+ cross-links |
+| **Cross-Ref** | [CROSS-REFERENCE.md](CROSS-REFERENCE.md) — исторический индекс связей (v1.0, 2026-09-29): тематические матрицы перенесены в [NAVIGACIYA.md](NAVIGACIYA.md), вывод из live — зона Z6 |
 | **Specs** | [specs/INDEX.md](specs/INDEX.md) — ярус `autokulibin-sdd/spec` 1.2.0: 36 спеков (9 экранов × 4) + 4 шаблона; носитель — `main` (ADR-017, E4), change requests — [specs/changes/](specs/changes/README.md) |
 | **Rules** | [.gigacode/rules/](.gigacode/rules/00-project.md) — RULE-1…15; реестр носителей — [.gigacode/framework.md](.gigacode/framework.md) |
 | **Runtime** | [.gigacode/rules/13-runtime.md](.gigacode/rules/13-runtime.md) — реестр задач, статусы, Grade, SLA, границы автономии агентов |
@@ -47,24 +47,11 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 | **Phase 2.1: Procurement** | 🔴 PENDING | SMS/Payment/GigaChat keys, Domain, Hosting |
 | **Phase 3.0: PROМ MVP** | ⬜ PLANNED | Production deployment, App Stores |
 
-## Current Sprint Summary (Session 76)
+## Состояние — не в README
 
-| Metric | Status |
-|--------|--------|
-| **Total Sprints** | 21 (Sprint 0-21) |
-| **Total Story Points** | 137 SP delivered (Sprint 21 UX) |
-| **Tech Debt** | 11 SP Legacy + 29 SP Preventive |
-| **Gaps Fixed** | 19/24 (79%) |
-| **Next Step** | Phase 2: Procurement (PO-1 to PO-4) |
-
-### Sprint 21 Deliverables (UX Fixes & Alignment)
-
-| ID | Task | Description | Status |
-|----|------|-------------|:------:|
-| G-23 | Nav shell | Sidebar → bottom tabs (5 tabs) | ✅ |
-| G-24 | Diagnosis chips | Static → dynamic tags | ✅ |
-| B-BUG-41..46 | Dashboard bugs | Engine field, error banner, colors | ✅ |
-| UX Polish | Loading/Empty states | Global UX improvements | ✅ |
+Спринты, gaps, техдолг, дефекты и метрики ведутся в [PROJECT-CHECKPOINT.md](PROJECT-CHECKPOINT.md) (RULE-11),
+план работ — [.gigacode/rules/30-planning.md](.gigacode/rules/30-planning.md), навигация по артефактам —
+[NAVIGACIYA.md](NAVIGACIYA.md). README не дублирует состояние и списки артефактов (RULE-7).
 
 ## Directory Structure
 

@@ -205,7 +205,7 @@ if ($hubStatus -like 'missing=*') { if ($exit -eq 0) { $exit = 3 } }
 
 if ($Baseline) {
     if (Test-Path -LiteralPath $Baseline) {
-        $prev = (Select-String -LiteralPath $Baseline -Pattern 'dangling=(\d+)' | Select-Object -Last 1)
+        $prev = (Select-String -LiteralPath $Baseline -Pattern '^dangling=(\d+)' | Select-Object -Last 1)
         if ($prev) {
             $prevN = [int]$prev.Matches[0].Groups[1].Value
             if ($result.dangling -gt $prevN) {

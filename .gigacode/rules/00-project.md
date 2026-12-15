@@ -1,7 +1,7 @@
 # 00 — Project: правила проекта, модель, границы
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Дата обновления:** 2026-12-14 (Session 88, этап E3 плана SDD v2.0.0: runtime-ярус, режим зеркала, спеки в `main`; rationale — `docs/why/sdd-v2-boundaries.md`)
+**Дата обновления:** 2026-12-15 (Session 89, зона Z4 плана SDD v2.1.0: RULE-7 пополнилась хабом навигации `NAVIGACIYA.md`, закрыт висячий указатель Roadmap, носитель архитектуры переведён в `specs/`; rationale — `docs/why/unified-navigation-hub.md`) · 2026-12-14 (Session 88, этап E3 плана SDD v2.0.0: runtime-ярус, режим зеркала, спеки в `main`; rationale — `docs/why/sdd-v2-boundaries.md`)
 **Источник:** `GIGACODE.md` (RULE-1…RULE-11), `PROJECT-CHECKPOINT.md` (RULE-3).
 
 ---
@@ -275,6 +275,8 @@
 | Mobile код (RN) | `src/mobile-rn/` (создаётся Sprint 24) | RN-Frontend (40) |
 | Профили агентов | `docs/agent-profiles/` | Architect (00) |
 | Манифест фреймворка | `.gigacode/framework.md` | Process-Owner (90) |
+| **Хаб навигации** | `NAVIGACIYA.md` — точка входа «где искать»; карта носителей остаётся здесь (RULE-7), хаб обязан с ней сверяться | Process-Owner (90) |
+| Контроль навигации | `scripts/audit-rules-pointers.ps1` + `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md` (гейт `nav-audit` — зона Z7) | Process-Owner (90), SRE-Engineer (45) |
 | Механика исполнения (runtime) | `.gigacode/rules/13-runtime.md` | SRE-Engineer (45) |
 | Регламент взаимодействия | `.gigacode/rules/14-reglament.md` | Process-Owner (90) |
 | Реестр задач агентов | `docs/agent-queue/` | Planner (30) |
@@ -283,13 +285,14 @@
 | Реестр секретов (без значений) | `infrastructure/SECRETS-REGISTRY.md` (TD-20) | SRE-Engineer (45) |
 | Смена модели | `docs/why/model-choice.md` | Human PO + Process-Owner |
 | Архив правил | `docs/archive/rules-pre-reorg/` | Process-Owner (90) |
+| Архив навигаторов | `docs/archive/legacy/navigators-2026-11/` (создаётся зоной Z6: `PROJECT-INDEX.md`, `PROJECT-CONTEXT-HUB.md`, `CROSS-REFERENCE.md`) | Process-Owner (90) |
 | GIGACODE.md (архив) | `docs/archive/rules-pre-reorg/GIGACODE.md` | Process-Owner (90) |
 | Продуктовые агенты | `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` | Architect (00) |
 | Sprints | `Sprints.md` | Planner (30) |
 | Баг-трекер (исторический) | `docs/archive/rules-pre-reorg/BUG-TRACKER.md` (активные дефекты — `60-defects.md`) | Tester (50) |
 | Master Plan | `PROJECT-MASTER-PLAN-v1.0.md` | Planner (30) |
-| Roadmap | `ROADMAP-18-MONTH.md` | Planner (30) |
-| Архитектура | `Fazy/1-Design/01-API-Contract.yaml` | Architect (00) |
+| Roadmap | `Fazy/0-Analiz/04-Roadmap.md`, `Fazy/2-Implementation/ROADMAP-WEB-VERSION.md` (отдельный месячный roadmap-файл в репозитории не ведётся — ранее указывался ошибочно) | Planner (30) |
+| Архитектура (живой контракт) | `specs/api/01-API-Contract.yaml`, `specs/data-model/` (носитель — `main`, ADR-017); исторический слой — `Fazy/1-Design/` | Architect (00) |
 | Прототип агентской команды (reference-only) | `docs/archive/legacy/multiagentnaya-komanda/` (live-каталог удалён на E7, ADR-021) | Implementer (40) |
 
 ---
