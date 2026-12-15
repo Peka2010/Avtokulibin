@@ -6,7 +6,7 @@ priority: medium
 depends_on: []
 spec: n/a
 status: done
-result_commit: "см. git log --oneline -- docs/agent-queue/blocked/PLAN-Z2-pointer-validator.md"
+result_commit: "8661db5"
 grade: good
 attempt: 1
 closed_at: "2026-12-15"
