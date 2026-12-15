@@ -1,7 +1,7 @@
 # 30 — Planning: порядок планирования
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Дата обновления:** 2026-12-14 (Session 88, E3 — §Ворота спринта из legacy РЕГЛАМЕНТa §8 и §Трек SDD v2.0.0)
+**Дата обновления:** 2026-12-15 (Session 89 — L3-10 исполнено: RN-блок остаётся в Sprint 24, хвост SDD v2.0.0 (E5/E6/E8/E9) перенесён в Sprint 25–26; статусы E3/E4/E7 приведены к факту `80-escalation.md`) · 2026-12-14 (Session 88, E3 — §Ворота спринта из legacy РЕГЛАМЕНТa §8 и §Трек SDD v2.0.0)
 **Источник:** `Sprints.md` (Sprint 0-21), `Fazy/0-Analiz/03-Sprint-Plan-and-RICE.md` (RICE-методика), `SPRINT-IMPLEMENTATION-PLAN.md` (Sprint 17-19). Данные Sprint 0–21/RICE/IMPLEMENTATION-PLAN — артефакт в репозитории, не тело файла.
 
 ---
@@ -34,7 +34,9 @@
 
 ## Спринт-трек 23–25: RN-миграция + инфраструктура (Session 84, v1.9)
 
-> Основание: ADR-014 (RN+Expo, Accepted), ADR-015 (инфраструктура, Proposed — до гейта 0.8), gaps G-26…G-34 (`20-scope.md`), L3-6…L3-9. Sprint 22 без изменений (TD 15 SP). Ёмкость 25–30 SP, доля TD/Infra 20–40% (RULE-8). План-график: `.gigacode/plans/1797073988139-tidy-moon.plan.md`.
+> Основание: ADR-014 (RN+Expo, Accepted), ADR-015 (инфраструктура, Proposed — см. L3-9 и gap G-39), gaps G-26…G-34 (`20-scope.md`), L3-6…L3-9. Sprint 22 без изменений (TD 15 SP). Ёмкость 25–30 SP, доля TD/Infra 20–40% (RULE-8). План-график: `.gigacode/plans/1797073988139-tidy-moon.plan.md`.
+>
+> **Размещение по спринтам — решение Human PO 2026-12-15 (L3-10):** RN-блок (21 SP) **не сдвигается** и остаётся в Sprint 24; хвост плана SDD v2.0.0 (E5, E6, E8, E9 ≈ 16 SP) перенесён в Sprint 25–26 как carry-over (секция §Sprint 25–26 ниже).
 
 ### Sprint 23 — Backend TD (19 SP, без изменений) + инфраструктурный хвост (11 SP) + TD-17/TD-18 (3 SP, Session 86)
 
@@ -54,7 +56,7 @@
 | G-28 Экраны auth / garage / diagnosis на RN | RN-Frontend + Tester | 8 | по shared-spec + оверрайдам ios/android; Jest ≥ 80% |
 | G-29 EAS Build/Submit конвейер + store-listing | RN-Frontend + Release-Manager | 3 | internal testflight / closed track Play |
 
-> Содержание Sprint 24 по исходному плану (E-4) → **Sprint 25** (L3-6).
+> Содержание Sprint 24 по исходному плану (E-4) → **Sprint 25** (L3-6). Решение PO 2026-12-15: объём Sprint 24 (G-31, G-26…G-29) остаётся без изменений; G-31 — блокер старта блока (аккаунты/EAS открывает PO).
 
 ### Sprint 25+ — E-4 + прод-контур (16 SP infra)
 
@@ -65,6 +67,17 @@
 | E-4 (перенесённое содержание Sprint 24) | по исходному плану | — |
 
 **Правила трека:** задачи > 8 SP не дробить здесь — декомпозиция на шаге 1 цикла `40-workflow` при открытии спринта; статусы gaps ведёт `20-scope.md`; при срыве G-30/G-31 — эскалация L2 (Planner + Architect), при срыве срока контракта cloud.ru — L3 (бюджет/сроки).
+
+### Sprint 25–26 — carry-over хвоста SDD v2.0.0 (решение PO 2026-12-15, L3-10)
+
+| Задача | Owner | SP | Спринт | Примечание |
+|--------|-------|:--:|:------:|------------|
+| E5 CI: пайплайны + self-hosted runner + секреты (G-35, G-36, TD-20) | SRE + Release-Manager | 8 | 25–26 | блокер — не бюджет, а отсутствие раннера: развёртывание по проекту архитектуры инфраструктуры (`G-39`, задача `PLAN-G39`) |
+| E6 зеркало + S3, финализация без рабочего дерева (G-37, TD-21) | SRE + Process-Owner | 3 | 25–26 | расписание `mirror-backup` — после G-36; **`untrack backups/` не исполняется** (команда PO по L3-12 не выдана) |
+| E8 метрики headless (TD-16, M11–M14) | Process-Owner + Data-Engineer | 3 | 26 | после E5 |
+| E9 валидация, ретро, финализация трека SDD v2.0.0 | Process-Owner + Tester | 2 | 26 | после E5/E6/E8 |
+
+Итого carry-over: 16 SP в Sprint 25–26. Ёмкость Sprint 25 = G-32/G-33 (16 SP) − часть, переносимая на 26 при переполнении (фиксация carry-over обязательна, RULE-8); Sprint 26 открывается под процессный трк (см. §Трек SDD v2.1.0, когда будет заведён).
 
 ## Данные Sprint 0–21 / RICE / IMPLEMENTATION-PLAN
 
@@ -85,22 +98,22 @@
 
 ## Трек SDD v2.0.0 (этапы E0…E9, Session 88)
 
-> План-график: `.gigacode/plans/1797234206603-glowing-moon.plan.md`. Носители нового яруса: `.gigacode/framework.md`, `13-runtime.md`, `14-reglament.md`. Ёмкость трека ≈ 39 SP — размещение ниже требует решения PO по коллизии с RN-блоком (L3-10).
+> План-график: `.gigacode/plans/1797234206603-glowing-moon.plan.md`. Носители нового яруса: `.gigacode/framework.md`, `13-runtime.md`, `14-reglament.md`. Ёмкость трека ≈ 39 SP. **Размещение утверждено PO 2026-12-15 (L3-10):** E0–E4 и E7 закрыты в Sprint 23–24, хвост E5/E6/E8/E9 → Sprint 25–26 (см. §Sprint 25–26 выше).
 
 | Этап | SP | Владелец | Спринт | Статус |
 |---|:--:|---|---|---|
 | E0 пре-флайт (тег `pre-sdd-v2`, реестр переноса, B-BUG-57) | 2 | Process-Owner | 23 | ✅ `3fbaff9` |
 | E1 перенос профилей 001–012 + легаси-документов | 3 | Architect | 23 | ✅ `c06f5c2` |
 | E2 framework.md + 13-runtime + 14-reglament + ADR-017…021 + why | 5 | Architect + Process-Owner | 23 | ✅ `19d4331` |
-| E3 правки правил 00…90 | 6 | Process-Owner | 23–24 | 🟡 выполняется (`f6b449c`, `2db0e7b`, `20fb570`, …) |
-| E4 `specs/` в main + `specs/changes/` + open-spec v1.2.0 + README | 5 | Architect + RN-Frontend | 24 | ⏳ команда PO (L3-13) |
-| E5 CI: пайплайны + self-hosted runner + секреты (G-35, G-36, TD-20) | 8 | SRE + Release-Manager | 24–25 | ⏳ блокер: гейт 0.8 (L3-9) |
-| E6 зеркало + S3, untrack `backups/`, финализация без рабочего дерева (G-37, TD-21) | 3 | SRE + Process-Owner | 24–25 | ⏳ команда PO (L3-12) |
-| E7 DaT легаси после верификации (ADR-021) | 2 | Process-Owner | 25 | ⏳ команда PO (L3-11) |
-| E8 метрики headless (TD-16, M11–M14) | 3 | Process-Owner + Data-Engineer | 24 | ⏳ после E5 |
-| E9 валидация, ретро, финализация | 2 | Process-Owner + Tester | 25 | ⏳ |
+| E3 правки правил 00…90 | 6 | Process-Owner | 23–24 | ✅ исполнено (Session 88; `f6b449c`, `2db0e7b`, `20fb570`, …) |
+| E4 `specs/` в main + `specs/changes/` + open-spec v1.2.0 + README | 5 | Architect + RN-Frontend | 24 | ✅ исполнено 2026-12-14 (L3-13; 46 путей в `main`, `open-spec.json` v1.2.0) |
+| E5 CI: пайплайны + self-hosted runner + секреты (G-35, G-36, TD-20) | 8 | SRE + Release-Manager | 25–26 | ⏳ carry-over (L3-10); блокер — раннер G-36, вводится проектом архитектуры инфраструктуры `G-39` (бюджет — зона PO, вне задач агента) |
+| E6 зеркало + S3, финализация без рабочего дерева (G-37, TD-21) | 3 | SRE + Process-Owner | 25–26 | ⏳ carry-over; расписание `mirror-backup` — после G-36; **untrack `backups/` вынесен из объёма** (команда PO по L3-12 не выдана) |
+| E7 DaT легаси после верификации (ADR-021) | 2 | Process-Owner | 25 | ✅ исполнено 2026-12-14 (L3-11; гейт `verify-legacy-archive.ps1 -PostDat` → 80/80) |
+| E8 метрики headless (TD-16, M11–M14) | 3 | Process-Owner + Data-Engineer | 26 | ⏳ carry-over после E5 |
+| E9 валидация, ретро, финализация | 2 | Process-Owner + Tester | 26 | ⏳ carry-over |
 
-Правила трека: задачи E-серии не создают gaps сверх заведённых (G-35…G-37); срыв E5 из-за отсутствия бюджета ⇒ эскалация L3-9; срыв E4/E6/E7 без команды PO ⇒ работы не выполняются (RULE-15.2).
+Правила трека: задачи E-серии не создают gaps сверх заведённых (G-35…G-37, с 2026-12-15 — также G-39); срыв E5 ⇒ эскалация L2 (раннер/инфраструктура), финансовая часть — L3-9/P10 только за PO; срыв E6 без команды PO ⇒ работы не выполняются (RULE-15.2).
 
 ---
 

@@ -1,7 +1,7 @@
 # 70 — Tech Debt: бэклог, оценка, закрытие
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Дата обновления:** 2026-12-14 (Session 88, E3 — TD-17 переформулирован на CI-гейты, добавлены TD-19…TD-21)
+**Дата обновления:** 2026-12-15 (Session 89 — TD-20: снята зависимость от B-BUG-57 (VERIFIED 2026-12-15); TD-21 / G-37: расписание `mirror-backup` отложено до G-36, `untrack backups/` — команда PO не выдана) · 2026-12-14 (Session 88, E3 — TD-17 переформулирован на CI-гейты, добавлены TD-19…TD-21)
 **Источник:** `TECHNICAL-DEBT-BACKLOG.md` (TD-01…TD-13), RULE-8 (20-40% спринта на TD).
 
 ---
@@ -24,10 +24,10 @@
 | TD-17 | RULE-5 Level-1 **перенесён с локального pre-commit хука на CI-гейты** (SDD v2.0.0 / ADR-020: машина — зеркало, поэтому хук на ней не носитель защиты). Нужно: пайплайны `.gitverse/workflows/` с блокирующими проверками protected-файлов (`src/web/index.html`, `src/backend/src/routers/*`, `specs/*`) + снапшот в S3/зеркало; локальный хук — опционально | `.gitverse/workflows/`, `scripts/` | 2 | 🟡 Переформулирован (E3) | 23 (зависит от G-36) |
 | TD-18 | Файлы IDE попадают в рабочее дерево: `.gigaide/gigaide.properties` переписывался индексацией при каждой паузе и коммитил timestamp-шум (6dcd2c1). Принято: `.gigaide/` в `.gitignore` + `git rm --cached` (Session 86); не закрыто — аналогичная ревизия прочих не-проектных файлов в индексе (в т.ч. `backups/**` — G-37) | `.gitignore`, индекс | 1 | 🟡 Частично | 23 |
 | TD-19 | Висячие указатели правил и README: `specs/INDEX.md` в main (появится на E4), «13 specs» vs «36 + 4 шаблона», `docs/archive/GIGACODE.md` (факт `rules-pre-reorg/`), `retrospective-sprint-1.md` путь, `BUG-TRACKER.md` в корне, Приложение D РЕГЛАМЕНТa (GIGACODE.md / Open-Spec v1.0.0 / `changes/CR-TEMPLATE.md` / «37 specs»), `docs/why/model-choice.md` (создан E2) | `README.md`, `.gigacode/rules/*`, `docs/agent-profiles/ROLE-ANALYSIS-v2.1.md` | 2 | 🟡 Частично (00/10/12/60 исправлены E3; README и Приложение D — E4/E7) | 24 |
-| TD-20 | Реестр секретов и доступов `infrastructure/SECRETS-REGISTRY.md` (имя, владелец-роль, способ выпуска, срок ротации — **без значений**); регламент ротации, проверка секретов в CI. Основание: B-BUG-56 (закрыт), B-BUG-57 (открыт), `13-runtime.md` §13.8 | `infrastructure/`, `.gitverse/workflows/` | 2 | 🟡 Частично (реестр создан 2026-12-14; CI-проверка — после G-36) | 24 |
-| TD-21 | Скрипт `scripts/mirror-sync.ps1`: `git clone --mirror`, `git bundle create`, загрузка снапшотов в S3 cloud.ru, проверка `bundle verify` и процедура восстановления `-Restore` (ADR-020, гейт 13.6 для зеркала) | `scripts/`, S3 | 2 | 🟡 Частично (скрипт создан и проверен Bundle/Verify/Restore 2026-12-14; S3-клиент и расписание — на раннере, G-36/E6) | 24 |
+| TD-20 | Реестр секретов и доступов `infrastructure/SECRETS-REGISTRY.md` (имя, владелец-роль, способ выпуска, срок ротации — **без значений**); регламент ротации, проверка секретов в CI. Основание: B-BUG-56 (VERIFIED), B-BUG-57 (**VERIFIED 2026-12-15** — ротация подтверждена PO), `13-runtime.md` §13.8 | `infrastructure/`, `.gitverse/workflows/` | 2 | 🟡 Частично (реестр создан 2026-12-14; CI-проверка — после G-36) | 24 |
+| TD-21 | Скрипт `scripts/mirror-sync.ps1`: `git clone --mirror`, `git bundle create`, загрузка снапшотов в S3 cloud.ru, проверка `bundle verify` и процедура восстановления `-Restore` (ADR-020, гейт 13.6 для зеркала) | `scripts/`, S3 | 2 | 🟡 Частично (скрипт создан, цикл Bundle/Verify/Restore проверен 2026-12-14; S3-клиент и **расписание — после G-36 (решение PO 2026-12-15, L3-12)**; `untrack backups/` — команда не выдана) | 24 |
 
-> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8 из 21; TD-17/TD-18 добавлены Session 86, TD-19…TD-21 — Session 88 этап E3). Открыто: 12 записей = 27 SP.
+> **Закрытые:** TD-01, TD-02, TD-03, TD-04, TD-06, TD-07, TD-09, TD-12 (8 из 21; TD-17/TD-18 добавлены Session 86, TD-19…TD-21 — Session 88 этап E3). Открыто: 12 записей = 27 SP. Изменений объёма 2026-12-15 нет; для TD-19 и TD-22 (заводится трком SDD v2.1.0, план `.gigacode/plans/1797319661290-swift-lagoon.plan.md`) согласовано распределение: валидатор `scripts/audit-rules-pointers.ps1` создаётся один раз в TD-22, TD-19 сводится к правкам текстов по его отчёту.
 
 ## Гейт: раз-в-спринт остаток
 
