@@ -285,7 +285,7 @@
 | Реестр секретов (без значений) | `infrastructure/SECRETS-REGISTRY.md` (TD-20) | SRE-Engineer (45) |
 | Смена модели | `docs/why/model-choice.md` | Human PO + Process-Owner |
 | Архив правил | `docs/archive/rules-pre-reorg/` | Process-Owner (90) |
-| Архив навигаторов | `docs/archive/legacy/navigators-2026-11/` (создаётся зоной Z6: `PROJECT-INDEX.md`, `PROJECT-CONTEXT-HUB.md`, `CROSS-REFERENCE.md`) | Process-Owner (90) |
+| Архив навигаторов | `docs/archive/legacy/navigators-2026-11/` (создан зоной Z6, 2026-12-15: `PROJECT-INDEX.md`, `PROJECT-CONTEXT-HUB.md`, `CROSS-REFERENCE.md`; перенос сверен `docs/archive/reorg-2026-12/navigators-move.md`, гейт `verify-legacy-archive.ps1 -Navigators`) | Process-Owner (90) |
 | GIGACODE.md (архив) | `docs/archive/rules-pre-reorg/GIGACODE.md` | Process-Owner (90) |
 | Продуктовые агенты | `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` | Architect (00) |
 | Sprints | `Sprints.md` | Planner (30) |
@@ -351,7 +351,7 @@
 | `Фазы/1-Design/` | `Fazy/1-Design/` |
 | `Мультиагентная-команда/` | `Multiagentnaya-komanda/` (с 2026-12-14 — `docs/archive/legacy/multiagentnaya-komanda/`) |
 
-**Исключения:** `.gitignore`, `.gigacode/`, `README.md`, URL внешних API, текстовое содержимое внутри файлов; историческое имя `Baza-znaniĭ-produkta/` (символ `ĭ`) не переименовывается: более 100 перекрёстных ссылок в `CROSS-REFERENCE.md`, переименование дороже своей пользы (фиксация — `docs/why/sdd-v2-boundaries.md`).
+**Исключения:** `.gitignore`, `.gigacode/`, `README.md`, URL внешних API, текстовое содержимое внутри файлов; историческое имя `Baza-znaniĭ-produkta/` (символ `ĭ`) не переименовывается: более 100 перекрёстных ссылок в `docs/archive/legacy/navigators-2026-11/CROSS-REFERENCE.md`, переименование дороже своей пользы (фиксация — `docs/why/sdd-v2-boundaries.md`).
 
 ---
 

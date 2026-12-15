@@ -14,7 +14,8 @@
 #>
 param(
   [string]$Manifest = 'docs/archive/legacy/MANIFEST.csv',
-  [switch]$PostDat
+  [switch]$PostDat,
+  [switch]$Navigators
 )
 
 $ErrorActionPreference = 'Stop'
@@ -25,6 +26,32 @@ if (-not (Test-Path $path)) { Write-Output "FAIL: манифест не найд
 $rows = Import-Csv -Path $path
 $problems = [System.Collections.Generic.List[string]]::new()
 $ok = 0
+
+# -Navigators: сверка перемещённых корневых навигаторов (зона Z6, трек SDD v2.1.0).
+# Семантика отличается от DaT-режима: файл не копируется, а перемещается (git mv),
+# поэтому проверяется (а) хеш архивной копии = манифест, (б) live-источник отсутствует.
+if ($Navigators) {
+  $nav = @($rows | Where-Object { $_.target -like 'docs/archive/legacy/navigators-2026-11/*' })
+  if ($nav.Count -eq 0) { Write-Output 'FAIL: в манифесте нет строк navigators-2026-11'; exit 1 }
+  $navOk = 0
+  foreach ($r in $nav) {
+    $dst = Join-Path $repo ($r.target -replace '/', [IO.Path]::DirectorySeparatorChar)
+    $src = Join-Path $repo ($r.source -replace '/', [IO.Path]::DirectorySeparatorChar)
+    if (-not (Test-Path $dst)) { $problems.Add("нет архивного файла: $($r.target)"); continue }
+    if (Test-Path $src) { $problems.Add("live-копия всё ещё существует: $($r.source)") }
+    $dstHash = (Get-FileHash -Algorithm SHA256 -Path $dst).Hash.ToLower()
+    if ($dstHash -ne $r.sha256) { $problems.Add("хеш архива не совпадает с манифестом: $($r.target)") }
+    else { $navOk++ }
+  }
+  Write-Output ("навигаторы: {0}/{1} sha256 OK, live-копий нет" -f $navOk, $nav.Count)
+  if ($problems.Count -gt 0) {
+    Write-Output '--- РАСХОЖДЕНИЯ ---'
+    $problems | ForEach-Object { Write-Output "  $_" }
+    exit 1
+  }
+  Write-Output 'OK: перенос навигаторов полон (ценность в NAVIGACIYA.md, сверка — docs/archive/reorg-2026-12/navigators-move.md)'
+  exit 0
+}
 
 foreach ($r in $rows) {
   $src = Join-Path $repo ($r.source -replace '/', [IO.Path]::DirectorySeparatorChar)

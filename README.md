@@ -22,10 +22,10 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 | **Checkpoint** | [PROJECT-CHECKPOINT.md](PROJECT-CHECKPOINT.md) — единый чекпоинт состояния проекта (RULE-3/RULE-11), архитектура v16.0 |
 | **Master Plan** | [PROJECT-MASTER-PLAN-v1.0.md](PROJECT-MASTER-PLAN-v1.0.md) — Sprint 21-25 plan |
 | **Навигация (хаб)** | [NAVIGACIYA.md](NAVIGACIYA.md) — единая точка входа «где искать»: ярусы, частотность, роли, тематические матрицы, ветки, чем проверяется |
-| **Index** | [PROJECT-INDEX.md](PROJECT-INDEX.md) — ⚠️ устаревший навигатор 2026-11-13: содержит несуществующие пути (`DEV-CHECKPOINT.md`, `track/development`); вывод из live — трек SDD v2.1.0 (зона Z6) |
+| **Index** | [docs/archive/legacy/navigators-2026-11/PROJECT-INDEX.md](docs/archive/legacy/navigators-2026-11/PROJECT-INDEX.md) — выведен из live зоной Z6 (2026-12-15): содержал несуществующие пути (`DEV-CHECKPOINT.md`, `track/development`); живой заменитель — [NAVIGACIYA.md](NAVIGACIYA.md) |
 | **Навигация (план)** | трек SDD v2.1.0: хаб [NAVIGACIYA.md](NAVIGACIYA.md) (создан зоной Z3), валидатор `scripts/audit-rules-pointers.ps1` (Z2), гейт `nav-audit` (Z7); план-график — [.gigacode/plans/1797319661290-swift-lagoon.plan.md](.gigacode/plans/1797319661290-swift-lagoon.plan.md); карта носителей — RULE-7 |
 | **ADR** | [ADR-INDEX.md](ADR-INDEX.md) — Architecture Decision Records |
-| **Cross-Ref** | [CROSS-REFERENCE.md](CROSS-REFERENCE.md) — исторический индекс связей (v1.0, 2026-09-29): тематические матрицы перенесены в [NAVIGACIYA.md](NAVIGACIYA.md), вывод из live — зона Z6 |
+| **Cross-Ref** | [docs/archive/legacy/navigators-2026-11/CROSS-REFERENCE.md](docs/archive/legacy/navigators-2026-11/CROSS-REFERENCE.md) — исторический индекс связей (v1.0, 2026-09-29), выведен из live зоной Z6; тематические матрицы — в [NAVIGACIYA.md](NAVIGACIYA.md) |
 | **Specs** | [specs/INDEX.md](specs/INDEX.md) — ярус `autokulibin-sdd/spec` 1.2.0: 36 спеков (9 экранов × 4) + 4 шаблона; носитель — `main` (ADR-017, E4), change requests — [specs/changes/](specs/changes/README.md) |
 | **Rules** | [.gigacode/rules/](.gigacode/rules/00-project.md) — RULE-1…15; реестр носителей — [.gigacode/framework.md](.gigacode/framework.md) |
 | **Runtime** | [.gigacode/rules/13-runtime.md](.gigacode/rules/13-runtime.md) — реестр задач, статусы, Grade, SLA, границы автономии агентов |

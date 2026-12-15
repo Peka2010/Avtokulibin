@@ -89,7 +89,7 @@
 | Performance-Engineer (50) | headless | `.gigacode/rules/50-testing.md` | нагрузочные отчёты |
 | Process-Owner (90) | IDE | все правила, `.gigacode/rules/90-retrospective.md` | ретро, чекпоинт, `docs/why/` |
 
-## 4. Тематические матрицы (перенос `CROSS-REFERENCE.md`, адаптирован под specs/ и ADR-014/017)
+## 4. Тематические матрицы (перенос `docs/archive/legacy/navigators-2026-11/CROSS-REFERENCE.md`, адаптирован под specs/ и ADR-014/017)
 
 Норма: контракт и модель — в `specs/` (носитель `main`, ADR-017); мобильные платформы — оверрайды RN-клиента
 (`ios/`, `android/`), не отдельные реализации. `Fazy/1-Design/` остаётся как live-ref истории решений и деталей QG.
@@ -106,7 +106,7 @@
 | Профиль, поддержка | §Profile, §Support | §2.1 | — | `specs/screens/profile/spec.md`, `specs/screens/global/spec.md` | §6 | — |
 | База знаний / RAG | §Admin | §2.9 | §6 | `specs/screens/global/spec.md` | §7 | ADR-002 |
 
-Служебные срезы того же индекса (перенесены как исторические, источник — `CROSS-REFERENCE.md` v1.0):
+Служебные срезы того же индекса (перенесены как исторические, источник — `docs/archive/legacy/navigators-2026-11/CROSS-REFERENCE.md` v1.0):
 
 | Срез | Значение | Где подробнее |
 |---|---|---|
@@ -132,7 +132,7 @@
 | Продукт/знания | `Baza-znaniĭ-produkta/`, `KNOWLEDGE-BASE-GUIDE.md`, `GLOSSARY.md`, `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` | актуально |
 | Юридический контур | `PRIVACY-POLICY.md`, `DPA-TEMPLATE.md`, `COMPLIANCE-AUDIT-152FZ.md` | актуально |
 | Релизный контур | `APP-STORE-IOS-PREP.md`, `APP-STORE-ANDROID-PREP.md` | актуально |
-| Навигаторы (устаревшие) | `PROJECT-INDEX.md`, `PROJECT-CONTEXT-HUB.md`, `CROSS-REFERENCE.md` | reference-only до Z6, затем `docs/archive/legacy/navigators-2026-11/` |
+| Навигаторы (архив) | `docs/archive/legacy/navigators-2026-11/PROJECT-INDEX.md`, `docs/archive/legacy/navigators-2026-11/PROJECT-CONTEXT-HUB.md`, `docs/archive/legacy/navigators-2026-11/CROSS-REFERENCE.md` | reference-only; выведены из live зоной Z6 (2026-12-15), сверка `scripts/verify-legacy-archive.ps1 -Navigators` → 3/3 sha256 OK |
 | Маркетинг | `MKTG/INDEX.md`, `MKTG/MASTER-PLAN.md`, `MKTG/INVESTOR-TRACK-PLAN.md`, `MKTG/QUICK-START.md`, `MKTG/AGENT-ROLES.md`, `MKTG/WORK-REGULATIONS.md`, `MKTG/BRANCH-INDEX.md` | трек P10/P12, статус — решение PO |
 
 ## 6. Ветки и носители исполнения (RULE-1: правки — только своей ветки)
@@ -155,7 +155,7 @@
 
 | Перенос | Реестр-доказательство | Что нормативно после |
 |---|---|---|
-| Файлы в корень (Session 68, 2026-11-13): `docs/archive/rules-pre-reorg/TECHNICAL-DEBT-BACKLOG.md`, `RETROSPECTIVE-PHASE2.md`, `PRIVACY-POLICY.md`, `DPA-TEMPLATE.md`, `APP-STORE-IOS-PREP.md`, `APP-STORE-ANDROID-PREP.md`, `05-Risk-Register.md`, `COMPLIANCE-AUDIT-152FZ.md` (куда — из `PROJECT-INDEX.md`, «File Move Log»; сам файл будет в архиве после Z6) | часть этих файлов позже ушла в `docs/archive/rules-pre-reorg/` и `docs/archive/legacy/` (см. ниже) | TD — `.gigacode/rules/70-techdebt.md`, дефекты — `.gigacode/rules/60-defects.md` |
+| Файлы в корень (Session 68, 2026-11-13): `docs/archive/rules-pre-reorg/TECHNICAL-DEBT-BACKLOG.md`, `RETROSPECTIVE-PHASE2.md`, `PRIVACY-POLICY.md`, `DPA-TEMPLATE.md`, `APP-STORE-IOS-PREP.md`, `APP-STORE-ANDROID-PREP.md`, `05-Risk-Register.md`, `COMPLIANCE-AUDIT-152FZ.md` (куда — из `docs/archive/legacy/navigators-2026-11/PROJECT-INDEX.md`, «File Move Log») | часть этих файлов позже ушла в `docs/archive/rules-pre-reorg/` и `docs/archive/legacy/` (см. ниже) | TD — `.gigacode/rules/70-techdebt.md`, дефекты — `.gigacode/rules/60-defects.md` |
 | Реорганизация SDD v2.0.0 (Session 88, этапы E0–E7) | `docs/archive/reorg-2026-12/scope.md`, `docs/archive/legacy/README.md`, `docs/archive/legacy/MANIFEST.csv`, гейт `scripts/verify-legacy-archive.ps1` | правила `.gigacode/rules/`, профили `docs/agent-profiles/`, легаси reference-only |
 | Правила до реорганизации, легаси-команда, метрик-файлы | `docs/archive/rules-pre-reorg/` (`docs/archive/rules-pre-reorg/GIGACODE.md`, `docs/archive/rules-pre-reorg/BUG-TRACKER.md`, `docs/archive/rules-pre-reorg/TECHNICAL-DEBT-BACKLOG.md`, `docs/archive/rules-pre-reorg/REGLAMENT-RABOTY-KOMANDY.md`, `docs/archive/rules-pre-reorg/ESCALATION-MATRIX-v1.0.md`, `docs/archive/rules-pre-reorg/retrospective-sprint-1.md`), `docs/archive/legacy/` (в т.ч. `multiagentnaya-komanda/`, `bak/`, `TOKEN-*.md`), `docs/archive/design-native-impl/` | `.gigacode/rules/00-project.md` RULE-1…15, `.gigacode/rules/10-roles.md`, `.gigacode/rules/13-runtime.md`, `.gigacode/rules/14-reglament.md`, `.gigacode/rules/60-defects.md`, `.gigacode/rules/70-techdebt.md`, `.gigacode/rules/80-escalation.md`, `TOKEN-METRICS.md` |
 | Спецификации: ветка `specs` → `main` (E4, ADR-017) | `docs/archive/reorg-2026-12/scope.md` + `specs/INDEX.md` | `specs/` в `main`, `open-spec.json` v1.2.0 |
@@ -182,6 +182,6 @@
 | `docs/archive/**` (rules-pre-reorg, legacy, reorg-2026-12, design-native-impl, checkpoint-history) | история и аудиторский след: read-only / append-only |
 | `Fazy/**` | детали анализа, дизайна и доказательства гейтов (live-ref); спецификацией управляет `specs/` |
 | `src/mobile`, трек-ветки `specs`/`src/backend`/`src/web` | архив или снапшоты: читать можно, править — только своей трек-ветки по команде (RULE-1) |
-| `PROJECT-INDEX.md`, `PROJECT-CONTEXT-HUB.md`, `CROSS-REFERENCE.md` | устаревшие навигаторы (см. предупреждения в их шапках), уходят в `docs/archive/legacy/navigators-2026-11/` (Z6) |
+| `docs/archive/legacy/navigators-2026-11/PROJECT-INDEX.md`, `docs/archive/legacy/navigators-2026-11/PROJECT-CONTEXT-HUB.md`, `docs/archive/legacy/navigators-2026-11/CROSS-REFERENCE.md` | устаревшие навигаторы: выведены из live зоной Z6 (2026-12-15), ценность — здесь; перенос сверен `docs/archive/reorg-2026-12/navigators-move.md` |
 | `bz-conveyor-3.10.1/`, `skills/` | формат навыков и реестр навыков; навык не расширяет права агента (`.gigacode/rules/14-reglament.md` §14.3) |
 | чат-сессии и память модели | не носитель: всё значимое фиксируется коммитом (40-workflow «правило трафика») |
