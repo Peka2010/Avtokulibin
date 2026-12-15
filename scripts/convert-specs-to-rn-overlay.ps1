@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$SpecsRoot = (Join-Path $PSScriptRoot '..\.worktrees\specs-rn\specs'),
+    [string]$SpecsRoot = (Join-Path $PSScriptRoot '..\specs'),   # носитель нормы — main (ADR-017, E4); worktree specs-rn удалён 2026-12-15 (B-BUG-58)
     [string[]]$Screens = @(),
     [ValidateSet('all', 'ios', 'android')][string]$Platform = 'all',
     [string]$Date = (Get-Date -Format 'yyyy-MM-dd'),
@@ -380,7 +380,7 @@ if ($NotesFile) {
 }
 
 if (-not (Test-Path $SpecsRoot)) {
-    throw ('нет каталога ' + $SpecsRoot + ' — нужен git worktree add .worktrees/specs-rn specs')
+    throw ('нет каталога ' + $SpecsRoot + ' — specs живёт в main с этапа E4 (ADR-017); для работы в трек-ветке specs создать worktree: git worktree add .worktrees/specs-rn specs')
 }
 
 $screens = if ($Screens.Count -gt 0) { @($Screens -join ',' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) } else {

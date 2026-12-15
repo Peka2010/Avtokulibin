@@ -2,7 +2,7 @@
 
 **Дата создания:** 2026-12-11 (Session 2612111)
 **Источник:** архивный `docs/archive/rules-pre-reorg/BUG-TRACKER.md` (B-BUG-01…B-BUG-53; активные дефекты — этот файл), DEVELOPMENT-PROTOCOL.md (§7 Testing Protocol).
-**Дата обновления:** 2026-12-15 (Session 89 — B-BUG-57 → VERIFIED: отзыв/ротация легаси-креденциалов подтверждена Human PO; B-BUG-55 — условие VERIFIED переопределено PO на закрытие по TD-16, CLI не используется) · 2026-12-14 (Session 88 — B-BUG-57 легаси-креденциалы (E0), путь источника исправлен (E3))
+**Дата обновления:** 2026-12-15 (Session 89 — B-BUG-57 → VERIFIED: отзыв/ротация легаси-креденциалов подтверждена Human PO; B-BUG-55 — условие VERIFIED переопределено PO на закрытие по TD-16; зарегистрирован **B-BUG-58** (скрипты ссылались на удалённый worktree, исправлено в Session 89) · 2026-12-14 (Session 88 — B-BUG-57 легаси-креденциалы (E0), путь источника исправлен (E3))
 
 ---
 
@@ -180,6 +180,29 @@
 **SP Estimate:** 1 SP (регистрация и план) + 1 SP (TD-20, отдельной задачей).
 
 **Проверка закрытия (по 50-testing):** закрыается на VERIFIED только после подтверждения PO факта отзыва/ротации легаси-ключей — **получено 2026-12-15 (Session 89)**; дополнительно отслеживается **вне этого дефекта** (зависит от команды `untrack backups/`, L3-12 — на 2026-12-15 не выдана): отсутствие секретов в индексе после E6 (`git ls-files -- backups` → пусто, `.gitignore` содержит `backups/`) — ведётся в TD-20 / TD-21.
+
+### B-BUG-58 — Скрипты валидации спеков ссылались на удалённый worktree `.worktrees/specs-rn`
+
+| Поле | Значение |
+|------|----------|
+| ID | B-BUG-58 |
+| Severity | 🟡 P2 Medium (гейт `spec-validate` падал бы на первой же джобе; обходной путь — явный `-SpecsRoot specs`) |
+| Компонент | `scripts/validate-spec-metadata.ps1`, `scripts/convert-specs-to-rn-overlay.ps1` |
+| Зависимые задачи | L3-14 (удаление worktree 2026-12-15), ADR-017 (носитель `specs` — `main`), трек SDD v2.1.0 (зона Z3) |
+| Статус | **RESOLVED** (исправлено в Session 89; VERIFIED на финализации — повторные прогоны уже зелёные) |
+| Owner | SRE-Engineer (45) + Process-Owner (90) |
+| Спринт | 23 |
+| Дата обнаружения | 2026-12-15 |
+
+**Симптом:** после исполнения L3-14 (`git worktree remove .worktrees/specs-rn`) прогон `pwsh -File scripts/validate-spec-metadata.ps1` без аргументов дал `Resolve-Path: Cannot find path '…\.worktrees\specs-rn\specs'`.
+
+**Root Cause:** default-параметр `-SpecsRoot` был привязан к **одноразовой рабочей директории** сессии 87 (worktree для правок трек-ветки `specs`), а не к носителю нормы: с этапа E4 (`ADR-017`, 2026-12-14) `specs/` живёт в `main`, и привязка устарела незаметно. Тот же паттерн был во втором скрипте (`scripts/convert-specs-to-rn-overlay.ps1`), включая текст сообщения об ошибке.
+
+**Fix Plan (применён 2026-12-15):** оба скрипта получают `-SpecsRoot (Join-Path $PSScriptRoot '..\specs')`; текст ошибки объясняет, как воссоздать worktree при работе в трек-ветке. Исторические упоминания `.worktrees/specs-rn` в `.gigacode/plans/1797159247348-happy-cabin.plan.md` не правятся (аудиторский след выполненной зоны 6).
+
+**SP Estimate:** 1 SP.
+
+**Проверка закрытия (по 50-testing):** `pwsh -File scripts/validate-spec-metadata.ps1` → «Проверено spec-файлов: 36 | экранов: 9 × 4 | RESULT: OK» ✅; `pwsh -File scripts/audit-rules-pointers.ps1 -Hub -Dup` → `dangling=3` без регресса к baseline ✅; повторный прогон на финализации сессии — условие VERIFIED.
 
 ---
 

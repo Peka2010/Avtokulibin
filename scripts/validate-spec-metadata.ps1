@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$SpecsRoot = (Join-Path $PSScriptRoot '..\.worktrees\specs-rn\specs'),
+    [string]$SpecsRoot = (Join-Path $PSScriptRoot '..\specs'),   # носитель нормы — main (ADR-017, E4); worktree specs-rn удалён 2026-12-15 (B-BUG-58)
     [string[]]$ExcludeDirs = @('api', 'data-model', 'scripts')
 )
 
