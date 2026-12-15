@@ -50,11 +50,11 @@
 
 `scripts/parse-gigacode-to-csv.ps1` → **WARNING SOURCE FROZEN**: новейшая запись `usage_record.jsonl` — 2026-12-04, возраст 10,8 дня; CSV — 2 строки. `scripts/calculate-token-metrics.ps1` → M1 = 27 505 226, M2 = 13 752 613, M3 = N/A (tagged tokens 0), M4: Process-Owner = 25 881 973 токенов, M6 = 13 752 613 (unique tasks 0 — ID в сообщениях коммитов рабочей волны не размечены), M7 = 611 185,74, C1 = 178 783,97 ₽. Токены S89 = **N/A (data loss)**; `logs/token-consumption.csv` не изменился → коммита `chore(metrics)` нет by design.
 
-## 5. Заблокировано политикой клиента (исполняет Human PO вручную)
+## 5. Остановочные точки (L3-14): исполнено Human PO вручную
 
 Сверка перед удалением выполнена и подтверждает безопасность: `git branch --merged main` → `checkpoint-78-small` слита в `main`; `git tag --contains 0491f64` → 11 тегов (`pre-sdd-v2`, `session-81…88-final`, `session-83-checkpoint-v1.7`, `sprint-21-complete`); `git ls-remote origin checkpoint-78-small` → `0491f64acc1b4457c240257500f405ef8fed6296`; `git status --short` в `.worktrees/specs-rn` → пусто.
 
-Команды `git worktree remove .worktrees/specs-rn` и `git branch -D checkpoint-78-small` **отклонены политикой безопасности клиента GigaCode** (агентская консоль), как и их комбинации. Выполнить PO:
+Команды `git worktree remove .worktrees/specs-rn` и `git branch -D checkpoint-78-small` **были отклонены политикой безопасности клиента GigaCode** (агентская консоль), как и их комбинации. Выполнено PO в терминале 2026-12-15, фактический вывод:
 
 ```
 git worktree remove .worktrees/specs-rn
@@ -62,11 +62,13 @@ git branch -D checkpoint-78-small
 git push origin --delete checkpoint-78-small
 ```
 
-Ветка `specs` (снапшот с тегами) не удаляется. `PROJECT-CHECKPOINT.md` §Ветки будет обновлён на финализации сессии после фактического исполнения.
+Ветка `specs` (снапшот с тегами) не удалялась.
+
+**Результат и запись в носители:** `git worktree list` → только `C:/Users/user/Avtokulibin [main]`; `git branch --list checkpoint-78-small` → пусто; `git ls-remote origin | Select-String checkpoint-78` → пусто. Факт внесён: `PROJECT-CHECKPOINT.md` **v2.8** (строка L3-14, §Трековые ветки, §Рабочее дерево, anchor `5dfb4ff`, окно сессий 85–89), `80-escalation.md` L3-14 → «исполнено», `docs/archive/checkpoint-history.md` (Session 89, п.7). Откат: `git branch checkpoint-78-small 0491f64` + `git worktree add .worktrees/specs-rn specs`.
 
 ## 6. Открытое к следующему входу
 
 - Z1: заведение трека в `30-planning.md` (§Трек SDD v2.1.0), `PROJECT-MASTER-PLAN-v1.0.md` (фаза P12), `20-scope.md` G-38 + пересчёт «Итого», `70-techdebt.md` TD-22, `12-binding.md` v1.5.0, `README.md`, `13-runtime.md` §13.1 (префикс `PLAN-Z`), 8 файлов `docs/agent-queue/blocked/PLAN-Z1…Z8`.
 - Z2–Z6: валидатор → хаб → правки нормы → rationale/ADR-022 → архивирование навигаторов.
-- L3-14: фактическое удаление worktree/ветки (см. §5).
+- L3-14: **исполнено 2026-12-15** (см. раздел 5) — из открытого снято.
 - B-BUG-55 (VERIFIED после живого `usage_record.jsonl`), G-31 → G-26…G-29 (Sprint 24), E5/E6 (после G-36 в рамках G-39).
