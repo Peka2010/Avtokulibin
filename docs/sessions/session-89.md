@@ -40,7 +40,7 @@
 | L3-10 | RN-блок остаётся в Sprint 24 (21 SP), хвост SDD (E5, E6, E8, E9 ≈ 16 SP) → Sprint 25–26 | `30-planning.md` — §Sprint 25–26 (carry-over) + строки §Трек SDD v2.0.0; `80-escalation.md` L3-10 |
 | L3-12 | `untrack backups/` — команда **не выдана**; расписание `mirror-backup` отложено до G-36 | `20-scope.md` G-37, `70-techdebt.md` TD-21, `80-escalation.md` L3-12 |
 | L3-14 (новая запись) | выдана команда на удаление `.worktrees/specs-rn` и ветки `checkpoint-78-small` (локально + origin) | см. §5 — исполнение заблокировано политикой клиента |
-| B-BUG-55, G-31 | не подтверждены | статусы сохранены (RESOLVED / PENDING) |
+| B-BUG-55, G-31 | не подтверждены; по B-BUG-55 условие закрытия переопределено (см. раздел 6, L3-15) | статусы сохранены (RESOLVED / PENDING) |
 
 Счётчики сверены скриптом: `git grep -c -E "^\| G-[0-9]+ \|"` → 37 строк gaps (14 CLOSED, 21 PENDING, 2 IN PROGRESS, 167 SP); `pwsh -File scripts/audit-agent-queue.ps1` → OK, 5 задач с Id.
 
@@ -66,9 +66,24 @@ git push origin --delete checkpoint-78-small
 
 **Результат и запись в носители:** `git worktree list` → только `C:/Users/user/Avtokulibin [main]`; `git branch --list checkpoint-78-small` → пусто; `git ls-remote origin | Select-String checkpoint-78` → пусто. Факт внесён: `PROJECT-CHECKPOINT.md` **v2.8** (строка L3-14, §Трековые ветки, §Рабочее дерево, anchor `5dfb4ff`, окно сессий 85–89), `80-escalation.md` L3-14 → «исполнено», `docs/archive/checkpoint-history.md` (Session 89, п.7). Откат: `git branch checkpoint-78-small 0491f64` + `git worktree add .worktrees/specs-rn specs`.
 
-## 6. Открытое к следующему входу
+## 6. B-BUG-55: проверка источника CLI и переопределение условия (L3-15)
+
+Запрос PO — «что значит ждать первую CLI-сессию». Условие было зафиксировано в `60-defects.md` («строка появится при первом закрытом окне CLI-сессии») и в `docs/why/metrics-pipeline-2026-12.md` §Проверка. Проверка выполнимости (только метаданные, содержимое `~/.gigacode/*` не читалось, значения не извлекались):
+
+| Проверка | Результат |
+|---|---|
+| `Get-Command gigacode*` | пусто — CLI не представлен в PATH (альтернативные имена тоже) |
+| `C:\Users\user\.gigacode\usage_record.jsonl` | существует, 2510 байт, `LastWriteTime = 04.12.2026 15:05:35` — совпадает с выводом парсера («новейшая запись 2026-12-04») |
+| `C:\Users\user\.gigacode\.install-dir` | датирован 02.12.2026 — CLI ставился, но с 04.12 не запускался |
+| `logs/` | есть `token-consumption.csv` (2 строки), `session-task-*.csv`, `pricing.csv`; **нет** `scripts/collect-usage.ps1` и каталога `logs/sources/` (TD-16 не начат) |
+
+**Решение Human PO:** CLI не используется → B-BUG-55 закрывается **не** по живой строке jsonl, а по исполнению **TD-16** (слой адаптеров: CLI = exact, GIGAIDE = approx, manual = billing; раздельные M1-exact / M1-approx; SOURCE FROZEN по каждому источнику). Зафиксировано: `60-defects.md` (Статус + новое «Проверка закрытия»), `70-techdebt.md` TD-16 (приоритет повышен, спринт 23–24), `docs/why/metrics-pipeline-2026-12.md` §Изменение условия закрытия (гейт 90.2), `80-escalation.md` **L3-15**. Пороги `50-testing.md` и DoD не менялись — L3-3 не задействован.
+
+---
+
+## 7. Открытое к следующему входу
 
 - Z1: заведение трека в `30-planning.md` (§Трек SDD v2.1.0), `PROJECT-MASTER-PLAN-v1.0.md` (фаза P12), `20-scope.md` G-38 + пересчёт «Итого», `70-techdebt.md` TD-22, `12-binding.md` v1.5.0, `README.md`, `13-runtime.md` §13.1 (префикс `PLAN-Z`), 8 файлов `docs/agent-queue/blocked/PLAN-Z1…Z8`.
 - Z2–Z6: валидатор → хаб → правки нормы → rationale/ADR-022 → архивирование навигаторов.
 - L3-14: **исполнено 2026-12-15** (см. раздел 5) — из открытого снято.
-- B-BUG-55 (VERIFIED после живого `usage_record.jsonl`), G-31 → G-26…G-29 (Sprint 24), E5/E6 (после G-36 в рамках G-39).
+- B-BUG-55 → VERIFIED **по TD-16** (решение PO 2026-12-15, L3-15): нужен `scripts/collect-usage.ps1` + `logs/sources/` + растущий M1-approx; ретро-восстановления S80–S89 нет. Далее: G-31 → G-26…G-29 (Sprint 24), E5/E6 (после G-36 в рамках G-39).

@@ -2,7 +2,7 @@
 
 **Дата создания:** 2026-12-11 (Session 2612111)
 **Источник:** архивный `docs/archive/rules-pre-reorg/BUG-TRACKER.md` (B-BUG-01…B-BUG-53; активные дефекты — этот файл), DEVELOPMENT-PROTOCOL.md (§7 Testing Protocol).
-**Дата обновления:** 2026-12-15 (Session 89 — B-BUG-57 → VERIFIED: отзыв/ротация легаси-креденциалов подтверждена Human PO) · 2026-12-14 (Session 88 — B-BUG-57 легаси-креденциалы (E0), путь источника исправлен (E3))
+**Дата обновления:** 2026-12-15 (Session 89 — B-BUG-57 → VERIFIED: отзыв/ротация легаси-креденциалов подтверждена Human PO; B-BUG-55 — условие VERIFIED переопределено PO на закрытие по TD-16, CLI не используется) · 2026-12-14 (Session 88 — B-BUG-57 легаси-креденциалы (E0), путь источника исправлен (E3))
 
 ---
 
@@ -85,7 +85,7 @@
 | Severity | 🟡 P1 High (метрики RULE-13 не считаются 3+ сессии; S80–S85 токены потеряны безвозвратно) |
 | Компонент | Метрики: `scripts/parse-gigacode-to-csv.ps1` ← `~/.gigacode/usage_record.jsonl` |
 | Зависимые задачи | RULE-13; `logs/session-task-registry.csv` (новый) |
-| Статус | RESOLVED (в ожидании VERIFIED: строка появится при первом закрытом окне CLI-сессии) |
+| Статус | RESOLVED (**условие VERIFIED переопределено Human PO 2026-12-15:** CLI GigaCode больше не используется — его нет в PATH, `usage_record.jsonl` не обновлялся с 04.12 15:05; закрытие идёт по **TD-16** — адаптеры `scripts/collect-usage.ps1` + `logs/sources/` и живой M1-approx из GIGAIDE) |
 | Owner | Process-Owner (90) |
 | Спринт | 22 |
 | Дата обнаружения | 2026-12-12 (замечание Human PO) |
@@ -101,7 +101,9 @@
 4. Конвенция (40-workflow): ID задачи (G-, TD-, B-BUG-) в header коммита рабочей волны.
 5. Rationale: `docs/why/metrics-pipeline-2026-12.md` (Гейт 90.2).
 
-**Потери:** токены сессий 04.12–12.12 (S80–S85) невосстановимы; M3/M4/M6 за период — N/A честно, не 0.
+**Потери:** токены сессий 04.12–12.12 (S80–S85) невосстановимы; M3/M4/M6 за период — N/A честно, не 0. По S86–S89 (GIGAIDE) потребление также невосстановимо retroactively — закрытие дефекта даёт только учёт **от TD-16 и далее**.
+
+**Проверка закрытия (по 50-testing, редакция Human PO 2026-12-15; гейт 90.2 — `docs/why/metrics-pipeline-2026-12.md` §Изменение условия закрытия):** VERIFIED наступает, когда TD-16 исполнен и доказан машинно, а не по факту запуска CLI: (1) `scripts/collect-usage.ps1` и `logs/sources/` существуют; (2) адаптер GIGAIDE пишет строку с `source=IDE-approx` (input/output/cached или оценочные) в `logs/token-consumption.csv`; (3) `calculate-token-metrics.ps1` считает **M1-exact** (CLI+CI) и **M1-approx** (GIGAIDE) раздельно, M1-approx растёт относительно предыдущей сессии; (4) предупреждение SOURCE FROZEN выдаётся **по каждому источнику отдельно**, а не по конвейеру в целом; (5) строка тестовой сессии появляется в CSV в день её закрытия.
 
 **SP Estimate:** 3 SP.
 
