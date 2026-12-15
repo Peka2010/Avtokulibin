@@ -126,7 +126,7 @@
 | Z2 валидатор `scripts/audit-rules-pointers.ps1` + baseline указателей | 3 | SRE-Engineer + Process-Owner | 26 | ✅ `b05a2e1` (Session 89; baseline `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md`: dangling=3) |
 | Z3 хаб `NAVIGACIYA.md` + перенос ценности трёх навигаторов | 5 | Process-Owner + Architect | 26 | ✅ (Session 89; `hub=ok`, `carrier-maps=1`; попутно **B-BUG-58** — просроченный `-SpecsRoot`) |
 | Z4 правки RULE-7 / `framework.md` (process 2.1.0) / `12-binding.md` / `50-testing.md` / `README.md` | 3 | Process-Owner | 26 | ✅ (Session 89; гейт `-Hub -Dup -FailOnLiveDangling`: **dangling=0**, hub=ok, carrier-maps=1) |
-| Z5 `docs/why/unified-navigation-hub.md` + ADR-022 | 1 | Process-Owner + Architect | 26 | ⏳ |
+| Z5 `docs/why/unified-navigation-hub.md` + ADR-022 | 1 | Process-Owner + Architect | 26 | ✅ (Session 89; ADR-022 принято, счётчик индекса 22) |
 | Z6 перенос навигаторов в `docs/archive/legacy/navigators-2026-11/` + гейт полноты | 2 | Process-Owner | 26–27 | ⏳ команда PO (RULE-15.2) |
 | Z7 CI-гейт `nav-audit` в `spec-validate` | 2 | SRE-Engineer | 27 | ⏳ блокер: раннер G-36 (E5) |
 | Z8 закрытие: реестры, ретро, чекпоинт | 2 | Process-Owner | 27 | ⏳ |

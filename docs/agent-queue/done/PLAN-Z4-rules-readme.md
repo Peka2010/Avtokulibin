@@ -6,7 +6,7 @@ priority: high
 depends_on: [PLAN-Z3]
 spec: n/a
 status: done
-result_commit: "см. chore(queue): PLAN-Z4 result_commit"
+result_commit: "b9505cc"
 grade: good
 attempt: 1
 closed_at: "2026-12-15"

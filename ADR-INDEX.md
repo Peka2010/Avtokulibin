@@ -556,22 +556,40 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 
 ---
 
-## Как добавить новый ADR
+### ADR-022: Единый хаб навигации и машинный контроль указателей
 
-1. Создать файл `ADR-NNN-short-title.md` в этом каталоге
-2. Заполнить поля: ID, Date, Status, Author, Phase
-3. Описать Context, Decision, Consequences
-4. Добавить ссылку на relevant spec files
-5. Обновить индекс выше (alphabetical by ID)
-6. Notify team via SberTrack task
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-022 |
+| **Дата** | 2026-12-15 |
+| **Статус** | 🟢 Принято (решение Human PO 2026-12-15, трек SDD v2.1.0; зоны Z1–Z5 исполнены, Z6–Z8 в очереди) |
+| **Автор** | Process-Owner (90) + Architect (00) |
+| **Фаза** | Sprint 26–27 |
 
-**Шаблоны:**
-- `templates/ADR-template.md` (если будет создан)
-- Или скопировать существующий ADR и изменить
+**Контекст:** ревизия 2026-12-15 (`docs/sessions/session-89.md`) показала, что навигация по информации размыта по шести носителям: RULE-7 (`.gigacode/rules/00-project.md`), `.gigacode/framework.md`, `README.md` и три корневых навигатора — `PROJECT-INDEX.md` (v1.1, 2026-11-13), `PROJECT-CONTEXT-HUB.md` (v1.2, 2026-10-22), `CROSS-REFERENCE.md` (v1.0, 2026-09-29). В них сосуществуют живые матрицы и десятки переехавших путей (`GIGACODE.md`, `DEV-CHECKPOINT.md`, ссылочный корневой чекпоинт вместо `PROJECT-CHECKPOINT.md`, `Мультиагентная-команда/`, каталоги исходных требований), ссылки на несуществующую ветку `track/development`, устаревшие счётчики («13 specs» против 36 + 4 шаблона), а `HUB` предписывал править файл, которого нет (конфликт с RULE-11). В самой норме RULE-7 содержала висячий указатель на невводимый месячный roadmap. Машинного контроля не было: `framework.md` §Проверка п.2 и `14-reglament.md` §14.5 ссылались на несуществующий скрипт. Нарушение RULE-7 (один источник нормы) было одновременно причиной и следствием расхождения.
+
+**Решение:** (1) единственный хаб навигации — `NAVIGACIYA.md` в корне, отвечающий на «мне нужно X — куда смотреть» (9 разделов: старт/ярусы/частотность и роли/тематические матрицы/каталог/ветки/реестр переносов/чем проверяется/что не читать как норму); (2) карту «где живёт информация» продолжает давать **RULE-7** — хаб не источник нормы и обязан с ней сверяться; (3) целостность проверяется машиной: `scripts/audit-rules-pointers.ps1` (категории ok/planned/track/moved/shortref/external/dangling, флаги `-Hub`, `-Dup`, `-Baseline`, `-FailOnLiveDangling`) со снимком-журналом `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md`; (4) блокирующий гейт `nav-audit` включается в `spec-validate` зоной Z7 после появления раннера (G-36); (5) уникальная ценность трёх навигаторов перенесена в хаб, после чего они выводятся из live в `docs/archive/legacy/navigators-2026-11/` зоной Z6 по отдельной команде PO (RULE-15.2) с гейтом полноты; (6) исторические live-документы не переписываются — они в allowlist валидатора как аудиторский след.
+
+**Последствия:** ярус `autokulibin-sdd/process` → **2.1.0**; в `50-testing.md` добавлен гейт `nav-audit` (пороги покрытия и DoD не менялись); `dangling` в live-носителях сведён к 0 при `carrier-maps=1` (GATE exit 0, 2026-12-15); новые правки правил обязаны проходить проверку указателей, иначе регресс валит CI; `README.md` перестаёт дублировать состояние (оно только в `PROJECT-CHECKPOINT.md`, RULE-11); риск «хаб станет четвёртым дублем» митигируется гейтом `-Dup` и разделом «что не читать как норму». Откат — revert коммитов зон Z3/Z4 (`449b97c`, `b9505cc`); хаб и валидатор обратимы, перемещение файлов (Z6) — отдельный коммит с собственным откатом.
+
+**Файлы:** `NAVIGACIYA.md`, `scripts/audit-rules-pointers.ps1`, `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md`, `docs/why/unified-navigation-hub.md`, `.gigacode/rules/00-project.md` (RULE-7), `.gigacode/rules/50-testing.md`, `docs/agent-queue/done/PLAN-Z1…Z4`, план `.gigacode/plans/1797319661290-swift-lagoon.plan.md`
 
 ---
 
-**Document version:** 1.2  
-**Last updated:** 2026-12-12  
-**Total ADRs:** 16  
-**Next review:** After Sprint 1 completion
+## Как добавить новый ADR
+
+1. Файл `ADR-NNN-short-title.md` создавать **не нужно** (конвенция зафиксирована в §Слои управления): запись ведётся секцией `### ADR-NNN: заголовок` в этом файле
+2. Заполнить поля: ID, Дата, Статус, Автор, Фаза
+3. Описать Context, Decision, Consequences (+ «Файлы»)
+4. Добавить ссылку на relevant spec files
+5. Обновить счётчик **Total ADRs** ниже и `docs/archive/checkpoint-history.md`
+6. Rationale по гейту 90.2 — в `docs/why/` (правило и ADR не заменяют друг друга)
+
+**Шаблоны:** скопировать секцию существующего ADR (например ADR-022) и изменить; отдельного файла шаблона в репозитории нет.
+
+---
+
+**Document version:** 1.3  
+**Last updated:** 2026-12-15 (Session 89 — ADR-022)  
+**Total ADRs:** 22 (ADR-001…ADR-022)  
+**Next review:** на закрытии трека SDD v2.1.0 (зона Z8)
