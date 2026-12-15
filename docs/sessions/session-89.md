@@ -83,7 +83,10 @@ git push origin --delete checkpoint-78-small
 
 ## 7. Открытое к следующему входу
 
-- Z1: заведение трека в `30-planning.md` (§Трек SDD v2.1.0), `PROJECT-MASTER-PLAN-v1.0.md` (фаза P12), `20-scope.md` G-38 + пересчёт «Итого», `70-techdebt.md` TD-22, `12-binding.md` v1.5.0, `README.md`, `13-runtime.md` §13.1 (префикс `PLAN-Z`), 8 файлов `docs/agent-queue/blocked/PLAN-Z1…Z8`.
-- Z2–Z6: валидатор → хаб → правки нормы → rationale/ADR-022 → архивирование навигаторов.
+- **Z1 ✅** (`8661db5`, `e78a487`, `5dfb4ff`): трек в `30-planning.md` (§Трек SDD v2.1.0), `PROJECT-MASTER-PLAN-v1.0.md` (E-6 + Sprint 26 + правило 4 в §5), `20-scope.md` G-38/G-39 + пересчёт «Итого» (38 / 186 SP), `70-techdebt.md` TD-22 + TD-19→1 SP, `12-binding.md` v1.5.0, `README.md`, `13-runtime.md` §13.1 (префикс `PLAN-Z`), 8 файлов очереди.
+- **Z2 ✅** (`b05a2e1`, `58ffbf8`): `scripts/audit-rules-pointers.ps1` (категории ok/planned/track/moved/shortref/external/dangling; флаги `-Hub`, `-Dup`, `-Baseline`, `-FailOnLiveDangling`), smoke-зонд дал exit 2 на битой ссылке, baseline `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md` (dangling=3).
+- **Z3 ✅** (`449b97c`, `dcf1b19`): создан хаб `NAVIGACIYA.md` (9 разделов, перенос ценности трёх навигаторов, матрица на 14 ролей, тематические матрицы переведены на `specs/`); прогон: `hub=ok`, `carrier-maps=1`, `ok=441 planned=71 moved=31 shortref=70 dangling=3`.
+- **B-BUG-58 (новый, P2)**: после удаления worktree (L3-14) `scripts/validate-spec-metadata.ps1` и `scripts/convert-specs-to-rn-overlay.ps1` падали на просроченном default `-SpecsRoot …\.worktrees\specs-rn\specs`; исправлено на `specs` в `main` (ADR-017), проверка: 36 файлов / 9×4 → OK.
+- Остаток трека: **Z4** (правки RULE-7 / framework 2.1.0 / 12-binding / 50-testing / README + закрытие трёх dangling), **Z5** (`docs/why/unified-navigation-hub.md` + ADR-022), **Z6** (архив навигаторов — команда PO), **Z7** (гейт `nav-audit` — после G-36), **Z8** (закрытие/ретро).
 - L3-14: **исполнено 2026-12-15** (см. раздел 5) — из открытого снято.
 - B-BUG-55 → VERIFIED **по TD-16** (решение PO 2026-12-15, L3-15): нужен `scripts/collect-usage.ps1` + `logs/sources/` + растущий M1-approx; ретро-восстановления S80–S89 нет. Далее: G-31 → G-26…G-29 (Sprint 24), E5/E6 (после G-36 в рамках G-39).
