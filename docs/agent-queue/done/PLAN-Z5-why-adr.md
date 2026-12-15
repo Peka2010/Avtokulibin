@@ -6,7 +6,7 @@ priority: medium
 depends_on: [PLAN-Z4]
 spec: n/a
 status: done
-result_commit: "см. chore(queue): PLAN-Z5 result_commit"
+result_commit: "eee6702"
 grade: good
 attempt: 1
 closed_at: "2026-12-15"
