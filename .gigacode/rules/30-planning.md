@@ -1,7 +1,7 @@
 # 30 — Planning: порядок планирования
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Дата обновления:** 2026-12-15 (Session 89 — L3-10 исполнено: RN-блок остаётся в Sprint 24, хвост SDD v2.0.0 (E5/E6/E8/E9) перенесён в Sprint 25–26; статусы E3/E4/E7 приведены к факту `80-escalation.md`) · 2026-12-14 (Session 88, E3 — §Ворота спринта из legacy РЕГЛАМЕНТa §8 и §Трек SDD v2.0.0)
+**Дата обновления:** 2026-12-15 (Session 89 — L3-10 исполнено: RN-блок остаётся в Sprint 24, хвост SDD v2.0.0 (E5/E6/E8/E9) перенесён в Sprint 25–26; статусы E3/E4/E7 приведены к факту `80-escalation.md`; заведён §Трек SDD v2.1.0 — навигация и индексы) · 2026-12-14 (Session 88, E3 — §Ворота спринта из legacy РЕГЛАМЕНТa §8 и §Трек SDD v2.0.0)
 **Источник:** `Sprints.md` (Sprint 0-21), `Fazy/0-Analiz/03-Sprint-Plan-and-RICE.md` (RICE-методика), `SPRINT-IMPLEMENTATION-PLAN.md` (Sprint 17-19). Данные Sprint 0–21/RICE/IMPLEMENTATION-PLAN — артефакт в репозитории, не тело файла.
 
 ---
@@ -77,7 +77,7 @@
 | E8 метрики headless (TD-16, M11–M14) | Process-Owner + Data-Engineer | 3 | 26 | после E5 |
 | E9 валидация, ретро, финализация трека SDD v2.0.0 | Process-Owner + Tester | 2 | 26 | после E5/E6/E8 |
 
-Итого carry-over: 16 SP в Sprint 25–26. Ёмкость Sprint 25 = G-32/G-33 (16 SP) − часть, переносимая на 26 при переполнении (фиксация carry-over обязательна, RULE-8); Sprint 26 открывается под процессный трк (см. §Трек SDD v2.1.0, когда будет заведён).
+Итого carry-over: 16 SP в Sprint 25–26. Ёмкость Sprint 25 = G-32/G-33 (16 SP) − часть, переносимая на 26 при переполнении (фиксация carry-over обязательна, RULE-8); Sprint 26 открывается под процессный трек (см. §Трек SDD v2.1.0 выше).
 
 ## Данные Sprint 0–21 / RICE / IMPLEMENTATION-PLAN
 
@@ -114,6 +114,24 @@
 | E9 валидация, ретро, финализация | 2 | Process-Owner + Tester | 26 | ⏳ carry-over |
 
 Правила трека: задачи E-серии не создают gaps сверх заведённых (G-35…G-37, с 2026-12-15 — также G-39); срыв E5 ⇒ эскалация L2 (раннер/инфраструктура), финансовая часть — L3-9/P10 только за PO; срыв E6 без команды PO ⇒ работы не выполняются (RULE-15.2).
+
+## Трек SDD v2.1.0: навигация и индексы (этапы Z1…Z8, Session 89)
+
+> План-график: `.gigacode/plans/1797319661290-swift-lagoon.plan.md`. Основание — ревизия индексации и навигации 2026-12-15 (`docs/sessions/session-89.md`). Носители: хаб `NAVIGACIYA.md`, валидатор `scripts/audit-rules-pointers.ps1`, CI-гейт `nav-audit`. Реестры: gap **G-38** (`20-scope.md`), **TD-22** (`70-techdebt.md`), задачи `PLAN-Z1…PLAN-Z8` (`docs/agent-queue/`). Ёмкость 19 SP: ядро Z1–Z5 (13 SP) — Sprint 26, хвост Z6–Z8 (6 SP) — Sprint 27.
+> Предпосылки (решение PO 2026-12-15): Z1–Z6 не ждут бюджета и не блокированы L3-10/L3-12; Z7 исполняется только после появления self-hosted раннера (G-36 в рамках проекта `G-39`); Z6 — остановочная точка RULE-15.2 (команда PO на перемещение live-файлов).
+
+| Этап | SP | Владелец | Спринт | Статус |
+|---|:--:|---|---|---|
+| Z1 регистрация трека в реестрах и очереди | 1 | Planner + Process-Owner | 26 | 🟡 выполняется (Session 89) |
+| Z2 валидатор `scripts/audit-rules-pointers.ps1` + baseline указателей | 3 | SRE-Engineer + Process-Owner | 26 | ⏳ |
+| Z3 хаб `NAVIGACIYA.md` + перенос ценности трёх навигаторов | 5 | Process-Owner + Architect | 26 | ⏳ |
+| Z4 правки RULE-7 / `framework.md` (process 2.1.0) / `12-binding.md` / `50-testing.md` / `README.md` | 3 | Process-Owner | 26 | ⏳ |
+| Z5 `docs/why/unified-navigation-hub.md` + ADR-022 | 1 | Process-Owner + Architect | 26 | ⏳ |
+| Z6 перенос навигаторов в `docs/archive/legacy/navigators-2026-11/` + гейт полноты | 2 | Process-Owner | 26–27 | ⏳ команда PO (RULE-15.2) |
+| Z7 CI-гейт `nav-audit` в `spec-validate` | 2 | SRE-Engineer | 27 | ⏳ блокер: раннер G-36 (E5) |
+| Z8 закрытие: реестры, ретро, чекпоинт | 2 | Process-Owner | 27 | ⏳ |
+
+Правила трека: новый носитель нормы один — `NAVIGACIYA.md` как навигация; карту «где живёт информация» продолжает давать RULE-7 (`00-project.md`), хаб обязан с ней сверяться (гейт `-Dup`). Исторические live-документы (`PROJECT-AUDIT-*`, `BLOCKERS-*`, `GAP-FIX-PLAN-*`, `session-83.md` и др.) не правятся — они в allowlist валидатора. Пороги `50-testing.md` и DoD `20-scope.md` не меняются (L3-3 не задействован); TD-19 сокращена до правок текстов и зависит от Z2 (валидатор один — в TD-22).
 
 ---
 

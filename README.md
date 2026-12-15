@@ -22,7 +22,8 @@ Autokulibin is an AI agent that helps users diagnose vehicle issues through a co
 | **Checkpoint** | [PROJECT-CHECKPOINT.md](PROJECT-CHECKPOINT.md) — единый чекпоинт состояния проекта (RULE-3/RULE-11), архитектура v16.0 |
 | **Master Plan** | [PROJECT-MASTER-PLAN-v1.0.md](PROJECT-MASTER-PLAN-v1.0.md) — Sprint 21-25 plan |
 | **Context** | [PROJECT-CONTEXT.md.bak](PROJECT-CONTEXT.md.bak) — [deprecated] — Project overview + quick links |
-| **Index** | [PROJECT-INDEX.md](PROJECT-INDEX.md) — Navigation by category |
+| **Index** | [PROJECT-INDEX.md](PROJECT-INDEX.md) — ⚠️ устаревший навигатор 2026-11-13: содержит несуществующие пути (`DEV-CHECKPOINT.md`, `track/development`); вывод из live — трек SDD v2.1.0 (зона Z6) |
+| **Навигация** | трек SDD v2.1.0 (Session 89): единый хаб `NAVIGACIYA.md` (вводится зоной Z3), валидатор `scripts/audit-rules-pointers.ps1`, гейт `nav-audit`; план-график — [.gigacode/plans/1797319661290-swift-lagoon.plan.md](.gigacode/plans/1797319661290-swift-lagoon.plan.md); карта носителей — RULE-7 |
 | **ADR** | [ADR-INDEX.md](ADR-INDEX.md) — Architecture Decision Records |
 | **Cross-Ref** | [CROSS-REFERENCE.md](CROSS-REFERENCE.md) — 150+ cross-links |
 | **Specs** | [specs/INDEX.md](specs/INDEX.md) — ярус `autokulibin-sdd/spec` 1.2.0: 36 спеков (9 экранов × 4) + 4 шаблона; носитель — `main` (ADR-017, E4), change requests — [specs/changes/](specs/changes/README.md) |

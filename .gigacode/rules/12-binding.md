@@ -1,7 +1,7 @@
 # 12 — Binding: Rule-to-Artifact Mapping
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Версия:** 1.4.0 (Session 88, 2026-12-14 — этап E3: ярусы `13-runtime.md`/`14-reglament.md`, спеки в `main`, зеркалирование вместо локального рабочего дерева) · 1.3.0 (Session 87, RULE-15.1/15.2) · 1.2.0 · 1.1.0 (Session 84, ADR-014)
+**Версия:** 1.5.0 (Session 89, 2026-12-15 — трек SDD v2.1.0: навигация и индексы (`NAVIGACIYA.md`, `scripts/audit-rules-pointers.ps1`, гейт `nav-audit`; TD-22 / G-38) · 1.4.0 (Session 88, 2026-12-14 — этап E3: ярусы `13-runtime.md`/`14-reglament.md`, спеки в `main`, зеркалирование вместо локального рабочего дерева) · 1.3.0 (Session 87, RULE-15.1/15.2) · 1.2.0 · 1.1.0 (Session 84, ADR-014)
 **Статус:** ✅ ACTIVE
 
 ---
@@ -38,6 +38,8 @@
 | Runtime (`13-runtime.md`) | реестр задач, статусы, Quality Grade, SLA, границы автономии headless, раннеры | `docs/agent-queue/`, `docs/agent-runs/`, `.gitverse/workflows/`, `logs/token-consumption.csv`, `infrastructure/SECRETS-REGISTRY.md` | SRE-Engineer (45), Process-Owner (90) |
 | Reglament (`14-reglament.md`) | активации ролей, навыки, протокол конфликта, контуры ревизии | `10-roles.md`, `docs/escalations/ESC-{N}.md`, `skills/`, `90-retrospective.md`, `docs/agent-runs/` | Process-Owner (90), Planner (30) |
 | Манифест фреймворка | ярусы и версии `autokulibin-sdd` | `.gigacode/framework.md`, `ADR-INDEX.md` (ADR-017…ADR-021) | Process-Owner (90), Architect (00) |
+| Навигация и индексы (трек SDD v2.1.0) | RULE-7 (единственная карта носителей) + хаб как точка входа | `NAVIGACIYA.md`, `README.md`, `specs/INDEX.md`, `ADR-INDEX.md`, `docs/archive/legacy/navigators-2026-11/`, `scripts/audit-rules-pointers.ps1` | Process-Owner (90), Architect (00) |
+| Гейт `nav-audit` | Runtime (`13-runtime.md` §13.4–13.6), гейт 50-testing | `.gitverse/workflows/spec-validate.yaml`, `open-spec.json` (`ci_integration.nav_audit`), `docs/agent-runs/` | SRE-Engineer (45), Tester (50) |
 | RULE-14 | Agent contracts | `docs/agent-profiles/` (вкл. AGENT-RN-018), `10-roles.md` | Process-Owner (90), Architect (00) |
 | RULE-15.1 (автономия) | правки файлов, команды, коммиты по зонам плана | `docs/why/commit-autonomy-l1.md`, `40-workflow.md` | Все роли |
 | RULE-15.2 (остановка) | L3, push/удаление, финализация | `80-escalation.md`, RULE-3 §3.1 | Process-Owner (90), Human PO |

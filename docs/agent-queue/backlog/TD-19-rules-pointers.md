@@ -1,9 +1,9 @@
 ---
 id: TD-19
 role: Process-Owner
-sp: 2
+sp: 1
 priority: medium
-depends_on: []
+depends_on: [PLAN-Z2]
 spec: n/a
 status: backlog
 block_reason: "проверка механики claim/release завершена (E5-подготовка)"
@@ -19,7 +19,7 @@ attempt: 1
 
 ## Acceptance criteria
 
-- [ ] `scripts/audit-rules-pointers.ps1`: извлекает пути из `.gigacode/rules/*.md`, `.gigacode/framework.md`, `README.md`, `ADR-INDEX.md` и проверяет существование (учитывая трек-ветки) — violations = 0
+- [ ] `scripts/audit-rules-pointers.ps1`: **исполняется в составе TD-22 (зона `PLAN-Z2`, трек SDD v2.1.0, план `.gigacode/plans/1797319661290-swift-lagoon.plan.md`)** — здесь только использование его отчёта; violations = 0 по live-носителям после правок текстов
 - [ ] Приложение D `docs/archive/legacy/multiagentnaya-komanda/REGLAMENT-RABOTY-KOMANDY.md` больше не ссылается на несуществующие пути либо уходит в архив этапом E7 (ADR-021)
 - [ ] Числа спеков согласованы во всех носителях: 36 (+4 шаблона) — README, specs/INDEX.md, framework.md
 - [ ] `TOKEN-LOGS.md`, `TOKEN-METRICS-HISTORY.md`, `TOKEN-METRICS-SESSION-81.md` перемещены в `docs/archive/legacy/` (RULE-7: метрики = TOKEN-METRICS.md + logs/*.csv)
@@ -28,4 +28,4 @@ attempt: 1
 
 ## Ссылки
 
-`docs/archive/reorg-2026-12/scope.md` §C.1, `12-binding.md` (пятничный контроль), ADR-021
+`docs/archive/reorg-2026-12/scope.md` §C.1, `12-binding.md` (пятничный контроль), ADR-021, трек SDD v2.1.0 (`PLAN-Z2`)

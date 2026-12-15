@@ -28,7 +28,9 @@
 Формат файла задачи — frontmatter:
 
 ```yaml
-id: G-26              # G-/TD-/B-BUG-/FE-/BE-/ADR- или PLAN-E{n}
+id: G-26              # G-/TD-/B-BUG-/FE-/BE-/ADR- или PLAN-E{n} / PLAN-Z{n} (зона план-графика);
+                      # id = первые два токена имени файла, поэтому суффиксы не должны
+                      # давать новый id (см. scripts/audit-agent-queue.ps1)
 role: RN-Frontend     # роль из 10-roles.md
 sp: 5
 priority: high        # critical | high | medium | low (Приложение C РЕГЛАМЕНТА)
