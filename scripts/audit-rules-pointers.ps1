@@ -64,6 +64,7 @@ $planned = @(
     '^logs/session-task-map\.csv$',
     '^\.gitverse(/.*)?$',
     '^docs/why/unified-navigation-hub\.md$',
+    '^docs/archive/reorg-2026-12/navigators-move\.md$',
     '^src/backend(/.*)?$',
     '^src/web(/.*)?$',
     '^infrastructure(/.*)?$',
@@ -72,11 +73,11 @@ $planned = @(
     '^ADR-NNN',                                    # конвенция именования ADR (плейсхолдер)
     '^templates/ADR-template\.md$',                # «если будет создан» — не норма
     '^\.?markdownlint',                            # конфиг внешнего линтера в примере команды
-    '^\u0411\u0438\u0437\u043d\u0435\u0441-\u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f_'  # иллюстративный пример RULE-2
+    '^Бизнес-требования_'                         # иллюстративный пример RULE-2
 )
 
 $ext = 'md|yaml|yml|json|jsonl|csv|ps1|psm1|py|sh|txt|html|pptx|docx|xlsx|puml|bin|properties'
-$rxToken = [regex]("(?<![\w./-])(?:\./)?[\p{L}\p{N}._-]+(?:/[\p{L}\p{N}._?-]+)*\.(?:$ext)")
+$rxToken = [regex]("(?<![\w./-])(?:\.\/)?\.?[\p{L}\p{N}][\p{L}\p{N}._-]*(?:/[\p{L}\p{N}._-]+)*\.(?:$ext)")
 $rxExternal = [regex]'^(~|%|[A-Za-z]:[\\/]|https?://|\$)'
 # вне-репозиторные файлы клиента/IDE (их существование в репозитории не проверяется)
 $rxKnownExternal = [regex]'^(usage_record\.jsonl?|settings\.json(\..*)?|mcp-secrets-v2\.bin|gigaide\.properties|device_id|tip_history\.json|output-language\.md|audit\.log)$'
@@ -109,11 +110,13 @@ foreach ($file in $Scan) {
 
     foreach ($line in $lines) {
         if ($line -match $rxTreeLine) { continue }   # дерево каталога в листинге
-        if ($line -match '\u274c') { continue }        # иллюстративные примеры (RULE-2)
+        if ($line -match '❌') { continue }        # иллюстративные примеры (RULE-2)
         foreach ($m in $rxToken.Matches($line)) {
-            $cand = $m.Value.Trim().TrimEnd('.').TrimStart('.')
+            $cand = $m.Value.Trim().TrimEnd('.')
+            if ($cand -match '^\./') { $cand = $cand.Substring(2) }   # относительный префикс убираем, ведущую точку каталога — нет
             if ($cand -match '^https?://') { continue }
-            if ($cand -match '^[-.]') { continue }            # фрагменты вида -ios.yaml, .py
+            if ($cand -match '^-') { continue }                       # фрагменты вида -ios.yaml
+            if ($cand -match '^\.[^/]*$') { continue }                # dot-file без каталога (.markdownlint-cli2.yaml)
             if ($cand -match '^[\d._-]+\.md$') { continue }   # «001…018.md» — разрыв диапазона
             if ($cand -match '[*?<>]') { continue }           # шаблоны и глобы
             $key = "$relFile|$cand"
