@@ -1,5 +1,7 @@
 # Project Index — АвтоКулибин
 
+> ⚠️ **Статус 2026-12-15 (ревизия индексации, трек SDD v2.1.0):** устаревший навигатор. Блок «Branch Navigation» не соответствует фактическим веткам (`track/development`, `DEV-CHECKPOINT.md`, `MKTG-CHECKPOINT.md` отсутствуют) и противоречит RULE-11 «единый чекпоинт»; `GIGACODE.md`, `BUG-TRACKER.md`, `TECHNICAL-DEBT-BACKLOG.md`, `TOKEN-LOGS.md`, `TOKEN-METRICS-HISTORY.md`, `Consensus-Fix-List-v13.md.bak`, `Мультиагентная-команда/*` перемещены в `docs/archive/`; `src/web/tests/README.md` в трек-ветке лежит как `web/tests/README.md`; «13 specs» против фактических 36 + 4 шаблона; 8 ссылок на deliverables MKTG ведут в несуществующие каталоги. Живая ценность (каталог корневых артефактов, deep-dive `Fazy/`, File Move Log Session 68) переносится в `NAVIGACIYA.md` (зона Z3), файл выводится из live зоной Z6. Актуальное состояние — `PROJECT-CHECKPOINT.md`.
+
 **Дата создания:** 2026-11-13 (Session 68)
 **Версия:** 1.1 (MKTG Track navigation added)
 

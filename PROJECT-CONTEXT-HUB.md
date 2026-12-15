@@ -1,5 +1,7 @@
 # 📚 Хаб Проектного Контекста — АвтоКулибин (DTSNSSUM)
 
+> ⚠️ **Статус 2026-12-15 (ревизия индексации, трек SDD v2.1.0):** устаревший навигатор. «ПРАВИЛО АКТУАЛИЗАЦИИ» предписывает править `CHECKPOINT.md` — такого файла нет, действует RULE-11 (`PROJECT-CHECKPOINT.md`); пути `PROJECT-CONTEXT.md`, `Fazy/2-…/2.5-Design-Approval/ESCALATION-MATRIX-v1.0.md`, `ROLE-INSTRUCTIONS-v1.0.md`, `WORK-PROCESSES-v1.0.md`, `Мультиагентная-команда/`, каталоги `security-review-scans/`, `source-documents/`, `архив/`, файлы `pipeline.yml`, `network-policies`, `gateways/`, `DESIGN-REVIEW-PROTOTYPE-v3.0.html` отсутствуют (реальные носители — `docs/agent-profiles/`, `docs/archive/**`, `infrastructure/`, каталоги требований в корне). Метод частотности и ролевая матрица переносятся в `NAVIGACIYA.md` (зона Z3, 14 ролей v2.2), файл выводится из live зоной Z6.
+
 **Дата создания:** 2026-10-19
 **Дата ревизии:** 2026-10-22
 **Версия:** 1.2
