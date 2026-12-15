@@ -123,7 +123,7 @@
 | Состояние и история | `PROJECT-CHECKPOINT.md` · `docs/archive/checkpoint-history.md` · `docs/sessions/session-89.md` (и ранее) · `TOKEN-METRICS.md` + `logs/` | актуально · история (append-only) |
 | Спецификации | `specs/INDEX.md` (36 спеков + 4 шаблона), `specs/api/`, `specs/data-model/`, `specs/screens/`, `specs/changes/`, `open-spec.json` | актуально (носитель `main` с E4) |
 | Планы и график | `PROJECT-MASTER-PLAN-v1.0.md`, `.gigacode/rules/30-planning.md`, `Sprints.md`, `project-plan-overview.md`, `SPRINT-IMPLEMENTATION-PLAN.md`, `GAP-FIX-PLAN-v1.0.md`, `.gigacode/plans/` | актуально · отдельные sections истории S0–21 |
-| Roadmap | `Fazy/0-Analiz/04-Roadmap.md`, `Fazy/2-Implementation/ROADMAP-WEB-VERSION.md` | актуально (RULE-7 содержит устаревший указатель на отсутствующий месячный roadmap — правка в Z4) |
+| Roadmap | `Fazy/0-Analiz/04-Roadmap.md`, `Fazy/2-Implementation/ROADMAP-WEB-VERSION.md` | актуально (RULE-7 исправлена зоной Z4: отдельный месячный roadmap-файл в репозитории не ведётся) |
 | Requirements (вход) | каталоги требований и аддендумы (см. LOW-таблицу) | актуально как источник требований |
 | Архитектура/дизайн (детали) | `Fazy/1-Design/*` (32 файла: контракт, модель, state machines, интеграции, экраны, токены, deep link, regression plan) | live-ref / reference-only, не носитель нормы |
 | Инфраструктура | `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `infrastructure/SECRETS-REGISTRY.md`, `ENVIRONMENT-GUIDE.md`, `05-Risk-Register.md` | актуально (раннер — G-36/G-39) |

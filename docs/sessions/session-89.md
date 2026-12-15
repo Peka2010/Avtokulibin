@@ -94,3 +94,30 @@ git push origin --delete checkpoint-78-small
 - Остаток трека: **Z7** (гейт `nav-audit` в `spec-validate` — после G-36/G-39), **Z8** (закрытие реестров, ретро, чекпоинт).
 - L3-14: **исполнено 2026-12-15** (см. раздел 5) — из открытого снято.
 - B-BUG-55 → VERIFIED **по TD-16** (решение PO 2026-12-15, L3-15): нужен `scripts/collect-usage.ps1` + `logs/sources/` + растущий M1-approx; ретро-восстановления S80–S89 нет. Далее: G-31 → G-26…G-29 (Sprint 24), E5/E6 (после G-36 в рамках G-39).
+
+---
+
+## 8. Закрытие сессии (финализация 2026-12-15)
+
+**Выполнено за сессию:** трек SDD v2.1.0 зоны **Z1–Z6** (15 SP) + решения PO по долгу (L3-9 переосмыслен → G-39; L3-10 carry-over; L3-12 частично; L3-14 исполнено; L3-15), B-BUG-57 VERIFIED, B-BUG-58 зарегистрирован и исправлен.
+
+**Коммиты:** `74c7fce`, `817f72c`, `e136d2d`, `8661db5`, `e78a487`, `5dfb4ff` → запушено `82ddcd7`; далее `b05a2e1`, `58ffbf8` → `69fc94e`; `dcf1b19`, `449b97c` → `9cfc6e9`; `b9505cc`, `eee6702`, `9cfc6e9`; `480c0d6`, `c02abaa` + коммиты финализации.
+
+**Метрики (RULE-13):** `SOURCE FROZEN` — возраст источника **11,1 дня** (новейшая запись `usage_record.jsonl` 04.12 15:05); M1 = 27 505 226, M2 = 13 752 613, M4: Process-Owner = 25 881 973, M6 = 13 752 613 (unique tasks 0), M7 = 611 185,74, C1 = 178 783,97 ₽; токены S89 = **N/A (data loss)**; `logs/token-consumption.csv` не изменился → коммита `chore(metrics)` нет by design; привязка задач — строка S89 в `logs/session-task-registry.csv` (SP=15). Закрытие перенесено на TD-16 (L3-15).
+
+**Зелёные гейты на финали:** `audit-rules-pointers.ps1 -Hub -Dup -FailOnLiveDangling -Baseline …` → `dangling=0`, `hub=ok`, `carrier-maps=1`, exit 0; `verify-legacy-archive.ps1 -Navigators` → 3/3, `-PostDat` → 83/83; `validate-spec-metadata.ps1` → 36 / 9×4 OK; `audit-rn-native-mentions.ps1` → violations 0; `audit-agent-queue.ps1` → OK (13 задач).
+
+### Задачи на завтра (2026-12-16)
+
+| # | Задача | Носитель | Что делать |
+|---|---|---|---|
+| 1 | **G-39 / PLAN-G39** — проект архитектуры развёртывания инфраструктуры | `docs/agent-queue/backlog/PLAN-G39-infra-arch.md`, `20-scope.md` G-39, `infrastructure/ENVIRONMENTS.md` | начать с PO: топология dev/stage/prod, требования к self-hosted раннеру, сетевой контур, порядок запуска и откат; бюджет не считает агент |
+| 2 | **Z7** — блокирующий `nav-audit` | `docs/agent-queue/blocked/PLAN-Z7-ci-gate.md` | исполняется после G-36 (шаг в `spec-validate.yaml` + `open-spec.json` + отчёт в `docs/agent-runs/`); локально гейт уже рабочий |
+| 3 | **Z8** — закрытие трека SDD v2.1.0 | `docs/agent-queue/blocked/PLAN-Z8-closeout.md` | G-38/TD-22 → CLOSED, finding в `90-retrospective.md` (гейт 90.5), пересчёт «Итого» |
+| 4 | **TD-19** — текстовые правки по отчёту валидатора | `docs/agent-queue/backlog/TD-19-rules-pointers.md` (1 SP, `depends_on: [PLAN-Z2]` — выполнен) | разобрать `moved=32` и `shortref=73` из `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md` (крупнейшие источники: `ADR-INDEX.md`, `.gigacode/framework.md`, `specs/INDEX.md`, `10-roles.md`) |
+| 5 | **TD-16** — адаптеры учёта токенов | `70-techdebt.md` (3 SP, приоритет повышен, спринт 23–24) | `scripts/collect-usage.ps1` + `logs/sources/`; носитель закрытия B-BUG-55 (L3-15) |
+| 6 | **G-31 → G-26…G-29** | `20-scope.md`, `30-planning.md` Sprint 24 | EAS organization и аккаунты сторов открывает PO; затем старт RN-блока |
+| 7 | **L3-12** — `untrack backups/` | `80-escalation.md` L3-12, G-37, TD-21 | команда PO не выдана; расписание `mirror-backup` — после G-36 |
+| 8 | пуш тегов финализации | RULE-3 §3.1 п.7 | `git push origin main --follow-tags` (выполняется в этой финализации) |
+
+Решение PO «заверши сессию» принято в 2026-12-15; чекпоинт v2.9, тег `session-89-final`.
