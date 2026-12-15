@@ -123,7 +123,7 @@
 | Этап | SP | Владелец | Спринт | Статус |
 |---|:--:|---|---|---|
 | Z1 регистрация трека в реестрах и очереди | 1 | Planner + Process-Owner | 26 | ✅ `8661db5` (+ `e78a487` статусы навигаторов) |
-| Z2 валидатор `scripts/audit-rules-pointers.ps1` + baseline указателей | 3 | SRE-Engineer + Process-Owner | 26 | ✅ (Session 89; baseline `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md`: dangling=3) |
+| Z2 валидатор `scripts/audit-rules-pointers.ps1` + baseline указателей | 3 | SRE-Engineer + Process-Owner | 26 | ✅ `b05a2e1` (Session 89; baseline `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md`: dangling=3) |
 | Z3 хаб `NAVIGACIYA.md` + перенос ценности трёх навигаторов | 5 | Process-Owner + Architect | 26 | ⏳ |
 | Z4 правки RULE-7 / `framework.md` (process 2.1.0) / `12-binding.md` / `50-testing.md` / `README.md` | 3 | Process-Owner | 26 | ⏳ |
 | Z5 `docs/why/unified-navigation-hub.md` + ADR-022 | 1 | Process-Owner + Architect | 26 | ⏳ |
