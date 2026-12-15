@@ -1,0 +1,72 @@
+# Session 89 — 2026-12-15
+
+**Тема:** ревизия индексации и навигации по информации проекта → трек SDD v2.1.0; фиксация решений PO по открытому долгу.
+**Ветка:** `main` · **Чекпоинт на входе:** v2.7 (Session 88 FINAL) · **Метрики:** SOURCE FROZEN (см. §4)
+
+---
+
+## 1. Аудит индексации и навигации (read-only)
+
+Метод: `read_file` + `glob` + `git ls-files` / `git ls-tree -r <branch>` / `git branch -a` (без правок). Проверены все пути-кандидаты трёх корневых навигаторов и актуальных указателей.
+
+| Носитель | Версия / дата | Вывод |
+|---|---|---|
+| `CROSS-REFERENCE.md` | v1.0, 2026-09-29 | единственный тематический индекс «тема → секции» живых `Fazy/1-Design/*` (32 файла) и `Fazy/0-Analiz/*` (9 путей) + Epic↔BRD↔US↔Sprint + QG (10/7/91/82) + Error codes; §6 ведёт в удалённый на E7 `Мультиагентная-команда/`; 0 ссылок на `specs/screens/*` (ADR-014/017); «12 Agents» против 14 ролей v2.2 |
+| `PROJECT-INDEX.md` | v1.1, 2026-11-13 | каталог 20+ живых корневых артефактов и **File Move Log (Session 68)** больше нигде не собраны; ложные: ветка `track/development`, `DEV-CHECKPOINT.md`, `MKTG-CHECKPOINT.md`, `GIGACODE.md`, `BUG-TRACKER.md`, `TECHNICAL-DEBT-BACKLOG.md`, `TOKEN-LOGS.md`, `TOKEN-METRICS-HISTORY.md`, `Consensus-Fix-List-v13.md.bak`, `src/web/tests/README.md` (в трек-ветке путь `web/tests/README.md`), «13 specs, 5 categories», `MKTG/ESCALATION-MATRIX.md`, `MKTG/TEAM-ARCHITECTURE.md` и 8 ссылок на deliverables; 0 ссылок на `PROJECT-CHECKPOINT.md` |
+| `PROJECT-CONTEXT-HUB.md` | v1.2, 2026-10-22 | ценность — метод частотности (HIGH/MEDIUM/LOW) и матрица «роль → уровень»; ложные пути: `CHECKPOINT.md`, `PROJECT-CONTEXT.md`, `ESCALATION-MATRIX-v1.0.md` в `Fazy/2-…`, `ROLE-INSTRUCTIONS`/`WORK-PROCESSES`, `security-review-scans/`, `source-documents/`, `архив/`, `pipeline.yml`, `network-policies`, `gateways/`, `DESIGN-REVIEW-PROTOTYPE-v3.0.html`; хвост с путём чужой macOS-машины; предписывает правку файла, противоречащую RULE-11 |
+
+Находки сверх навигаторов:
+
+1. Висячая строка **внутри нормы**: `00-project.md` RULE-7 «Roadmap | `ROADMAP-18-MONTH.md`» — файла нет ни в `main`, ни в трек-ветках; реальные носители `Fazy/0-Analiz/04-Roadmap.md`, `Fazy/2-Implementation/ROADMAP-WEB-VERSION.md`. В перечне TD-19 отсутствовала.
+2. `README.md` (обновлён 2026-12-14) частично устарел: висячая `PROJECT-CONTEXT.md.bak`, блок «Current Sprint Summary (Session 76)», «Gaps Fixed 19/24 (79%)», «TD 11 SP Legacy + 29 SP Preventive».
+3. Машинного контроля целостности индексов нет: `scripts/` — 14 скриптов, `audit-rules-pointers.ps1` отсутствует, хотя на него ссылаются `framework.md` §Проверка п.2 и `14-reglament.md` §14.5 (плановый носитель TD-19 / E9).
+4. Плановые носители (не дефекты): `docs/agent-runs/`, `docs/escalations/`, `skills/`-реестр, `scripts/collect-usage.ps1` (TD-16).
+5. Норма навигации дублируется в 6 носителях (3 навигатора + README + RULE-7 + framework.md) → нарушение RULE-7.
+
+## 2. Трек SDD v2.1.0 (план и реестры)
+
+План-график: `.gigacode/plans/1797319661290-swift-lagoon.plan.md` (зоны Z1–Z8, 19 SP: ядро Z1–Z5 = 13 SP → Sprint 26, хвост Z6–Z8 = 6 SP → Sprint 27; хаб `NAVIGACIYA.md`; валидатор `scripts/audit-rules-pointers.ps1` + CI-гейт `nav-audit`; перенос навигаторов в `docs/archive/legacy/navigators-2026-11/`).
+
+Решения PO, зафиксированные в реестрах: один хаб + валидатор с CI-гейтом; навигаторы — сначала перенос ценности, затем архивирование; оформление одновременно как gap `G-38` и `TD-22`; приоритет — после закрытого долга.
+
+Стыковка с TD-19: валидатор создаётся один раз в TD-22 (Z2), TD-19 сводится к правкам текстов по его отчёту (SP 2 → 1).
+
+## 3. Решения PO по открытому долгу (исполнено в этой сессии)
+
+| Пункт | Решение | Запись |
+|---|---|---|
+| B-BUG-57 | отзыв/ротация легаси-креденциалов подтверждена PO | `60-defects.md`: OPEN → **VERIFIED** (2026-12-15); `70-techdebt.md` TD-20 — снята зависимость; значения не извлекались |
+| L3-9 (гейт 0.8) | бюджет фиксирует только PO, агент сумм не пишет; вместо него — совместный проект архитектуры развёртывания | `20-scope.md` — новый gap **G-39** (5 SP) + `docs/agent-queue/backlog/PLAN-G39-infra-arch.md`; `ADR-INDEX.md` ADR-015 остаётся Proposed; `infrastructure/ENVIRONMENTS.md` — статус |
+| L3-10 | RN-блок остаётся в Sprint 24 (21 SP), хвост SDD (E5, E6, E8, E9 ≈ 16 SP) → Sprint 25–26 | `30-planning.md` — §Sprint 25–26 (carry-over) + строки §Трек SDD v2.0.0; `80-escalation.md` L3-10 |
+| L3-12 | `untrack backups/` — команда **не выдана**; расписание `mirror-backup` отложено до G-36 | `20-scope.md` G-37, `70-techdebt.md` TD-21, `80-escalation.md` L3-12 |
+| L3-14 (новая запись) | выдана команда на удаление `.worktrees/specs-rn` и ветки `checkpoint-78-small` (локально + origin) | см. §5 — исполнение заблокировано политикой клиента |
+| B-BUG-55, G-31 | не подтверждены | статусы сохранены (RESOLVED / PENDING) |
+
+Счётчики сверены скриптом: `git grep -c -E "^\| G-[0-9]+ \|"` → 37 строк gaps (14 CLOSED, 21 PENDING, 2 IN PROGRESS, 167 SP); `pwsh -File scripts/audit-agent-queue.ps1` → OK, 5 задач с Id.
+
+Коммиты сессии: `74c7fce` (план трека + задача PLAN-G39), `817f72c` (записи решений PO в 20/30/60/70/80, ADR-INDEX, ENVIRONMENTS).
+
+## 4. Метрики (RULE-13)
+
+`scripts/parse-gigacode-to-csv.ps1` → **WARNING SOURCE FROZEN**: новейшая запись `usage_record.jsonl` — 2026-12-04, возраст 10,8 дня; CSV — 2 строки. `scripts/calculate-token-metrics.ps1` → M1 = 27 505 226, M2 = 13 752 613, M3 = N/A (tagged tokens 0), M4: Process-Owner = 25 881 973 токенов, M6 = 13 752 613 (unique tasks 0 — ID в сообщениях коммитов рабочей волны не размечены), M7 = 611 185,74, C1 = 178 783,97 ₽. Токены S89 = **N/A (data loss)**; `logs/token-consumption.csv` не изменился → коммита `chore(metrics)` нет by design.
+
+## 5. Заблокировано политикой клиента (исполняет Human PO вручную)
+
+Сверка перед удалением выполнена и подтверждает безопасность: `git branch --merged main` → `checkpoint-78-small` слита в `main`; `git tag --contains 0491f64` → 11 тегов (`pre-sdd-v2`, `session-81…88-final`, `session-83-checkpoint-v1.7`, `sprint-21-complete`); `git ls-remote origin checkpoint-78-small` → `0491f64acc1b4457c240257500f405ef8fed6296`; `git status --short` в `.worktrees/specs-rn` → пусто.
+
+Команды `git worktree remove .worktrees/specs-rn` и `git branch -D checkpoint-78-small` **отклонены политикой безопасности клиента GigaCode** (агентская консоль), как и их комбинации. Выполнить PO:
+
+```
+git worktree remove .worktrees/specs-rn
+git branch -D checkpoint-78-small
+git push origin --delete checkpoint-78-small
+```
+
+Ветка `specs` (снапшот с тегами) не удаляется. `PROJECT-CHECKPOINT.md` §Ветки будет обновлён на финализации сессии после фактического исполнения.
+
+## 6. Открытое к следующему входу
+
+- Z1: заведение трека в `30-planning.md` (§Трек SDD v2.1.0), `PROJECT-MASTER-PLAN-v1.0.md` (фаза P12), `20-scope.md` G-38 + пересчёт «Итого», `70-techdebt.md` TD-22, `12-binding.md` v1.5.0, `README.md`, `13-runtime.md` §13.1 (префикс `PLAN-Z`), 8 файлов `docs/agent-queue/blocked/PLAN-Z1…Z8`.
+- Z2–Z6: валидатор → хаб → правки нормы → rationale/ADR-022 → архивирование навигаторов.
+- L3-14: фактическое удаление worktree/ветки (см. §5).
+- B-BUG-55 (VERIFIED после живого `usage_record.jsonl`), G-31 → G-26…G-29 (Sprint 24), E5/E6 (после G-36 в рамках G-39).
