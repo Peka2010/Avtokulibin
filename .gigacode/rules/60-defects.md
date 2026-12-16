@@ -2,7 +2,7 @@
 
 **Дата создания:** 2026-12-11 (Session 2612111)
 **Источник:** архивный `docs/archive/rules-pre-reorg/BUG-TRACKER.md` (B-BUG-01…B-BUG-53; активные дефекты — этот файл), DEVELOPMENT-PROTOCOL.md (§7 Testing Protocol).
-**Дата обновления:** 2026-12-16 (Session 90 — зарегистрирован **B-BUG-59**: значение API-ключа Foundation Models засвечено в чате при вводе через `Read-Host` без `-AsSecureString`; ротация за PO) · 2026-12-15 (Session 89 — B-BUG-57 → VERIFIED: отзыв/ротация легаси-креденциалов подтверждена Human PO; B-BUG-55 — условие VERIFIED переопределено PO на закрытие по TD-16; зарегистрирован **B-BUG-58** (скрипты ссылались на удалённый worktree, исправлено в Session 89) · 2026-12-14 (Session 88 — B-BUG-57 легаси-креденциалы (E0), путь источника исправлен (E3))
+**Дата обновления:** 2026-12-16 (Session 90 — зарегистрирован **B-BUG-59**: значение API-ключа Foundation Models засвечено в чате при вводе через `Read-Host` без `-AsSecureString`; финализация S90: **B-BUG-59 → RESOLVED** (PO перевыпустил ключ, старый удалён; VERIFIED после health-check), **B-BUG-58 → VERIFIED** (повторные прогоны: specs 36 OK, dangling=0) · 2026-12-15 (Session 89 — B-BUG-57 → VERIFIED: отзыв/ротация легаси-креденциалов подтверждена Human PO; B-BUG-55 — условие VERIFIED переопределено PO на закрытие по TD-16; зарегистрирован **B-BUG-58** (скрипты ссылались на удалённый worktree, исправлено в Session 89) · 2026-12-14 (Session 88 — B-BUG-57 легаси-креденциалы (E0), путь источника исправлен (E3))
 
 ---
 
@@ -189,7 +189,7 @@
 | Severity | 🟡 P2 Medium (гейт `spec-validate` падал бы на первой же джобе; обходной путь — явный `-SpecsRoot specs`) |
 | Компонент | `scripts/validate-spec-metadata.ps1`, `scripts/convert-specs-to-rn-overlay.ps1` |
 | Зависимые задачи | L3-14 (удаление worktree 2026-12-15), ADR-017 (носитель `specs` — `main`), трек SDD v2.1.0 (зона Z3) |
-| Статус | **RESOLVED** (исправлено в Session 89; VERIFIED на финализации — повторные прогоны уже зелёные) |
+| Статус | **VERIFIED** (2026-12-16, финализация Session 90: `validate-spec-metadata.ps1` → 36 / 9×4 / OK; `audit-rules-pointers.ps1 -Hub -Dup -FailOnLiveDangling` → dangling=0, exit 0) |
 | Owner | SRE-Engineer (45) + Process-Owner (90) |
 | Спринт | 23 |
 | Дата обнаружения | 2026-12-15 |
@@ -214,7 +214,7 @@
 | Severity | 🟡 P2 Medium (ключscoped к одному сервису Foundation Models, тратит только LLM-лимиты/деньги БЯМ; репозиторий и инфраструктура облака не затронуты; но значение теперь в журнале чата навсегда — обесценивается только ротацией) |
 | Компонент | Доступ №13 `infrastructure/SECRETS-REGISTRY.md`: API-ключ `gigacode-api-key` сервисного аккаунта `gigacode-service` |
 | Зависимые задачи | RULE-5.2, `13-runtime.md` §13.8-2 (секреты не выводятся), ADR-015/G-30 (LLM-контур), `docs/why/model-choice.md` |
-| Статус | **OPEN** (ротация — за Human PO) |
+| Статус | **RESOLVED** (2026-12-16: Human PO перевыпустил ключ, старый `gigacode-api-key` удалён в кабинете — засвеченное значение обесценено; **VERIFIED** — после записи нового ключа в `%USERPROFILE%\.cloudru\fm-api.key` (ввод только `-AsSecureString`) и health-check БЯМ `foundation-models.api.cloud.ru/v1` в следующей сессии) |
 | Owner | Process-Owner (90); ротацию выполняет Human PO |
 | Спринт | 23 |
 | Дата обнаружения | 2026-12-16 |
