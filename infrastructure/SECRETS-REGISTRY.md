@@ -18,6 +18,7 @@
 | 9 | Apple Distribution/Provisioning + App Store Connect API key | EAS credentials | Release-Manager (45) | Apple Developer (закупка — L3-9) | по сроку сертификатов | G-31, `APP-STORE-IOS-PREP.md` |
 | 10 | SMS-шлюз, платёжный провайдер (SberPay) | секреты раннера/бэкенда | Implementer (40) + Security (00) | контракты Phase 2.1 Procurement | по контракту | P10 Procurement |
 | 11 | JWT signing key backend | секрет среды backend | SRE-Engineer (45) | генерация, хранение в secret-store | 180 дней | `specs/api/01-API-Contract.yaml` |
+| 12 | Cloud.ru Evolution: ключ доступа сервисного аккаунта `gigacode-service` (Key ID `68aa****c06e`) для CLI `evo` (Evolution CMCP, официальный инструмент управления облаком) | `%APPDATA%\evo\credentials.yaml` (ACL — только пользователь; значение в чат/репозиторий не вносилось — ввод был интерактивным в терминале PO) | Human PO (выпуск/роли) / SRE-Engineer (использование) | console.cloud.ru → Сервисные аккаунты → Ключи доступа → Создать ключ (либо `evo login`) | срок ключа до 2027-06-14; **рекомендуемая ротация/сужение роли — решение PO** (сейчас `platform.project.admin`); отзыв: удалить ключ в кабинете + `evo configure delete` | G-39/`PLAN-G39`, `infrastructure/CLOUDRU-INVENTORY.md` |
 
 ## Правила обращения
 

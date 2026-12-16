@@ -16,6 +16,7 @@
 | I-5 | EAS ↔ App Store | App Store Connect API key + сертификаты в EAS | Release-Manager | `eas submit -p ios` → TestFlight internal |
 | I-6 | cloud.ru LLM ↔ Backend | ADR-005 factory (смена провайдера GigaChat → cloud.ru LLM без изменения интерфейса) | Architect + Implementer | Интеграционный тест diagnosis через dev-стенд |
 | I-7 | Секреты | Единое реестр-хранилище (выбор — ADR-015): rotation policy, доступ по ролям; **не в коде/PDF** (00-project, §Права) | Security | Аудит секретов перед stage (G-32) |
+| I-8 | Windows ↔ панель управления cloud.ru (инвентарь/проектирование) | официальный CLI `evo` v1.9.2 (Evolution CMCP, Cloud.ru), профиль `agent`, ключ сервисного аккаунта `gigacode-service` (строка 12 SECRETS-REGISTRY); MCP-режим `evo mcp --read-only` — опция | SRE + Human PO (роли/отзыв) | `evo whoami`/`evo doctor` exit 0 (2026-12-16) + инвентарь `infrastructure/CLOUDRU-INVENTORY.md` |
 
 ## Правила
 
