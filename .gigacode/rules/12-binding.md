@@ -1,7 +1,7 @@
 # 12 — Binding: Rule-to-Artifact Mapping
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Версия:** 1.5.0 (Session 89, 2026-12-15 — трек SDD v2.1.0: навигация и индексы (`NAVIGACIYA.md`, `scripts/audit-rules-pointers.ps1`, гейт `nav-audit`; TD-22 / G-38) · 1.4.0 (Session 88, 2026-12-14 — этап E3: ярусы `13-runtime.md`/`14-reglament.md`, спеки в `main`, зеркалирование вместо локального рабочего дерева) · 1.3.0 (Session 87, RULE-15.1/15.2) · 1.2.0 · 1.1.0 (Session 84, ADR-014)
+**Версия:** 1.6.0 (Session 90, 2026-12-16 — RULE-16 «дешифровка идентификаторов» (L3-16), rationale `docs/why/identifier-decoding.md`; process-ярус 2.2.0) · 1.5.0 (Session 89, 2026-12-15 — трек SDD v2.1.0: навигация и индексы (`NAVIGACIYA.md`, `scripts/audit-rules-pointers.ps1`, гейт `nav-audit`; TD-22 / G-38) · 1.4.0 (Session 88, 2026-12-14 — этап E3: ярусы `13-runtime.md`/`14-reglament.md`, спеки в `main`, зеркалирование вместо локального рабочего дерева) · 1.3.0 (Session 87, RULE-15.1/15.2) · 1.2.0 · 1.1.0 (Session 84, ADR-014)
 **Статус:** ✅ ACTIVE
 
 ---
@@ -44,6 +44,7 @@
 | RULE-15.1 (автономия) | правки файлов, команды, коммиты по зонам плана | `docs/why/commit-autonomy-l1.md`, `40-workflow.md` | Все роли |
 | RULE-15.2 (остановка) | L3, push/удаление, финализация | `80-escalation.md`, RULE-3 §3.1 | Process-Owner (90), Human PO |
 | RULE-15.3 (уровень клиента) | диалоги сохранения/команд в GigaCode-клиенте | `docs/why/commit-autonomy-l1.md` | Human PO (настройки IDE) |
+| RULE-16 (дешифровка) | идентификаторы реестров с пояснением смысла при первом упоминании (ответы PO, отчёты, документы) | `docs/why/identifier-decoding.md`, `NAVIGACIYA.md`, реестры `20/60/70/80`, `ADR-INDEX.md`, `docs/agent-queue/` | Все роли; контроль Process-Owner (90) |
 
 ### Role Contracts (10-roles.md)
 
@@ -62,7 +63,7 @@
 | Data-Engineer (45) | RULE-2, RULE-10 | `src/backend/alembic/` |
 | Release-Manager (45) | RULE-5, RULE-10 | `backups/` |
 | Performance-Engineer (50) | RULE-5 | `scripts/` |
-| Process-Owner (90) | RULE-3, RULE-11, RULE-12, RULE-13, RULE-14 | Все правила |
+| Process-Owner (90) | RULE-3, RULE-11, RULE-12, RULE-13, RULE-14, RULE-16 | Все правила |
 
 ---
 

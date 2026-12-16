@@ -1,7 +1,7 @@
 # Манифест фреймворка `autokulibin-sdd`
 
-**Версия фреймворка:** 2.0.0 (ярусы: process **2.1.0** / spec 1.2.0 / runtime 1.0.0)
-**Дата:** 2026-12-15 (Session 89, зона Z4 плана SDD v2.1.0) · 2026-12-14 (Session 88)
+**Версия фреймворка:** 2.0.0 (ярусы: process **2.2.0** / spec 1.2.0 / runtime 1.0.0)
+**Дата:** 2026-12-16 (Session 90, RULE-16 дешифровка идентификаторов по L3-16 → process 2.2.0) · 2026-12-15 (Session 89, зона Z4 плана SDD v2.1.0) · 2026-12-14 (Session 88)
 **Статус:** ✅ ACTIVE (решение Human PO: утверждён план `.gigacode/plans/1797234206603-glowing-moon.plan.md`, этап E2)
 **Владелец:** Process-Owner (90) + Architect (00)
 
@@ -12,7 +12,7 @@
 
 | Ярус | Имя | Версия | Носители (единственные источники) |
 |---|---|---|---|
-| Process | `autokulibin-sdd/process` | **2.1.0** (зона Z4, 2026-12-15: RULE-7 пополнилась хабом и закрыла висячий Roadmap) | `.gigacode/rules/00-project.md`, `10-roles.md`, `12-binding.md`, `20-scope.md`, `30-planning.md`, `40-workflow.md`, `50-testing.md`, `60-defects.md`, `70-techdebt.md`, `80-escalation.md`, `90-retrospective.md` |
+| Process | `autokulibin-sdd/process` | **2.2.0** (RULE-16 дешифровка идентификаторов, 2026-12-16, L3-16; Z4 2026-12-15 — хаб RULE-7 и закрытие висячего Roadmap) | `.gigacode/rules/00-project.md`, `10-roles.md`, `12-binding.md`, `20-scope.md`, `30-planning.md`, `40-workflow.md`, `50-testing.md`, `60-defects.md`, `70-techdebt.md`, `80-escalation.md`, `90-retrospective.md` |
 | Specification | `autokulibin-sdd/spec` | 1.2.0 (факт с этапа E4, 2026-12-14) | `open-spec.json`, каталог `specs/` в `main`, `specs/changes/` |
 | Execution runtime | `autokulibin-sdd/runtime` | 1.0.0 | `.gigacode/rules/13-runtime.md`, `.gigacode/rules/14-reglament.md`, `.gitverse/workflows/`, `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `docs/agent-queue/`, `docs/agent-runs/` |
 

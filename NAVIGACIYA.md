@@ -40,7 +40,7 @@
 | Артефакт | Зачем |
 |---|---|
 | `PROJECT-CHECKPOINT.md` | состояние, HEAD, окно сессий, приоритеты |
-| `.gigacode/rules/00-project.md` | RULE-1…15: границы, автономия, чекпоинт, protected-файлы |
+| `.gigacode/rules/00-project.md` | RULE-1…16: границы, автономия, чекпоинт, protected-файлы, дешифровка кодов (RULE-16) |
 | `.gigacode/rules/20-scope.md`, `.gigacode/rules/30-planning.md` | gaps и спринт-трек (S23–27, §Трек SDD v2.0.0, §Трек SDD v2.1.0) |
 | `docs/agent-queue/` (backlog / claimed / blocked / done) | очередь работ и их статусы |
 | `TOKEN-METRICS.md`, `logs/token-consumption.csv`, `logs/session-task-registry.csv` | метрики RULE-13 и привязка задач |
