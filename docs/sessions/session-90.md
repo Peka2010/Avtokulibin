@@ -35,6 +35,7 @@
 - Read-only инвентарь: **инфраструктура пуста** (Default VPC, подсеть AZ-3, 3 авто-SG; ни ВМ/k8s/БД/S3-корзинок/AR/DNS); потребление 01.11–16.12 ≈ **2 370 ₽** — бессерверные вычисления 1 365 ₽ + **БЯМ MiniMax M3 1 004 ₽** (кандидат замены GigaChat, увязать с model-choice на интервью C).
 - Артефакты: `infrastructure/CLOUDRU-INVENTORY.md`, SECRETS-REGISTRY строка 12, INTEGRATIONS I-8, RULE-7 новая строка карты.
 - Открыто: `tenant_id` Object Storage для `evo configure s3` (закрывает проверку S3-контура G-37 = задачи зеркала/S3); навык `skills/cloudru-admin` — по формату `bz-conveyor-3.10.1` (A5, следующий вход).
+- **Позже в тот же день (зона A доделана):** PO дал tenant `6546552f-…`, `evo configure s3` выполнен, бакеты: `antropych-web` (`index.html` 338 КБ), `antropych-apk` (пусто); решение PO по роли evo — оставить `platform.project.admin`, раздельные роли позже; SECRETS-REGISTRY: строка 12 расширена, добавлена строка 13 (API-ключ Foundation Models, ввод через pwsh PO, путь `%USERPROFILE%\.cloudru\fm-api.key`).
 
 ## 5. Зона B (RULE-16)
 
