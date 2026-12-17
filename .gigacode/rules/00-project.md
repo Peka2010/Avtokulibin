@@ -294,7 +294,7 @@
 | Баг-трекер (исторический) | `docs/archive/rules-pre-reorg/BUG-TRACKER.md` (активные дефекты — `60-defects.md`) | Tester (50) |
 | Master Plan | `PROJECT-MASTER-PLAN-v1.0.md` | Planner (30) |
 | Roadmap | `Fazy/0-Analiz/04-Roadmap.md`, `Fazy/2-Implementation/ROADMAP-WEB-VERSION.md` (отдельный месячный roadmap-файл в репозитории не ведётся — ранее указывался ошибочно) | Planner (30) |
-| Архитектура (живой контракт) | `specs/api/01-API-Contract.yaml`, `specs/data-model/` (носитель — `main`, ADR-017); исторический слой — `Fazy/1-Design/` | Architect (00) |
+| Архитектура (живой контракт) | `specs/api/01-API-Contract.yaml`, `specs/data-model/` (носитель — `main`, ADR-017); исторический слой — `Fazy/1-Design/`; **проект развёртывания (G-39) — `infrastructure/DEPLOYMENT-ARCHITECTURE.md`** | Architect (00) |
 | Прототип агентской команды (reference-only) | `docs/archive/legacy/multiagentnaya-komanda/` (live-каталог удалён на E7, ADR-021) | Implementer (40) |
 
 ---

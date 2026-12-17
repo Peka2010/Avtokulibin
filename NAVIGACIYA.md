@@ -126,7 +126,7 @@
 | Roadmap | `Fazy/0-Analiz/04-Roadmap.md`, `Fazy/2-Implementation/ROADMAP-WEB-VERSION.md` | актуально (RULE-7 исправлена зоной Z4: отдельный месячный roadmap-файл в репозитории не ведётся) |
 | Requirements (вход) | каталоги требований и аддендумы (см. LOW-таблицу) | актуально как источник требований |
 | Архитектура/дизайн (детали) | `Fazy/1-Design/*` (32 файла: контракт, модель, state machines, интеграции, экраны, токены, deep link, regression plan) | live-ref / reference-only, не носитель нормы |
-| Инфраструктура | `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `infrastructure/SECRETS-REGISTRY.md`, `ENVIRONMENT-GUIDE.md`, `05-Risk-Register.md` | актуально (раннер — G-36/G-39) |
+| Инфраструктура | `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `infrastructure/SECRETS-REGISTRY.md`, `infrastructure/CLOUDRU-INVENTORY.md`, **`infrastructure/DEPLOYMENT-ARCHITECTURE.md`** (проект G-39, DRAFT на утверждение PO), `ENVIRONMENT-GUIDE.md`, `05-Risk-Register.md` | актуально (раннер — G-36/G-39) |
 | Исполнение агентов | `.gitverse/workflows/` (8 пайплайнов), `docs/agent-queue/`, `docs/agent-runs/`, `docs/escalations/`, `skills/README.md` (реестр навыков, зона A5 — 2026-12-17) | реестр · плановые носители до Z7 |
 | Код | `src/backend`, `src/web` (трек-ветки), `src/mobile` (ARCHIVED, тег `mobile-native-final`), `src/mobile-rn` (G-26) | по трек-веткам |
 | Продукт/знания | `Baza-znaniĭ-produkta/`, `KNOWLEDGE-BASE-GUIDE.md`, `GLOSSARY.md`, `docs/agent-profiles/MULTIAGENTNAYa-SISTEMA-PRODUKTA.md` | актуально |
