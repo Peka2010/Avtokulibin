@@ -163,3 +163,9 @@
 6. **Реестры:** `20-scope.md` G-39 → 🟡 Частично (Итого: 14 CLOSED / 20 PENDING / 4 IN PROGRESS); очередь: `PLAN-G39` в `claimed/` (attempt 1); привязка токенов — строка S90 в `logs/session-task-registry.csv` (SP=3 частичное).
 7. **Метрики (RULE-13):** SOURCE FROZEN (источник 12,1 дня; CLI не используется) → токены S90 = N/A; M1 = 27 505 226, C1 = 178 783,97 ₽ без изменений; `logs/token-consumption.csv` не изменился → коммита `chore(metrics)` нет by design; живой учёт — TD-16.
 8. **Не закрыто (следующий вход):** health-check FM-ключа + `docs/why/model-choice.md`; запуск интервью зоны C (7 AC); A5 навыки `skills/`; A7b бакет `avtokulibin-mirror` + прогон ToS3/Restore; A6 отметка границ cloud.ru в `13-runtime.md` §13.8; Z7/Z8, TD-16/TD-19 — без изменений.
+
+---
+
+## 📌 Указание PO (2026-12-17, Session 91)
+
+**A7b** (выбор бакета гит-зеркала `avtokulibin-mirror` vs `antropych-apk` + прогон `scripts/mirror-sync.ps1 -ToS3`/`-Restore`, часть G-37 (gap: режим зеркала + S3)) **отложен в конец очереди задач**: исполнение после A5 (`skills/`), A6 (границы cloud.ru в `13-runtime.md` §13.8), A9 (health-check FM-ключа), интервью зоны C и закрытия зоны D плана G-39. Носители: план `1797424244730-lucky-island`, `80-escalation.md` L3-12, `PROJECT-CHECKPOINT.md` v3.1.
