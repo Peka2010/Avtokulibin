@@ -5,7 +5,12 @@ sp: 5
 priority: high
 depends_on: [G-30]
 spec: n/a
-status: claimed
+status: done
+report: "docs/agent-runs/2026-12-17-PLAN-G39-architec.md"
+run_id: ""
+grade: "good"
+result_commit: "6fa692d"
+closed_at: "2026-12-17 16:22"
 claimed_by: "IDE-agent (GigaCode, профиль модели проекта)"
 claimed_at: "2026-12-16 16:28"
 attempt: 1
