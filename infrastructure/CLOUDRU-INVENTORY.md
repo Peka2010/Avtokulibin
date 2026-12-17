@@ -1,6 +1,6 @@
 # CLOUDRU-INVENTORY — инвентарь проекта cloud.ru «Антропыч»
 
-**Дата:** 2026-12-16 (Session 90, задача `PLAN-G39` = проект архитектуры развёртывания инфраструктуры)
+**Дата:** 2026-12-16 (Session 90, задача `PLAN-G39` = проект архитектуры развёртывания инфраструктуры) · срез 2026-12-17: добавлен бакет `antropych-mirror`, зафиксирован выбор топологии (один проект, решения 5а/5б L3-17) — см. `infrastructure/DEPLOYMENT-ARCHITECTURE.md` §2.2
 **Метод:** официальный CLI Cloud.ru `evo` (Evolution CMCP) v1.9.2, профиль `agent` (сервисный аккаунт `gigacode-service`), **только команды списка/чтения** (`vm list`, `vpc list`, `billing consumption`, …); канал выбран зоной A плана `.gigacode/plans/1797424244730-lucky-island.plan.md` после аудита (официального Terraform-провайдера в реестре нет, REST API дублируем готовым вендорским инструментом).
 **Проект:** `005f8109-a7b1-455b-8134-8c51498e1d5c` · зоны: ru.AZ-1 / ru.AZ-2 / ru.AZ-3 (профиль: по умолчанию ru.AZ-3)
 
@@ -17,7 +17,7 @@
 | Floating IP, балансировщики, SNAT | **пусто** |
 | Managed Kubernetes | **пусто** (кластеров нет) |
 | Managed PostgreSQL / Redis / Kafka | **пусто** |
-| Object Storage (S3) | **настроено 2026-12-16** (`evo configure s3`, tenant `6546552f-db1a-4cc8-a0b2-107caabba97d`, регион ru-central-1, сервис s3): 2 бакета — `antropych-web` (объект `index.html`, 338 КБ, от 15.12 — вероятно развёрнутый лендинг из экспериментов PO) и `antropych-apk` (пусто) |
+| Object Storage (S3) | **настроено 2026-12-16** (`evo configure s3`, tenant `6546552f-db1a-4cc8-a0b2-107caabba97d`, регион ru-central-1, сервис s3): 2 бакета на срез 16.12 — `antropych-web` (объект `index.html`, 338 КБ, от 15.12 — вероятно развёрнутый лендинг из экспериментов PO) и `antropych-apk` (пусто). **17.12 добавлен `antropych-mirror`** (создан Human PO по решению L3-17: `mirror-backup` исполняется в CI на облачном раннере; резерв гит-зеркала + артефакты джоб). ⚠️ Предупреждение Evolution Object Storage: возможны ограничения при загрузке файлов, рекомендуется **временно использовать класс хранения «Однозонный»** — учитывать в `scripts/mirror-sync.ps1 -ToS3` и в G-37/TD-21 |
 | Artifact Registry, Container Apps, DNS-зоны, Secret/Certificate Manager | **пусто** (`ar/ca/dns/lb list` пусты) |
 | Сервисные аккаунты | 14: 13 технических (`Evolution_*-sa`, сервисные) + 1 обычный **`gigacode-service`** (наш, для агента) |
 
