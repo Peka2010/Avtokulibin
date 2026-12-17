@@ -417,7 +417,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 |------|----------|
 | **ID** | ADR-015 |
 | **Дата** | 2026-12-12 |
-| **Статус** | 🟡 Proposed (гейт 0.8; решение PO 2026-12-15: стоимость аренды фиксирует только PO — вне задач агента; детализация решения — совместный **проект архитектуры развёртывания**, gap `G-39` и задача `docs/agent-queue/claimed/PLAN-G39-infra-arch.md`) |
+| **Статус** | ✅ **Accepted условно** (решение Human PO 2026-12-17 по итогам проекта `G-39`): носитель конфигурации — `infrastructure/DEPLOYMENT-ARCHITECTURE.md` (§2–3, §7.1: один проект cloud.ru с логическим разделением, Container Apps + managed PG16/pgvector + managed Redis + S3/CDN, монорепо с CI по путям, облачные раннеры, S3 для артефактов). **Условие:** если машинная проверка не подтвердит приватный доступ Container Apps к подсети управляемых БД, включается фолбэк §7.2 (peer/шлюз или ВМ; временный публичный адрес — дефект P2 до prod) и решение пересматривается как новый L3-2. Прежние пометки: гейт 0.8; PO 2026-12-15 — стоимость аренды фиксирует только PO, вне задач агента |
 | **Автор** | Architect Agent + SRE-Engineer (45) |
 | **Фаза** | Phase 2 (Procurement P10) / Sprint 23–25 |
 
@@ -637,7 +637,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 
 ---
 
-**Document version:** 1.4  
-**Last updated:** 2026-12-17 (Session 91 — ADR-024, ADR-025; решение PO L3-17)  
+**Document version:** 1.5  
+**Last updated:** 2026-12-17 (Session 91 — ADR-015 → Accepted условно по итогам G-39; ADR-024, ADR-025; решение PO L3-17)  
 **Total ADRs:** 24 записей (ADR-001…ADR-022, ADR-024, ADR-025; **ADR-023 зарезервирован** за кандидатом «удалённое рабочее место в cloud.ru» и не принято)  
 **Next review:** на закрытии G-39 (зона D) и на ретро трека SDD v2.1.0 (зона Z8)

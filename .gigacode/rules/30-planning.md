@@ -1,7 +1,7 @@
 # 30 — Planning: порядок планирования
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Дата обновления:** 2026-12-17 (Session 91 — **L3-17**: E5 переизмерен 8 → 5 SP и разблокирован (облачные раннеры), добавлены G-40…G-42 (11 SP), G-33 перенесён на Sprint 27, §Sprint 25–26 пересобран) · 2026-12-15 (Session 89 — L3-10 исполнено: RN-блок остаётся в Sprint 24, хвост SDD v2.0.0 (E5/E6/E8/E9) перенесён в Sprint 25–26; статусы E3/E4/E7 приведены к факту `80-escalation.md`; заведён §Трек SDD v2.1.0 — навигация и индексы) · 2026-12-14 (Session 88, E3 — §Ворота спринта из legacy РЕГЛАМЕНТa §8 и §Трек SDD v2.0.0)
+**Дата обновления:** 2026-12-17 (Session 91 — закрытие G-39 (L3-17): E5 и E6 пересчитаны без ожидания G-36, добавлены G-40…G-42, G-33 перенесён на Sprint 27; ранее в тот же день — E5 8→5 SP и трек L3-17 11 SP) · 2026-12-15 (Session 89 — L3-10 исполнено: RN-блок остаётся в Sprint 24, хвост SDD v2.0.0 (E5/E6/E8/E9) перенесён в Sprint 25–26; статусы E3/E4/E7 приведены к факту `80-escalation.md`; заведён §Трек SDD v2.1.0 — навигация и индексы) · 2026-12-14 (Session 88, E3 — §Ворота спринта из legacy РЕГЛАМЕНТa §8 и §Трек SDD v2.0.0)
 **Источник:** `Sprints.md` (Sprint 0-21), `Fazy/0-Analiz/03-Sprint-Plan-and-RICE.md` (RICE-методика), `SPRINT-IMPLEMENTATION-PLAN.md` (Sprint 17-19). Данные Sprint 0–21/RICE/IMPLEMENTATION-PLAN — артефакт в репозитории, не тело файла.
 
 ---
@@ -76,7 +76,7 @@
 | G-40 монорепо: перенос кода из трек-веток в `main`, ветвление `develop`/`main`, фильтры CI по путям, вывод `src/backend/.env` из индекса | Architect + SRE + Planner | 5 | 25 | носитель `infrastructure/DEPLOYMENT-ARCHITECTURE.md` §2.1–2.2; правка RULE-1 внесена (L3-17); перемещение/удаление файлов — остановочная точка RULE-15.2 |
 | G-41 S3-контур артефактов CI (бакет, шаг выгрузки, URL для QA) | SRE-Engineer (45) | 3 | 25 | создание бакета — платная операция, команда PO; подменяет `actions/upload-artifact` там, где его нет |
 | G-42 OTA-каналы (`eas update`) + RuStore в релизном контуре | RN-Frontend + Release-Manager | 3 | 24–25 | после G-31 (EAS organization); дополняет AC G-29 |
-| E6 зеркало + S3, финализация без рабочего дерева (G-37, TD-21) | SRE + Process-Owner | 3 | 25–26 | расписание `mirror-backup` — после G-36; **`untrack backups/` не исполняется** (команда PO по L3-12 не выдана) |
+| E6 зеркало + S3, финализация без рабочего дерева (G-37, TD-21) | SRE + Process-Owner | 3 | 25–26 | **по L3-17: job `mirror-backup` исполняется в CI на облачном раннере, без ожидания G-36**; бакет `antropych-mirror` создан PO 17.12 (рекомендованный класс хранения — «Однозонный»); сам прогон `-ToS3`/`-Restore` отлён указанием PO (A7b — последним); **`untrack backups/` не исполняется** (команда PO по L3-12 не выдана) |
 | E8 метрики headless (TD-16, M11–M14) | Process-Owner + Data-Engineer | 3 | 26 | после E5 |
 | E9 валидация, ретро, финализация трека SDD v2.0.0 | Process-Owner + Tester | 2 | 26 | после E5/E6/E8 |
 
@@ -111,7 +111,7 @@
 | E3 правки правил 00…90 | 6 | Process-Owner | 23–24 | ✅ исполнено (Session 88; `f6b449c`, `2db0e7b`, `20fb570`, …) |
 | E4 `specs/` в main + `specs/changes/` + open-spec v1.2.0 + README | 5 | Architect + RN-Frontend | 24 | ✅ исполнено 2026-12-14 (L3-13; 46 путей в `main`, `open-spec.json` v1.2.0) |
 | E5 CI: пайплайны + секреты + деплой dev/stage (G-35, TD-20; bootstrap раннера вынесен в G-36) | 5 | SRE + Release-Manager | 25 | ⏳ carry-over (L3-10); **блокер снят решением PO 2026-12-17 (L3-17): облачные раннеры GitVerse, self-hosted позже — G-36 теряет статус блокера E5/Z7** |
-| E6 зеркало + S3, финализация без рабочего дерева (G-37, TD-21) | 3 | SRE + Process-Owner | 25–26 | ⏳ carry-over; расписание `mirror-backup` — после G-36; **untrack `backups/` вынесен из объёма** (команда PO по L3-12 не выдана) |
+| E6 зеркало + S3, финализация без рабочего дерева (G-37, TD-21) | 3 | SRE + Process-Owner | 25–26 | ⏳ carry-over; **по L3-17 `mirror-backup` — в CI на облачном раннере, не ждёт G-36**; бакет `antropych-mirror` есть (17.12), прогон отложен (A7b); **untrack `backups/` вынесен из объёма** (команда PO по L3-12 не выдана) |
 | E7 DaT легаси после верификации (ADR-021) | 2 | Process-Owner | 25 | ✅ исполнено 2026-12-14 (L3-11; гейт `verify-legacy-archive.ps1 -PostDat` → 80/80) |
 | E8 метрики headless (TD-16, M11–M14) | 3 | Process-Owner + Data-Engineer | 26 | ⏳ carry-over после E5 |
 | E9 валидация, ретро, финализация | 2 | Process-Owner + Tester | 26 | ⏳ carry-over |
