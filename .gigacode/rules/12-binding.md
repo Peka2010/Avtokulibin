@@ -1,7 +1,7 @@
 # 12 — Binding: Rule-to-Artifact Mapping
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Версия:** 1.6.0 (Session 90, 2026-12-16 — RULE-16 «дешифровка идентификаторов» (L3-16), rationale `docs/why/identifier-decoding.md`; process-ярус 2.2.0) · 1.5.0 (Session 89, 2026-12-15 — трек SDD v2.1.0: навигация и индексы (`NAVIGACIYA.md`, `scripts/audit-rules-pointers.ps1`, гейт `nav-audit`; TD-22 / G-38) · 1.4.0 (Session 88, 2026-12-14 — этап E3: ярусы `13-runtime.md`/`14-reglament.md`, спеки в `main`, зеркалирование вместо локального рабочего дерева) · 1.3.0 (Session 87, RULE-15.1/15.2) · 1.2.0 · 1.1.0 (Session 84, ADR-014)
+**Версия:** 1.7.0 (Session 91, 2026-12-17 — **L3-17**: архитектура контура исполнения, носитель `infrastructure/DEPLOYMENT-ARCHITECTURE.md` (APPROVED); редакция RULE-1 (монорепо + фильтры CI по путям); гейты `secret-scan`, `prod-approval`, `artifact-s3`; gaps G-40…G-42; ADR-024/ADR-025) · 1.6.0 (Session 90, 2026-12-16 — RULE-16 «дешифровка идентификаторов» (L3-16), rationale `docs/why/identifier-decoding.md`; process-ярус 2.2.0) · 1.5.0 (Session 89, 2026-12-15 — трек SDD v2.1.0: навигация и индексы (`NAVIGACIYA.md`, `scripts/audit-rules-pointers.ps1`, гейт `nav-audit`; TD-22 / G-38) · 1.4.0 (Session 88, 2026-12-14 — этап E3: ярусы `13-runtime.md`/`14-reglament.md`, спеки в `main`, зеркалирование вместо локального рабочего дерева) · 1.3.0 (Session 87, RULE-15.1/15.2) · 1.2.0 · 1.1.0 (Session 84, ADR-014)
 **Статус:** ✅ ACTIVE
 
 ---
@@ -21,7 +21,9 @@
 
 | Правило | Артефакт | Зона ответственности | Роль |
 |---------|----------|----------------------|------|
-| RULE-1 | Branch scope | `.gigacode/rules/`, `src/`, `backups/` | Architect (чтение), Implementer (запись) |
+| RULE-1 (редакция L3-17) | Branch scope → scope по путям в монорепо | `src/backend/`, `src/web/`, `src/mobile-rn/`, `deploy/`, `.gitverse/workflows/` | Architect (00), Implementer (40), SRE-Engineer (45) |
+| Архитектура контура (L3-17) | носитель проекта развёртывания + следствие для реестров | `infrastructure/DEPLOYMENT-ARCHITECTURE.md`, `ADR-INDEX.md` (ADR-024/025), `20-scope.md` (G-40…G-42) | Architect (00), SRE-Engineer (45) |
+| Гейты `secret-scan`, `prod-approval`, `artifact-s3` | 50-testing §CI-гейты, TD-20, RULE-5 (секреты вне индекса) | `.gitverse/workflows/spec-validate.yaml`, `.gitverse/workflows/backend-deploy.yaml`, S3-бакет артефактов (G-41) | SRE-Engineer (45), Tester (50), Security (00) |
 | RULE-2 | Filename convention | Все файлы проекта | Все роли |
 | RULE-3 | PROJECT-CHECKPOINT.md, checkpoint-history | Корень проекта; `docs/archive/checkpoint-history.md`, `docs/sessions/` | Process-Owner (90) |
 | RULE-4 | Screen specs, UI prototypes | `specs/screens/` | Designer (10) |

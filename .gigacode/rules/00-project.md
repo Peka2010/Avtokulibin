@@ -1,7 +1,7 @@
 # 00 — Project: правила проекта, модель, границы
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Дата обновления:** 2026-12-16 (Session 90, указание PO + решение L3-16: введена RULE-16 «дешифровка идентификаторов»; rationale — `docs/why/identifier-decoding.md`) · 2026-12-15 (Session 89, зона Z4 плана SDD v2.1.0: RULE-7 пополнилась хабом навигации `NAVIGACIYA.md`, закрыт висячий указатель Roadmap, носитель архитектуры переведён в `specs/`; rationale — `docs/why/unified-navigation-hub.md`) · 2026-12-14 (Session 88, этап E3 плана SDD v2.0.0: runtime-ярус, режим зеркала, спеки в `main`; rationale — `docs/why/sdd-v2-boundaries.md`)
+**Дата обновления:** 2026-12-17 (Session 91, решение **L3-17**: целевая структура — монорепо с фильтрами CI по путям, `develop`→stage / `main`→prod, Container Apps, облачные раннеры; правки RULE-1/RULE-5/RULE-7 с пометкой редакции; rationale и носитель — `infrastructure/DEPLOYMENT-ARCHITECTURE.md`) · 2026-12-16 (Session 90, указание PO + решение L3-16: введена RULE-16 «дешифровка идентификаторов»; rationale — `docs/why/identifier-decoding.md`) · 2026-12-15 (Session 89, зона Z4 плана SDD v2.1.0: RULE-7 пополнилась хабом навигации `NAVIGACIYA.md`, закрыт висячий указатель Roadmap, носитель архитектуры переведён в `specs/`; rationale — `docs/why/unified-navigation-hub.md`) · 2026-12-14 (Session 88, этап E3 плана SDD v2.0.0: runtime-ярус, режим зеркала, спеки в `main`; rationale — `docs/why/sdd-v2-boundaries.md`)
 **Источник:** `GIGACODE.md` (RULE-1…RULE-11), `PROJECT-CHECKPOINT.md` (RULE-3).
 
 ---
@@ -42,6 +42,8 @@
 - Поиска релевантной информации для выполнения задачи
 
 **Запрещено:** Модифицировать файлы другой ветки без явного запроса пользователя «перенеси в другую ветку».
+
+> **Редакция L3-17 (2026-12-17, решение Human PO):** целевая структура проекта — **монорепо в `main`**: `src/backend/`, `src/web/`, `src/mobile-rn/`, `deploy/`, фильтры CI по путям; ветвление `develop` → stage, `main` → prod (прод только по ручному одобрению). После исполнения gap **G-40** (миграция кода) трек-ветки `src/backend`, `src/web`, `specs` становятся снапшотами с тегами — по тому же порядку, что применил ADR-017 к спекам, и правило «чужая трек-ветка» к ним не применяется как к источникам нормы. **До закрытия G-40 действует текущий порядок**, носитель — `infrastructure/DEPLOYMENT-ARCHITECTURE.md` §2.
 
 ---
 
@@ -174,7 +176,7 @@
 
 **Правило:** Внесение любых изменений в рабочие файлы (код, конфигурацию, артефакты) ДОЛЖНО предваряться резервным копированием.
 
-**Protected Files:** `src/web/index.html`, `src/backend/src/routers/*.py`, `src/backend/src/services/*.py`, `src/backend/alembic/versions/*.py`, `specs/api/*.yaml`, `specs/data-model/*.md`, `specs/screens/*/spec.md`. Пути разрешаются относительно носителя: `src/web`, `src/backend` — трек-ветки; `specs/` — с этапа E4 находится в `main` (ADR-017).
+**Protected Files:** `src/web/index.html`, `src/backend/src/routers/*.py`, `src/backend/src/services/*.py`, `src/backend/alembic/versions/*.py`, `specs/api/*.yaml`, `specs/data-model/*.md`, `specs/screens/*/spec.md`. Пути разрешаются относительно носителя: `src/web`, `src/backend` — трек-ветки; `specs/` — с этапа E4 находится в `main` (ADR-017). **Редакция L3-17 (2026-12-17):** список расширяется `deploy/**` и `.gitverse/workflows/**`; значения секретов не индексируются — `.env` вне git (в реестре лежит `infrastructure/SECRETS-REGISTRY.md` без значений), легаси-файл `src/backend/.env` выводится из индекса задачей G-40 и подкрепляется гейтом `secret-scan` (`50-testing.md`).
 
 **Backup Methods (редакция SDD v2.0.0, ADR-020):**
 - Level 1: CI-гейты в пайплайнах (`.gitverse/workflows/`) — `spec-validate` и сборочные джобы блокируют merge protected-файлов без проверки; локальный pre-commit hook не является основным механизмом (машина работает в режиме зеркала; состояние задачи — TD-17)
@@ -270,9 +272,11 @@
 | Метрики CSV | `logs/token-consumption.csv` | scripts/ |
 | Снапшоты и бэкапы | S3 cloud.ru + локальное зеркало (`backups/` вне индекса — ADR-020) | SRE-Engineer (45) |
 | Спецификации | `specs/` (носитель — `main` после этапа E4, ADR-017) | Architect (00) |
-| Backend код | `src/backend/` (future) | Implementer (40) |
-| Web код | `src/web/` (future) | Web-Frontend (40) |
-| Mobile код (RN) | `src/mobile-rn/` (создаётся Sprint 24) | RN-Frontend (40) |
+| Backend код | `src/backend/` — носитель `main` после G-40 (L3-17); до миграции — трек-ветка `src/backend` | Implementer (40) |
+| Web код | `src/web/` — носитель `main` после G-40; до миграции — трек-ветка `src/web` | Web-Frontend (40) |
+| Mobile код (RN) | `src/mobile-rn/` (создаётся Sprint 24, сразу в `main` по L3-17) | RN-Frontend (40) |
+| Манифесты развёртывания | `deploy/` (docker-compose, скрипты rollout/rollback) | SRE-Engineer (45) |
+| Проект архитектуры развёртывания | `infrastructure/DEPLOYMENT-ARCHITECTURE.md` (носитель нормы развёртывания, L3-17) | Architect (00) + SRE-Engineer (45) |
 | Профили агентов | `docs/agent-profiles/` | Architect (00) |
 | Манифест фреймворка | `.gigacode/framework.md` | Process-Owner (90) |
 | **Хаб навигации** | `NAVIGACIYA.md` — точка входа «где искать»; карта носителей остаётся здесь (RULE-7), хаб обязан с ней сверяться | Process-Owner (90) |

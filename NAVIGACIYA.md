@@ -73,7 +73,7 @@
 
 | Роль (зона) | Исполнитель | Читать | Производить |
 |---|---|---|---|
-| Planner (30) | IDE | `.gigacode/rules/20-scope.md`, `.gigacode/rules/30-planning.md` | спринт-пл��н, файлы очереди |
+| Planner (30) | IDE | `.gigacode/rules/20-scope.md`, `.gigacode/rules/30-planning.md` | спринт-план, файлы очереди |
 | Architect (00) | IDE | `.gigacode/rules/00-project.md`, `specs/api/`, `specs/data-model/` | контракты, модель, `ADR-INDEX.md` |
 | Designer (10) | IDE | `specs/screens/`, `Fazy/1-Design/Screen-Forms-Specification.md` | спецификации экранов (RULE-4) |
 | Implementer / Backend (40) | headless (`.gitverse/workflows/backend.yaml`) | `specs/api/`, `specs/data-model/` | код `src/backend` + тесты ≥ 80 % |

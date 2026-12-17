@@ -245,6 +245,8 @@ pending → generating → ready → downloaded/expired → archived
 
 **Файл:** [`05-System-Architecture.md`](Fazy/1-Design/05-System-Architecture.md) §2.3.3
 
+> **Редакция ADR-025 (2026-12-17, L3-17):** MVP-контур — **managed Redis cloud.ru** вместо самостоятельного StatefulSet; фазы Sentinel (3 узла) и Cluster (6 узлов) применяются **только в ветке VKS**, которую ADR-025 оставляет опцией роста. Деградация in-memory остаётся.
+
 ---
 
 ### ADR-009: Ingress TLS + cert-manager
@@ -268,6 +270,8 @@ pending → generating → ready → downloaded/expired → archived
 - `limit-rps: 5` (rate limiting)
 
 **Файл:** [`05-System-Architecture.md`](Fazy/1-Design/05-System-Architecture.md) §4.3
+
+> **Редакция ADR-025 (2026-12-17, L3-17):** TLS 1.2+ и HSTS остаются обязательными, но носителем становится **сертификат платформы (Container Apps) / CDN для S3-статики**; `cert-manager` и Ingress-аннотации (`proxy-read-timeout`, `limit-rps`) применяются только в ветке VKS. Таймауты SSE (ADR-013) и rate limiting для PaaS-контура проверяются и настраиваются средствами платформы — обязательная проверка до первого деплоя (см. `infrastructure/DEPLOYMENT-ARCHITECTURE.md`, приложение 2).
 
 ---
 
@@ -433,6 +437,8 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 
 **Файлы:** `ADR-014`, `docs/why/react-native-mobile-stack.md`, `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `ENVIRONMENT-GUIDE.md`, `05-Risk-Register.md`, `docs/agent-queue/claimed/PLAN-G39-infra-arch.md`
 
+> **Редакция L3-17 (2026-12-17):** топология детализирована проектом G-39 и утверждена в носителе `infrastructure/DEPLOYMENT-ARCHITECTURE.md` (APPROVED): Container Apps как контур исполнения (ADR-025), монорепо с CI-фильтрами по путям (ADR-024), артефакты CI в S3 (G-41), три проекта облака dev/stage/prod. Статус Proposed сохраняется до решения PO по зоне D (D1).
+
 ---
 
 ### ADR-016: IDE-независимый учёт токенов — слой адаптеров `logs/sources/`
@@ -499,6 +505,8 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 **Решение:** гибрид — интерактивные и ответственные решения остаются в IDE-агенте (планирование, ревью, правки правил, L3-точки, финализация), объёмная работа исполняется headless-джобами GitVerse Actions на self-hosted раннере в cloud.ru; регламент исполнения — `.gigacode/rules/13-runtime.md`, взаимодействия — `14-reglament.md`. Готовые агентские фреймворки отложены; возврат возможен отдельным ADR при ветвлении графа > 2 узлов.
 
 **Последствия:** нужны G-36 (bootstrap раннера), TD-20 (секреты/доступы), `docs/agent-runs/` (отчётность), exact-учёт токенов из джоб (усиливает TD-16); риски: раннер как единая точка отказа (L2 при недоступности) и prompt-injection из внешних артефактов (митигации — §13.8).
+
+> **Редакция ADR-025 / L3-17 (2026-12-17):** носителем headless-исполнения на старте становятся **облачные раннеры GitVerse** (`ubuntu-latest`: линт, тесты, Kaniko-сборка, EAS-оркестрация), поэтому **E5 и Z7 больше не блокированы G-36**. Self-hosted раннер в cloud.ru сохраняется как второй контур — для доступа внутрь VPC (приватные БД при интеграционных прогонах) и для `mirror-backup` (ADR-020); G-36 переквалифицирован из блокера в оптимизацию (`20-scope.md`).
 
 ---
 
@@ -576,6 +584,46 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 
 ---
 
+### ADR-024: Монорепо в `main` с CI-фильтрами по путям вместо трек-веток
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-024 |
+| **Дата** | 2026-12-17 |
+| **Статус** | ✅ Accepted (решение Human PO L3-17) |
+| **Автор** | Human PO + Architect (00) + SRE-Engineer (45) |
+| **Фаза** | Sprint 25 (миграция — gap G-40) |
+
+**Контекст:** норма RULE-1 держит код в трек-ветках (`src/backend`, `src/web`, будущая `src/mobile-rn`), норму спецификаций с E4 — в `main` (ADR-017). Практика показала цену схемы: worktree-контур породил B-BUG-58 (дефолтный путь скрипта указывал на удалённый worktree) и остановочную точку L3-14 (удаление worktree), RULE-1 требует отдельной команды PO на правку «чужой» ветки (L3-8), а мультиагентной команде нужен общий контекст: изменение API-контракта бэкенда должно быть видно RN- и Web-агенту в том же коммите. В `main` из кода фактически лежит только `src/backend/.env`, ветки не обновлялись с 2026-11-26.
+
+**Решение:** единая рабочая ветка `main` со структурой `src/backend/`, `src/web/`, `src/mobile-rn/`, `deploy/`; пайплайны GitVerse фильтруются по `paths:` (конвейеры не мешают друг другу); ветвление `develop` → stage, `main` → prod с ручным одобрением прод-деплоя; трек-ветки после G-40 становятся снапшотами с тегами (тот же порядок, что применён к `specs` в ADR-017). Именование каталогов сохранено с префиксом `src/`, чтобы не переписывать protected-список RULE-5 и карту RULE-7.
+
+**Последствия:** RULE-1 получает редакцию «scope по путям» (правка внесена, L3-17); отпадает необходимость в worktree-ритуалах и двойной синхронизации нормы; CI-конфиги `.gitverse/workflows/**` и `deploy/**` добавлены в protected; `.env` не индексируется, легаси `src/backend/.env` выводится из индекса задачей G-40 + гейт `secret-scan` (`50-testing.md`). Риск: большие дифы при переносе митигируется отдельным коммитом миграции и тегами-снапшотами веток; история веток не переписывается. Откат — revert коммита миграции, ветки остаются доступными.
+
+**Файлы:** `infrastructure/DEPLOYMENT-ARCHITECTURE.md` §2.1–2.2, `.gigacode/rules/00-project.md` (RULE-1, RULE-5, RULE-7), `20-scope.md` (G-40), `50-testing.md` (§CI-гейты), `80-escalation.md` (L3-17)
+
+---
+
+### ADR-025: Container Apps как основной вычислительный контур MVP
+
+| Поле | Значение |
+|------|----------|
+| **ID** | ADR-025 |
+| **Дата** | 2026-12-17 |
+| **Статус** | ✅ Accepted (решение Human PO L3-17) |
+| **Автор** | Human PO + SRE-Engineer (45) |
+| **Фаза** | Sprint 25–26 (dev/stage), далее prod (G-33) |
+
+**Контекст:** ADR-006/ADR-008/ADR-009 (2026-09-29) описывали развёртывание в терминах Kubernetes: StatefulSet и Sentinel/Cluster для Redis, Ingress + cert-manager для TLS. Проект архитектуры (G-39) показал, что в cloud.ru развёрнуто ничего (инвентарь 2026-12-16: ни ВМ, ни кластеров, ни БД), биллинг расходуется на serverless и БЯМ, а MVP-нагрузка не требует кластерной оркестрации. Плюс видение PO от 2026-12-17 прямо предполагает Container Apps, Artifact Registry и деплой-экшен облака, то есть управляемый PaaS-контур.
+
+**Решение:** dev/stage/prod — три проекта cloud.ru; backend публикуется контейнером в **Container Apps** (порт из разрешённого платформой списка, образ из Artifact Registry, сборка Kaniko на CI-раннере); web — статика в **S3 + CDN**; **managed PostgreSQL 16 + pgvector** и **managed Redis** вместо самостоятельных StatefulSet/Sentinel; TLS — сертификат платформы/CDN. **VKS остаётся опцией роста** (Redis Cluster, сетевые политики, GPU) и не является путём MVP. Обязательные проверки до первого продакшн-деплоя: поведение длинных **SSE**-соединений (ADR-013) за лимитами платформы и идемпотентность платёжных вебхуков (SberPay sandbox на stage).
+
+**Последствия:** ADR-008 и ADR-009 читаются с редакциями: фазы Sentinel/Cluster применяются только в ветке VKS, TLS-манифесты cert-manager заменяются сертификатором платформы (домены и DNS — по-прежнему отдельный шаг); HA (ADR-006 не затронут: это про state machine в БД) достигается репликами Container Apps и managed-БД с репликацией; `ENVIRONMENTS.md` обновляется на закрытии G-30/G-32/G-33; риск vendor lock на PaaS принимается осознанно, миграция на VKS описуема через те же образы в AR. Откат решения — возврат к формулировкам ADR-008/ADR-009 без правок кода, пока инфраструктура не создана.
+
+**Файлы:** `infrastructure/DEPLOYMENT-ARCHITECTURE.md` §2.3–2.4, `infrastructure/ENVIRONMENTS.md`, ADR-005/ADR-008/ADR-009/ADR-013/ADR-015, `20-scope.md` (G-30…G-33, G-41)
+
+---
+
 ## Как добавить новый ADR
 
 1. Файл `ADR-NNN-short-title.md` создавать **не нужно** (конвенция зафиксирована в §Слои управления): запись ведётся секцией `### ADR-NNN: заголовок` в этом файле
@@ -589,7 +637,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 
 ---
 
-**Document version:** 1.3  
-**Last updated:** 2026-12-15 (Session 89 — ADR-022)  
-**Total ADRs:** 22 (ADR-001…ADR-022)  
-**Next review:** на закрытии трека SDD v2.1.0 (зона Z8)
+**Document version:** 1.4  
+**Last updated:** 2026-12-17 (Session 91 — ADR-024, ADR-025; решение PO L3-17)  
+**Total ADRs:** 24 записей (ADR-001…ADR-022, ADR-024, ADR-025; **ADR-023 зарезервирован** за кандидатом «удалённое рабочее место в cloud.ru» и не принято)  
+**Next review:** на закрытии G-39 (зона D) и на ретро трека SDD v2.1.0 (зона Z8)

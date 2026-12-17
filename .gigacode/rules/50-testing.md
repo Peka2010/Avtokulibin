@@ -1,7 +1,7 @@
 # 50 — Testing: порог качества и регресс
 
 **Дата создания:** 2026-12-11 (Session 2612111)
-**Дата обновления:** 2026-12-15 (Session 89, зона Z4 трека SDD v2.1.0 — в таблицу §CI-гейты добавлен `nav-audit`; пороги покрытия и DoD НЕ изменялись — L3-3 не задействован) · 2026-12-14 (Session 88, E3 — добавлен раздел §CI-гейты; путь баг-трекера исправлен на действующий носитель. Пороги покрытия и DoD НЕ изменялись — L3-3 не задействован)
+**Дата обновления:** 2026-12-17 (Session 91, L3-17 — в §CI-гейты добавлены `secret-scan`, `prod-approval`, `artifact-s3`; `nav-audit` больше не ждёт self-hosted раннер. **Пороги покрытия и DoD НЕ изменялись** — L3-3 не задействован) · 2026-12-15 (Session 89, зона Z4 трека SDD v2.1.0 — в таблицу §CI-гейты добавлен `nav-audit`; пороги покрытия и DoD НЕ изменялись — L3-3 не задействован) · 2026-12-14 (Session 88, E3 — добавлен раздел §CI-гейты; путь баг-трекера исправлен на действующий носитель. Пороги покрытия и DoD НЕ изменялись — L3-3 не задействован)
 **Источник:** DEVELOPMENT-PROTOCOL.md (корень, §7 Testing Protocol) как базовый протокол; Quality Gate definitions (Fazy/0-Analiz/07-Quality-Gate-Definition.md, Fazy/1-Design/06-Quality-Gate-Validation.md, Fazy/1-Design/17-Quality-Gate-Validation-Designer.md) как детализация QG-критериев для тестирования.
 
 ---
@@ -36,7 +36,10 @@
 | `e2e` | Maestro/Playwright на стыках | pass (нужен stage-контур G-32) | `mobile-rn.yaml`, `web.yaml` |
 | `native-audit` | отсутствие легаси-нативных упоминаний в live-артефактах | violations = 0 | `scripts/audit-rn-native-mentions.ps1` |
 | `agent-report` | наличие отчёта джобы | файл создан | `docs/agent-runs/` (гейт 13.5) |
-| `nav-audit` | целостность указателей и единство карты носителей (RULE-7): dangling в live = 0, `carrier-maps = 1`, хаб содержит обязательные разделы | 0 нарушений; без регресса к `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md` | `scripts/audit-rules-pointers.ps1` (`-Hub -Dup -FailOnLiveDangling -Baseline …`); включение в `spec-validate` — зона Z7 после G-36 |
+| `nav-audit` | целостность указателей и единство карты носителей (RULE-7): dangling в live = 0, `carrier-maps = 1`, хаб содержит обязательные разделы | 0 нарушений; без регресса к `docs/archive/reorg-2026-12/pointers-baseline-2026-12.md` | `scripts/audit-rules-pointers.ps1` (`-Hub -Dup -FailOnLiveDangling -Baseline …`); включение в `spec-validate` — зона Z7 (по L3-17 не ждёт self-hosted раннер: cloud-раннер + pwsh-образ) |
+| `secret-scan` | отсутствие значений секретов в дифе и репозитории (gitleaks или эквивалент); `.env` вне индекса | 0 находок, блок merge | новый шаг в `spec-validate.yaml` (L3-17; CI-часть TD-20) |
+| `prod-approval` | прод-деплой, миграции prod и `eas submit` — только после ручного одобрения | job не стартует без approve | `.gitverse/workflows/backend-deploy.yaml`, `.gitverse/workflows/release.yaml` (L3-17, остановочные точки RULE-15.2) |
+| `artifact-s3` | артефакты джоб (coverage, junit, preview-APK) выгружены в S3 и доступны QA | URL артефакта в отчёте `docs/agent-runs/` | бакет из gap G-41, шаг в пайплайнах (GitVerse не даёт штатного хранения артефактов — решение PO 2026-12-17) |
 
 ## Что tester НЕ пишет
 
