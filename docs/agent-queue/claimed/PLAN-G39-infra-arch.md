@@ -6,7 +6,7 @@ priority: high
 depends_on: [G-30]
 spec: n/a
 status: claimed
-claimed_by: ""
+claimed_by: "IDE-agent (GigaCode, профиль модели проекта)"
 claimed_at: "2026-12-16 16:28"
 attempt: 1
 owner_decision: "Human PO, 2026-12-15 (переосмысление L3-9: бюджет не фиксирует агент, вместо него — совместный проект архитектуры инфраструктуры)"

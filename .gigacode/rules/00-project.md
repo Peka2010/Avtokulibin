@@ -284,6 +284,7 @@
 | Материалы споров ролей | `docs/escalations/ESC-{N}.md` | Process-Owner (90) |
 | Реестр секретов (без значений) | `infrastructure/SECRETS-REGISTRY.md` (TD-20) | SRE-Engineer (45) |
 | Инвентарь cloud.ru (срез аренды, канал evo) | `infrastructure/CLOUDRU-INVENTORY.md` | SRE-Engineer (45) |
+| Реестр навыков агента | `skills/README.md` (карточки: `skills/{навык}/SKILL.md`, `passport.md`, `tests.md`; формат-носитель `bz-conveyor-3.10.1/`; навык не расширяет права — `14-reglament.md` §14.3) | Process-Owner (90) |
 | Смена модели | `docs/why/model-choice.md` | Human PO + Process-Owner |
 | Архив правил | `docs/archive/rules-pre-reorg/` | Process-Owner (90) |
 | Архив навигаторов | `docs/archive/legacy/navigators-2026-11/` (создан зоной Z6, 2026-12-15: `PROJECT-INDEX.md`, `PROJECT-CONTEXT-HUB.md`, `CROSS-REFERENCE.md`; перенос сверен `docs/archive/reorg-2026-12/navigators-move.md`, гейт `verify-legacy-archive.ps1 -Navigators`) | Process-Owner (90) |
