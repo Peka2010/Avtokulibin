@@ -31,7 +31,7 @@
 | Кандидаты генерации | `GigaChat/GigaChat-4-708B-A41` (контекст до 1M), `ai-sage/GigaChat3.5-432B-A28B`, `GigaChat/GigaChat-3-Pro`, `GigaChat/GigaChat-4-37B-A3`, `Qwen/Qwen3-Coder-Next` |
 | Кандидаты эмбеддингов (RAG + pgvector, G-30) | `ai-sage/Giga-Embeddings-instruct-3B`, `ai-sage/Giga-Embeddings-instruct-480M`, `Qwen/Qwen3-Embedding-0.6B`, `Qwen/Qwen3-VL-Embedding-2B` |
 | Инструмент проверки | `scripts/cloudru-fm-health.ps1` (exit 0 — канал жив, exit 4 — ключ не принят) |
-| **Статус** | ⚠️ **не подтверждён**: прогон 2026-12-17 → HTTP 400 `invalid api key secret` (в рабочем файле `fm-api.key` — значение до ротации, B-BUG-59). Эталоном проекта модель не считается, пока генерация не прошла |
+| **Статус** | ✅ **канал подтверждён 2026-12-17**: повторный прогон `scripts/cloudru-fm-health.ps1` после `-WriteKey` — exit 0, генерация `GigaChat/GigaChat-4-708B-A41` за 2154 мс, `finish=stop`. **Эталон модели проекта ещё не выбран** — это решение PO (шаги 2–4 ниже); до выбора агент не объявляет модель эталонной |
 
 **Порядок выбора эталонной модели (фиксирует Human PO по итогам интервью G-39):**
 

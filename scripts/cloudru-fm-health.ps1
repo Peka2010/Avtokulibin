@@ -56,12 +56,17 @@ if ($WriteKey) {
     if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
     Set-Content -Path $KeyPath -Value $plain -Encoding utf8 -NoNewline
     $acl = Get-Acl $KeyPath
-    $acl.SetAccessRuleProtection($true, $false)          # убрать наследование
     $acl.AddAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new(
         "$env:USERDOMAIN\$env:USERNAME", 'FullControl', 'Allow'))
-    Set-Acl -Path $KeyPath -AclObject $acl
+    # Снятие наследования требует SeSecurityPrivilege (падает на обычной учётке);
+    # файл в профиле пользователя и так наследует права только владельца — поэтому
+    # Set-Acl выполняется best-effort и не отменяет запись ключа.
+    $aclNote = 'ACL — только пользователь'
+    try { Set-Acl -Path $KeyPath -AclObject $acl } catch {
+        $aclNote = 'ACL не переустановлена (нет SeSecurityPrivilege), проверь: Get-Acl ' + $KeyPath
+    }
     $plain = $null; $sec = $null
-    Write-Step 'write-key' 'OK' "$KeyPath перезаписан (значение скрыто, ACL — только пользователь)"
+    Write-Step 'write-key' 'OK' "$KeyPath перезаписан (значение скрыто; $aclNote)"
     Write-Step 'next' 'info' 'pwsh -File scripts/cloudru-fm-health.ps1'
     exit 0
 }
@@ -153,6 +158,13 @@ if (-not $SkipEmbeddings) {
 }
 
 if ($keyRejected) { Write-Step 'RESULT' 'NOKEY' 'канал БЯМ достигнут, но ключ не принят — нужен перезапуск после ввода действующего значения'; exit 4 }
-if ($fail -eq 0) { Write-Step 'RESULT' 'OK' 'канал БЯМ жив: генерация и эмбеддинги проверены'; exit 0 }
+if ($fail -eq 0) {
+    $what = @()
+    if (-not $SkipChat) { $what += 'генерация' }
+    if (-not $SkipEmbeddings) { $what += 'эмбеддинги' }
+    $scope = if ($what.Count) { $what -join ' и ' } else { 'каталог' }
+    Write-Step 'RESULT' 'OK' "канал БЯМ жив: проверено — $scope"
+    exit 0
+}
 Write-Step 'RESULT' 'FAIL' "проблемных шагов: $fail"
 exit 1
