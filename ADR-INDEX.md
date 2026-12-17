@@ -413,7 +413,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 |------|----------|
 | **ID** | ADR-015 |
 | **Дата** | 2026-12-12 |
-| **Статус** | 🟡 Proposed (гейт 0.8; решение PO 2026-12-15: стоимость аренды фиксирует только PO — вне задач агента; детализация решения — совместный **проект архитектуры развёртывания**, gap `G-39` и задача `docs/agent-queue/backlog/PLAN-G39-infra-arch.md`) |
+| **Статус** | 🟡 Proposed (гейт 0.8; решение PO 2026-12-15: стоимость аренды фиксирует только PO — вне задач агента; детализация решения — совместный **проект архитектуры развёртывания**, gap `G-39` и задача `docs/agent-queue/claimed/PLAN-G39-infra-arch.md`) |
 | **Автор** | Architect Agent + SRE-Engineer (45) |
 | **Фаза** | Phase 2 (Procurement P10) / Sprint 23–25 |
 
@@ -431,7 +431,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 - Vendor lock (cloud.ru, EAS) — риск в `05-Risk-Register.md`; сетевые стыки разнородных ресурсов — задачи G-30…G-34 (`20-scope.md`), трек в `30-planning.md`.
 - CI backend/web не покрывает мобильные артефакты — канал мобильных артефактов замыкается на EAS.
 
-**Файлы:** `ADR-014`, `docs/why/react-native-mobile-stack.md`, `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `ENVIRONMENT-GUIDE.md`, `05-Risk-Register.md`, `docs/agent-queue/backlog/PLAN-G39-infra-arch.md`
+**Файлы:** `ADR-014`, `docs/why/react-native-mobile-stack.md`, `infrastructure/ENVIRONMENTS.md`, `infrastructure/INTEGRATIONS.md`, `ENVIRONMENT-GUIDE.md`, `05-Risk-Register.md`, `docs/agent-queue/claimed/PLAN-G39-infra-arch.md`
 
 ---
 
