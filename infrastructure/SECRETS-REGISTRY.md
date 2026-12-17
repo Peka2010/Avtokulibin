@@ -21,6 +21,23 @@
 | 12 | Cloud.ru Evolution: ключ доступа сервисного аккаунта `gigacode-service` (Key ID `68aa****c06e`) для CLI `evo` (Evolution CMCP, официальный инструмент управления облаком); из него же выведены S3-ключи Object Storage (`evo configure s3`, tenant `6546552f-…`) | `%APPDATA%\evo\credentials.yaml` (ACL — только пользователь; значение в чат/репозиторий не вносилось — ввод был интерактивным в терминале PO) | Human PO (выпуск/роли) / SRE-Engineer (использование) | console.cloud.ru → Сервисные аккаунты → Ключи доступа → Создать ключ (либо `evo login`) | срок ключа до 2027-06-14; **решение PO 2026-12-16: роль `platform.project.admin` оставить, роли раздельно позже**; отзыв: удалить ключ в кабинете + `evo configure delete` | G-39/`PLAN-G39`, `infrastructure/CLOUDRU-INVENTORY.md` |
 | 13 | Cloud.ru Foundation Models (БЯМ, базовые AI-модели): API-ключ `gigacode-api-key` сервисного аккаунта `gigacode-service` — канал LLM (замена GigaChat) | рабочий файл агента: `%USERPROFILE%\.cloudru\fm-api.key` (ACL только пользователь); ⚠️ **B-BUG-59: значение попало в чат при вводе (`Read-Host` без `-AsSecureString`) — ротируется Human PO; повторный ввод только через `-AsSecureString`** | Human PO (выпуск/ротация) / SRE + Implementer (использование) | console.cloud.ru → Сервисные аккаунты → gigacode-service → Учетные данные доступа → вкладка «API-ключи» → Создать API-ключ (сервис Foundation Models) | активен до 2027-11-25; внеплановая ротация по B-BUG-59; **2026-12-17 health-check (A9): в рабочем файле `fm-api.key` лежало отозванное значение — БЯМ отвечал HTTP 400 `invalid api key secret`; после перезаписи PO (`pwsh -File scripts/cloudru-fm-health.ps1 -WriteKey`, скрытый ввод) повторный прогон — OK, B-BUG-59 → VERIFIED** | B-BUG-59, ADR-005 (фабрика AI-клиентов), ADR-015 (LLM-контур), G-30 (dev-среда), `docs/why/model-choice.md` |
 
+## CI-секреты (конвенция имён по решению PO L3-17, 2026-12-17)
+
+Носитель значений — **только раздел «Секреты и переменные» GitVerse** (решение 6 интервью G-39); значения не дублируются в `deploy/`, раннерах и облачном Secret Manager; в реестре — только имена, владелец и срок (без значений, `13-runtime.md` §13.8 п.2).
+
+| # | Имя | Кто выпускает | Потребитель | Примечание |
+|---|---|---|---|---|
+| C-01 | `CLOUD_RU_PROJECT_ID` | Human PO | `backend-deploy`, `web-deploy`, `mirror-backup` | проект «Антропыч» (`005f8109-…`) — непубличный идентификатор, значение сверяется с `infrastructure/CLOUDRU-INVENTORY.md` |
+| C-02 | `CLOUD_RU_REGISTRY` | Human PO | `backend-deploy` (Kaniko `--destination`) | адрес Artifact Registry |
+| C-03 | `CLOUD_RU_USERNAME` / `CLOUD_RU_PASSWORD` | Human PO | `backend-deploy` (publish в AR, deploy в Container Apps) | сервисный аккаунт контейнерного реестра; ротация — только PO |
+| C-04 | `EXPO_TOKEN` | Human PO (EAS organization, G-31) | `mobile-rn`, `mobile-release`, `mobile-ota` | **заменяет `EAS_ACCESS_TOKEN`** в `.gitverse/workflows/mobile-rn.yaml` — правка в волне CI (Sprint 25) |
+| C-05 | `S3_ENDPOINT` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Human PO (выведены `evo configure s3`, tenant `6546552f-…`) | `mirror-backup.yaml`, шаги артефактов (G-41) | бакет резерва — `antropych-mirror` (создан PO 17.12); класс хранения «Однозонный» по предупреждению облака |
+| C-06 | `SBERPAY_*` (ключи, солты, callback-URL) | Human PO (контракт P10 Procurement) | backend dev/stage/prod | stage — **sandbox-ключи** (указание PO 2026-12-17); прод-значения не участвуют в CI до ручного approve |
+| C-07 | `DB_URL` (DSN managed PostgreSQL) | Human PO | backend среды, миграции | приватная сеть (дизайн доступов A), в репозиторий не вносится |
+| C-08 | `DEPLOY_SSH_KEY` | Human PO | bastion/служебные доступы (только при выборе самохостed-контура) | используется не во всех вариантах волной CI |
+
+Гейт `secret-scan` (gitleaks или эквивалент) — блокирующий шаг в `spec-validate` (`50-testing.md` §CI-гейты); легаси-файл `src/backend/.env` выводится из индекса задачей G-40 (значений секретов в нём нет — строка `GIGACHAT_LOG_TOKENS=true`).
+
 ## Правила обращения
 
 1. Значение не вводится в чат, не логируется, не коммитится (включая `.env`, снапшоты `backups/`, `docs/agent-runs/`).
