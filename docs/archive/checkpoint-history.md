@@ -180,6 +180,20 @@
 
 ---
 
+## 📌 Финализация Session 91 — продолжение (2026-12-18, чекпоинт v3.4)
+
+1. **Headline:** сессия продолжилась после `session-91-final`: принято **L3-18** (удалённое рабочее место на dev-ВМ cloud.ru, JetBrains Gateway по SSH; **ADR-023 → Accepted**; отклонены GigaCode CLI и «временная ВМ без реестров»), заведены **G-43** (рабочее место) и **G-44** (DNS/TLS купленных, но неподключённых `antropych.ru` / `antropych.online`, доступы №14–15 в `SECRETS-REGISTRY.md`). Коммиты `8edaa5a`, `8990839`.
+2. **Квотный блокер (проверено агентом `evo`, только чтение + `--dry-run`):** `vm list`, `disk list`, `vpc fips`, `backup list`, `ca list`, `k8s list`, `pg list`, `redis list` — **пусто**; `org quotas` → HTTP 403 `dont have permissions to customers`; `billing balance` требует `CLOUDRU_AGREEMENT_ID`; в `vm create --dry-run` — строка «квота: не проверена (ключ проекта)» и цена `gen-4-16` + 80 ГБ + floating IP = **6 807,60 ₽/мес** (9,46 ₽/час); бесплатного уровня на ВМ нет.
+3. **Диагноз по снимку карточки ВМ (18.12):** «Суммарный объем дискового пространства превышает квоту на проект. **Остаток по квоте — 0 ГБ**» + «Исчерпана квота на вычислительные ресурсы: количество vCPU, объем RAM» → **проектные лимиты выставлены в ноль, а не израсходованы**; переключение Dedicated→Shared/Balanced закрыто **уровнем подписки**; **заявка на увеличение отклонена support-ом**. Расход 2 370 ₽ (serverless 1 365 ₽ + БЯМ 1 004 ₽) — отдельный вопрос денег, к отказу отношения не имеет.
+4. **L3-19 (ожидает решения PO):** последствия — **G-43 (ADR-023), G-36 (self-hosted runner) и опция роста VKS (ADR-025) отложены**; E5, волна CI, S3, DNS/TLS, БЯМ не затронуты; PaaS-путь (Container Apps + managed PG) требует подтверждения тестом. Носители: `infrastructure/CLOUDRU-INVENTORY.md` §4, `ADR-INDEX.md`, `20-scope.md`, `30-planning.md`. Коммиты `c613b41`, `20bf5da`.
+5. **Ответы PO на вопросы 1–4 (18.12):** тариф — **не решено**; **тестовое создание одного Container App и одной managed PostgreSQL разрешено** (откат = удаление), исполнение по команде «старт»; агентская работа — **на паузе**; домены — **используются оба**, основной `antropych.ru`.
+6. **Маркетплейс (закрытие вопроса PO про готовые решения):** `evo marketplace list` даёт образы **Grafana, Prometheus, Grafana-Loki, Zabbix Server/Proxy, Elasticsearch, Kibana** и k8s-аддон `prometheus-node-exporter` — но каждая такая ВМ потребляет те же нулевые квоты, поэтому мониторинг (вариант A: Prometheus/Grafana + Sentry) привязан к разблокировке.
+7. **Гейты финализации:** `nav-audit` (dangling=0, hub=ok, carrier-maps=1), `audit-agent-queue` (violations=0, 18 id), `validate-spec-metadata` (36 файлов, 9×4 OK), `native-audit` (нарушений нет). Попутно: исправлены вхождения `U+FFFD` в `NAVIGACIYA.md`, `scripts/audit-rn-native-mentions.ps1` и отчёте джобы.
+8. **Метрики (RULE-13):** прогон 18.12 → **SOURCE FROZEN** (последняя запись 2026-12-04 15:05, 14,1 дня); M1 = 27 505 226, C1 = 178 783,97 ₽ без изменений, CSV не изменился → коммита `chore(metrics)` нет by design; потребление S91 (обе половины дня) = **N/A (data loss)**; живой учёт — **TD-16**.
+9. **Не закрыто (следующий вход):** тест Container App + managed PG (разрешён, ждёт «старт»); решение PO по тарифу (L3-19); DNS-зоны и делегирование двух доменов (G-44); волна CI G-40/G-41 (Sprint 25); Z7/Z8; TD-16; TD-19; `G-31` → RN-блок; A7b — прогон `-ToS3`/`-Restore` в `antropych-mirror` (последним); `untrack backups/` (L3-12) — команда не выдана; эталон модели БЯМ — за PO.
+
+---
+
 ## 📌 Указание PO (2026-12-17, Session 91)
 
 **A7b** (выбор бакета гит-зеркала `avtokulibin-mirror` vs `antropych-apk` + прогон `scripts/mirror-sync.ps1 -ToS3`/`-Restore`, часть G-37 (gap: режим зеркала + S3)) **отложен в конец очереди задач**: исполнение после A5 (`skills/`), A6 (границы cloud.ru в `13-runtime.md` §13.8), A9 (health-check FM-ключа), интервью зоны C и закрытия зоны D плана G-39. Носители: план `1797424244730-lucky-island`, `80-escalation.md` L3-12, `PROJECT-CHECKPOINT.md` v3.1.
