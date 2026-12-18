@@ -590,7 +590,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 |------|----------|
 | **ID** | ADR-023 |
 | **Дата** | 2026-12-17 |
-| **Статус** | ✅ Accepted (решение Human PO 2026-12-17, L3-18) |
+| **Статус** | ✅ Accepted (решение Human PO 2026-12-17, L3-18) · 🔴 **реализация заблокирована 18.12:** квоты проекта на ВМ равны нулю (диски — 0 ГБ, vCPU/RAM «исчерпаны» при пустом проекте), переключение Dedicated→Shared/Balanced закрыто **уровнем подписки**, заявка на увеличение отклонена support-ом → пересмотр носителя рабочего места по решению PO (`infrastructure/CLOUDRU-INVENTORY.md` §4) |
 | **Автор** | Human PO + Architect (00) + SRE-Engineer (45) |
 | **Фаза** | Sprint 25 (развёртывание — gap G-43) |
 
@@ -630,7 +630,7 @@ amount_snapshot FLOAT8 NOT NULL CHECK (amount_snapshot > 0)
 |------|----------|
 | **ID** | ADR-025 |
 | **Дата** | 2026-12-17 |
-| **Статус** | ✅ Accepted (решение Human PO L3-17) |
+| **Статус** | ✅ Accepted (решение Human PO L3-17) · ⚠️ 18.12: **опция роста VKS недоступна** на текущем уровне подписки (узлы VKS — это ВМ, квоты = 0); работоспособность PaaS-контура (Container Apps + managed PG/Redis) подтверждается тестовым созданием по команде PO |
 | **Автор** | Human PO + SRE-Engineer (45) |
 | **Фаза** | Sprint 25–26 (dev/stage), далее prod (G-33) |
 
