@@ -60,11 +60,12 @@ main
 | Ресурс | Решение | Примечание |
 |---|---|---|
 | Backend runtime | Container Apps, 1 контейнер на среду, порт из разрешённого списка (8080/8443 — данные PO) | обязательная проверка SSE `ADR-013` (длительные соединения, heartbeat 15 с, `proxy-read-timeout`) до первого деплоя |
-| Web | статика в S3 + CDN, инвалидация кеша шагом деплоя | PWA: HTTPS + корректный scope service worker |
+| Web | статика в S3 + CDN, инвалидация кеша шагом деплоя | PWA: HTTPS + корректный scope service worker; домены `antropych.ru`/`antropych.online` куплены, подключение — G-44 |
+| Рабочее место агента | dev-ВМ в cloud.ru, IDE-бэкенд через JetBrains Gateway (ADR-023) | пины образа совпадают с будущим самохостed-раннером (G-36); SSH-ключ — доступ №14 |
 | Images | Kaniko на облачном раннере → Artifact Registry (бесплатный tier AR уточнить у PO) | без docker-daemon на раннере |
 | PostgreSQL | managed PG 16 + pgvector, отдельная база на среду, приватная сеть | Alembic — отдельный шаг **до** переключения трафика; prod — только ручной запуск |
 | Redis | managed Redis вместо Sentinel/Cluster на MVP | правка ADR-008 (L3-2) |
-| TLS | сертификат платформы/CDN; cert-manager только в ветке VKS | правка ADR-009 (L3-2) |
+| TLS | сертификат платформы/CDN; cert-manager только в ветке VKS | правка ADR-009 (L3-2); сертификаты выпускаются после подключения DNS (G-44) |
 | Секреты раннера | значения — в «Секреты и переменные» GitVerse; в реестре только имена | gitleaks блокирует PR |
 | LLM | БЯМ cloud.ru (`foundation-models.api.cloud.ru/v1`), фабрика клиентов ADR-005 | health-check `scripts/cloudru-fm-health.ps1`; ключ — доступ №13 |
 | Mobile build | Expo EAS cloud (Mac не нужен), профили development/preview/production | `EXPO_TOKEN`; OTA `eas update` по каналам |
@@ -95,6 +96,7 @@ main
 
 | Шаг | Действие | Точка проверки | Откат |
 |---|---|---|---|
+| 0 | **dev-ВМ удалённого рабочего места (G-43, ADR-023) + DNS-зоны и делегирование `antropych.ru` / `antropych.online` (G-44)** | вход по SSH с ключа PO, `whoami`/пины тулчейнов (`13-runtime.md` §13.9), `dig`/DNS проверяет зону, плагин GigaCode работает в remote-бэкенде и учёт токенов пишется | удалить ВМ и зону (платные операции — команда PO); DNS откатывается делегированием на прежние NS |
 | 1 | сеть: подсети `ak-dev-*` / `ak-stage-*` / `ak-prod-*` в AZ-1/2/3 одного проекта, SG по средам (только `app → db`), bastion; приватные endpoints БД | `evo vpc/subnet/sg list`, проверка доступности PG из контейнера Container Apps | удаление созданных подсетей/SG (админ-операция — по команде PO) |
 | 2 | managed PostgreSQL 16 + pgvector на среду + `alembic upgrade head` | миграция проходит, `pgvector` extension виден | snapshot/`downgrade -1` |
 | 3 | managed Redis | `PING` из контейнера | отключить (деградация in-memory, ADR-008) |
@@ -155,6 +157,8 @@ main
 | 9 | Бакет резервного контура | **`antropych-mirror`** — создан PO 2026-12-17 (вариант `avtokulibin-mirror` отклонён) | предупреждение облака: при загрузке возможны ограничения, рекомендуется класс **«Однозонный»**; учтено в §3 шаг 6 и `infrastructure/CLOUDRU-INVENTORY.md`; секреты `S3_*` — в GitVerse (решение 6) |
 | 10 | Порог автоматического отката релиза | **деградация диагностики: SSE > 30 с** | идёт в AC G-33 и в манифесты `deploy/` (метрика времени стрима + алерт); 5xx и ошибки вебхуков — кандидаты на добавление, решает PO |
 | 11 | Наблюдаемость | **вариант A: Prometheus/Grafana + Sentry** | метрики и алерты облака + ошибки/трейсы backend и RN; обязательный дашборд ошибок платёжных вебхуков; ручки стоимости: retention логов (дни), кардинальность лейблов, sample rate Sentry; объём входит в G-33 |
+| 12 | Где исполняется интерактивный агент (выбор между A/B/пробной ВМ) | **A: JetBrains Gateway / Remote Development по SSH — IDE-бэкенд и плагин GigaCode на dev-ВМ в cloud.ru**; отклонены: GigaCode CLI на ВМ и «временный тест без изменений в реестрах» | записано как **L3-18** (`80-escalation.md`), **ADR-023 → Accepted**; разрыв **G-43** (5 SP, Sprint 25); доступ SSH — строка 14 `SECRETS-REGISTRY`; локальная машина перестаёт быть носителем рабочего дерева (уточнение ADR-020) |
+| 13 | Домены | **`antropych.ru` и `antropych.online` куплены PO, но НЕ подключены к cloud.ru** (инвентарь: DNS-зон нет) | разрыв **G-44** (3 SP): DNS-зона, делегирование у регистратора (доступ — строка 15 `SECRETS-REGISTRY`, только PO), схема имён `api-<env>.antropych.ru` / статика-CDN / хост рабочего места, TLS (редакция ADR-009 в ADR-025); платёжный callback Сбера привязывается к `api-prod.antropych.ru` |
 
 ### 7.2 Фолбэк, если приватный доступ Container Apps не подтвердится
 
