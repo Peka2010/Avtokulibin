@@ -9,3 +9,5 @@
 *.bundle
 # снапшоты финализации: выводятся из индекса на этапе E6 (L3-12) и хранятся в S3 + зеркале
 backups/
+# Local EVO/agent state (CLI intents/history)
+.evo/
