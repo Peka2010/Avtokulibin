@@ -27,6 +27,7 @@
 |----|-----|-----|-----|----------|--------------------|
 | PLAN-TRIGGER-01 | Триггер | При входе в бэкэнд-трек: сверить фактический состав `src/backend` в коммите `8658f1a` (сообщение: «171 files, 4.2M»; дерево: **118 файлов**); расхождение зафиксировать в разделе `src/backend` файла `PROJECT-CHECKPOINT.md` и закрыть запись здесь | `origin/src/backend` | Implementer (40) + Reviewer (40) | Первый checkout / рабочий коммит на ветке `src/backend` |
 | PLAN-TRIGGER-02 | Триггер | При входе в бэкэнд-трек (решение PO 2026-12-11, M8-M10): внедрить токен-лог middleware GigaChat (`GIGACHAT_LOG_TOKENS=true`; строки `source=Backend` в `logs/token-consumption.csv`) с полями kb_cache/context_bytes для диагностики; включить M8-M10 в расчёт `calculate-token-metrics.ps1`. Отслеживается как `TD-14` | `src/backend` (трек) | Data-Engineer (45) + Implementer (40) | Первый рабочий коммит на ветке `src/backend` (совместно с PLAN-TRIGGER-01) |
+| PLAN-TRIGGER-03 | Напоминание | При каждой новой сессии **после 15.01.2027** напомнить PO о решении по подписке cloud.ru (L3-19): разблокировка квот ВМ/managed-PG, возврат G-43/G-36/VKS в план | `PROJECT-CHECKPOINT.md`, `80-escalation.md` (L3-19) | Process-Owner (90) | Старт сессии с датой ≥ 2027-01-16 |
 
 **Правило закрытия:** выполненные строки переносятся в `90-retrospective.md` (findings), из таблицы удаляются; незакрытые к концу спринта — эскалация L2 (Planner + Architect).
 
